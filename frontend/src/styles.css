@@ -1,0 +1,62 @@
+/* Brand tokens: change a colour here and it changes everywhere */
+:root {
+  --black: #000000;
+  --silver: #d9d9dc;
+  --muted: #8c8c92;
+  --line: #242428;
+  --serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--black);
+  color: var(--silver);
+  font-family: var(--serif);
+  text-transform: uppercase;
+}
+
+#root { display: flex; flex-direction: column; min-height: 100svh; }
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 1px solid var(--silver); outline-offset: 4px; }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--line);
+}
+.header__mark { display: flex; }
+
+.nav { display: flex; gap: 40px; list-style: none; font-size: 14px; letter-spacing: 0.2em; }
+.nav a { display: inline-block; padding: 12px 0; } /* bigger tap target */
+
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 20px;
+}
+h1 { width: 100%; }
+.hero__wordmark { display: block; width: min(820px, 100%); height: auto; margin: 0 auto; }
+.hero__tagline { font-size: clamp(16px, 2.4vw, 24px); letter-spacing: 0.4em; }
+.hero__note { margin-top: 32px; font-size: 13px; letter-spacing: 0.25em; color: var(--muted); }
+
+.footer { padding: 24px 32px; font-size: 12px; letter-spacing: 0.3em; color: var(--muted); }
+
+/* Phones: stack the header so four links never clip */
+@media (max-width: 600px) {
+  .header { flex-direction: column; gap: 4px; padding: 16px 16px 4px; }
+  .nav { gap: 22px; font-size: 13px; letter-spacing: 0.12em; }
+  .hero__tagline { letter-spacing: 0.25em; }
+}
+
+/* Very small phones (320px): tighten so the links keep a margin */
+@media (max-width: 360px) {
+  .nav { gap: 14px; letter-spacing: 0.08em; }
+}
