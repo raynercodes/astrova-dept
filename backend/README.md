@@ -12,15 +12,15 @@ Signups are switched off in production until a real database is added.
 
 ## Admin page
 
-In the same terminal, before starting the server:
+Open http://localhost:5173/admin. For now, any password signs you in on your own computer.
+To require a specific one, set it before starting the server:
 
 ```bash
-export ASTROVA_ADMIN_TOKEN=$(python -c 'import secrets; print(secrets.token_urlsafe(32))')
-echo $ASTROVA_ADMIN_TOKEN   # paste this into the sign-in box
-uvicorn app.main:app --reload
+export ASTROVA_ADMIN_PASSWORD='choose-something'
 ```
 
-Then open http://localhost:5173/admin. Never commit the token.
+Outside local development the admin stays closed unless a password of 32 or more
+characters is set. Replace this with real accounts before going online.
 
 ## Catalog
 

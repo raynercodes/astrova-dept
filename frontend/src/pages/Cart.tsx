@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchProducts, formatPrice, imageUrl, startCheckout, type Product } from "../api/products";
+import { fetchProducts, formatPrice, imageUrl, startCheckout, stockOf, type Product } from "../api/products";
 import { MAX_QUANTITY, setQuantity, useBag } from "../cart";
 
 export default function Cart() {
@@ -16,10 +16,11 @@ export default function Cart() {
   const rows = lines.map((line) => {
     const product = products?.find((p) => p.id === line.productId);
     const available = product?.sizes.includes(line.size) && product.colors.includes(line.color);
-    return { line, product: available ? product : undefined };
+    const stock = available && product ? stockOf(product, line.size, line.color) : 0;
+    return { line, stock, product: available ? product : undefined };
   });
   const subtotal = rows.reduce((sum, r) => sum + (r.product?.price_cents ?? 0) * r.line.quantity, 0);
-  const blocked = rows.some((r) => !r.product);
+  const blocked = rows.some((r) => !r.product || r.line.quantity > r.stock);
 
   async function checkout() {
     setBusy(true);
@@ -42,17 +43,21 @@ export default function Cart() {
       ) : (
         <>
           <ul className="cart__lines">
-            {rows.map(({ line, product }) => (
+            {rows.map(({ line, product, stock }) => (
               <li key={`${line.productId}|${line.size}|${line.color}`}>
                 {product?.images[0] && <img src={imageUrl(product.images[0])} alt="" />}
                 <div className="cart__info">
                   <strong>{product?.name ?? "No longer available"}</strong>
                   <span>{line.size} / {line.color}</span>
                   {product && <span>{formatPrice(product.price_cents)}</span>}
+                  {product && line.quantity > stock && (
+                    <span className="cart__stock">{stock === 0 ? "Sold Out" : `Only ${stock} left`}</span>
+                  )}
                 </div>
                 {product && (
                   <select aria-label={`Quantity of ${product.name}`} value={line.quantity} onChange={(e) => setQuantity(line, Number(e.target.value))}>
-                    {Array.from({ length: MAX_QUANTITY }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
+                    {/* Never offer more than is in stock, but keep showing what is already chosen */}
+                    {Array.from({ length: Math.max(Math.min(MAX_QUANTITY, stock), line.quantity) }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
                   </select>
                 )}
                 <button type="button" className="cart__remove" aria-label={`Remove ${product?.name ?? "item"}`} onClick={() => setQuantity(line, 0)}>Remove</button>
@@ -60,7 +65,7 @@ export default function Cart() {
             ))}
           </ul>
           <p className="cart__total"><span>Subtotal</span><span>{formatPrice(subtotal)}</span></p>
-          {blocked && <p role="alert">Remove unavailable items to check out.</p>}
+          {blocked && <p role="alert">Remove or reduce unavailable items to check out.</p>}
           <button type="button" className="button-dark" disabled={busy || blocked} onClick={() => void checkout()}>
             {busy ? "One moment…" : "Checkout"}
           </button>

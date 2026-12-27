@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Shop, { readShopAddress } from "./Shop";
 
@@ -11,6 +11,7 @@ afterEach(() => {
 const product = {
   id: "1", name: "Cosmic Soul Tee", department: "unisex", category: "t-shirts",
   price_cents: 4850, sizes: ["S", "M"], colors: ["Washed black"], collection: "Orbit", images: [],
+  inventory: [{ size: "S", color: "Washed black", quantity: 2 }, { size: "M", color: "Washed black", quantity: 0 }],
 };
 
 const serve = (body: unknown, ok = true) => {
@@ -37,6 +38,15 @@ describe("Shop", () => {
     expect(screen.getByRole("combobox", { name: "Size for Cosmic Soul Tee" })).toHaveValue("S");
     expect(screen.getByRole("button", { name: "Add to bag" })).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith("/api/products?department=men&category=t-shirts");
+  });
+
+  it("says Sold Out on the Buy Now button when that size has none left", async () => {
+    serve([product]);
+    render(<Shop />);
+    expect(await screen.findByRole("button", { name: "Buy Now" })).toBeEnabled();
+    fireEvent.change(screen.getByRole("combobox", { name: "Size for Cosmic Soul Tee" }), { target: { value: "M" } });
+    expect(screen.getByRole("button", { name: "Sold Out" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Add to bag" })).not.toBeInTheDocument();
   });
 
   it("groups the collections page and says when a page is empty", async () => {

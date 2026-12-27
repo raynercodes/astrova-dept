@@ -1,35 +1,43 @@
+import { useRef } from "react";
 import mark from "../assets/mark.svg";
-import { CATEGORIES, DEPARTMENTS } from "../navigation";
+import { ADMIN_VIEWS, type AdminView } from "../pages/adminViews";
+import SearchForm from "./SearchForm";
 
-export default function AdminHeader() {
+interface Props {
+  signedIn: boolean;
+  view: AdminView;
+  onSearch: (query: string) => void;
+}
+
+export default function AdminHeader({ signedIn, view, onSearch }: Props) {
+  const menu = useRef<HTMLDetailsElement>(null);
+  const close = () => menu.current?.removeAttribute("open");
+
   return (
     <header className="admin-header">
-      {/* <details> opens and closes without any code, and works from the keyboard */}
-      <details className="admin-menu">
-        <summary className="menu-button admin-menu__button" aria-label="Pages menu">
-          <span /><span /><span />
-        </summary>
-        <nav className="admin-menu__panel" aria-label="Pages">
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/shop">Shop</a></li>
-            <li><a href="/collections">Collections</a></li>
-            <li><a href="/cart">Bag</a></li>
-          </ul>
-          {DEPARTMENTS.map((department) => (
-            <div key={department.slug}>
-              <p>{department.label}</p>
+      {signedIn ? (
+        /* <details> opens and closes without extra code, and works from the keyboard */
+        <details ref={menu} className="admin-menu">
+          <summary className="menu-button" aria-label="Admin menu">
+            <span /><span /><span />
+          </summary>
+          <div className="admin-menu__panel">
+            <SearchForm onSearch={(query) => { close(); onSearch(query); }} />
+            <nav aria-label="Admin">
               <ul>
-                {CATEGORIES.map((category) => (
-                  <li key={category.slug}>
-                    <a href={`/shop/${department.slug}/${category.slug}`}>{category.label}</a>
+                {ADMIN_VIEWS.map(({ id, label }) => (
+                  <li key={id}>
+                    {/* Only the part after # changes, so the page doesn't reload and you stay signed in */}
+                    <a href={`#${id}`} aria-current={view === id ? "page" : undefined} onClick={close}>{label}</a>
                   </li>
                 ))}
               </ul>
-            </div>
-          ))}
-        </nav>
-      </details>
+            </nav>
+          </div>
+        </details>
+      ) : (
+        <span aria-hidden="true" />
+      )}
 
       <a href="/" className="header__mark" aria-label="ASTROVA DEPT. home">
         <img src={mark} alt="" width="56" height="56" />

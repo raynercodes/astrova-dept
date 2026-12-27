@@ -10,7 +10,13 @@ const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 /** "Black, Washed grey" -> ["Black", "Washed grey"] */
 const splitList = (value: string): string[] => value.split(",").map((v) => v.trim()).filter(Boolean);
 
-export default function ManageCatalog({ token }: { token: string }) {
+interface Props {
+  password: string;
+  version: number; // bumps when the catalog changes anywhere on the page
+  onChange: () => void;
+}
+
+export default function ManageCatalog({ password, version, onChange }: Props) {
   const [products, setProducts] = useState<Product[]>([]);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -20,7 +26,7 @@ export default function ManageCatalog({ token }: { token: string }) {
 
   useEffect(() => {
     fetchProducts().then(setProducts, (e: Error) => setError(e.message));
-  }, []);
+  }, [version]);
 
   async function run(task: () => Promise<string>) {
     setBusy(true);
@@ -28,7 +34,7 @@ export default function ManageCatalog({ token }: { token: string }) {
     setMessage("");
     try {
       setMessage(await task());
-      setProducts(await fetchProducts());
+      onChange();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
@@ -57,7 +63,7 @@ export default function ManageCatalog({ token }: { token: string }) {
     colors.forEach((c) => form.append("colors", c));
 
     void run(async () => {
-      const saved = await createProduct(token, form);
+      const saved = await createProduct(password, form);
       element.reset();
       setCategory("t-shirts");
       return `Added ${saved.name}.`;
@@ -67,14 +73,14 @@ export default function ManageCatalog({ token }: { token: string }) {
   function remove(product: Product) {
     if (!window.confirm(`Delete "${product.name}" and its photos? This can't be undone.`)) return;
     void run(async () => {
-      await deleteProduct(token, product.id);
+      await deleteProduct(password, product.id);
       return `Deleted ${product.name}.`;
     });
   }
 
   return (
-    <details className="admin__section">
-      <summary>Manage Catalog</summary>
+    <section className="admin__section">
+      <h2 className="admin__heading">Manage Catalog</h2>
 
       <form className="catalog-form" onSubmit={handleSubmit}>
         <label>Product name<input name="name" required maxLength={120} /></label>
@@ -100,6 +106,7 @@ export default function ManageCatalog({ token }: { token: string }) {
             <label key={size} className="catalog-form__size"><input type="checkbox" name="sizes" value={size} />{size}</label>
           ))}
         </fieldset>
+        <label>Starting stock for each size and color<input name="stock" type="number" required min="0" max="100000" step="1" inputMode="numeric" /></label>
         <label>Other sizes (comma separated)<input name="other_sizes" /></label>
         <label>Colors (comma separated)<input name="colors" required placeholder="Washed black, Charcoal" /></label>
         <label>Collection (optional)<input name="collection" maxLength={80} /></label>
@@ -125,6 +132,6 @@ export default function ManageCatalog({ token }: { token: string }) {
           </li>
         ))}
       </ul>
-    </details>
+    </section>
   );
 }

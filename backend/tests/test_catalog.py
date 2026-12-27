@@ -102,3 +102,26 @@ def test_image_route_only_serves_our_files(tmp_path: Path) -> None:
 def test_catalog_is_off_without_storage(tmp_path: Path) -> None:
     client = TestClient(create_app(Settings("prod", (), "INFO")))
     assert client.get("/products").status_code == 503
+
+
+def test_admin_edits_sizes_colors_and_stock(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    product = add(client, stock="3").json()
+    assert {v["quantity"] for v in product["inventory"]} == {3}
+    changes = {
+        "name": "Soul Tee", "price": "50", "sizes": ["M", "XL"], "colors": ["Black"],
+        "inventory": [{"size": "M", "color": "Black", "quantity": 0}, {"size": "Z", "color": "Black", "quantity": 9}],
+    }
+    url = f"/admin/products/{product['id']}"
+    assert client.patch(url, json=changes).status_code == 401
+    assert client.patch(url, json=changes, headers=AUTH).status_code == 200
+    saved = client.get("/products").json()[0]
+    assert (saved["name"], saved["price_cents"], saved["images"]) == ("Soul Tee", 5000, product["images"])
+    # one entry per size and color: the unknown size is dropped, the missing one is zero
+    assert saved["inventory"] == [
+        {"size": "M", "color": "Black", "quantity": 0},
+        {"size": "XL", "color": "Black", "quantity": 0},
+    ]
+    changes["inventory"] = [{"size": "M", "color": "Black", "quantity": -1}]
+    assert client.patch(url, json=changes, headers=AUTH).status_code == 422
+    assert client.patch("/admin/products/nope", json={**changes, "inventory": []}, headers=AUTH).status_code == 404

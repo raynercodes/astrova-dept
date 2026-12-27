@@ -9,6 +9,8 @@ const SOCIALS = [
   { label: "Pinterest", href: "https://www.pinterest.com/astrovadept", icon: siPinterest },
 ] as const;
 
+const SUPPORT_EMAIL = "support@astrovadept.com";
+
 export default function Footer() {
   // Read at render time, so it rolls over on January 1 with no code change
   const year = new Date().getFullYear();
@@ -16,7 +18,13 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer__grid">
-        <p className="footer__about footer__brand">ASTROVA DEPT.</p>
+        <div className="footer__about">
+          <p className="footer__brand">ASTROVA DEPT.</p>
+          <h2 className="footer__title footer__contact">Contact</h2>
+          <p className="footer__links">
+            <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+          </p>
+        </div>
 
         <nav aria-label="Footer">
           <h2 className="footer__title">Explore</h2>

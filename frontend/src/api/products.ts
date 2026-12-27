@@ -1,8 +1,26 @@
 import type { CategorySlug } from "../navigation";
+import { adminHeaders } from "./admin";
 
 const API_URL: string = import.meta.env.VITE_API_URL ?? "/api";
 
 export type Department = "men" | "women" | "unisex";
+
+export interface Variant {
+  size: string;
+  color: string;
+  quantity: number;
+}
+
+export interface ProductChanges {
+  name: string;
+  price: string;
+  sizes: string[];
+  colors: string[];
+  inventory: Variant[];
+}
+
+export const stockOf = (product: Product, size: string, color: string): number =>
+  product.inventory?.find((v) => v.size === size && v.color === color)?.quantity ?? 0;
 
 export interface Product {
   id: string;
@@ -14,6 +32,7 @@ export interface Product {
   colors: string[];
   collection: string;
   images: string[];
+  inventory: Variant[];
 }
 
 export const imageUrl = (name: string): string => `${API_URL}/products/images/${encodeURIComponent(name)}`;
@@ -37,20 +56,20 @@ async function failure(response: Response, fallback: string): Promise<Error> {
   return new Error(body?.error?.message ?? fallback);
 }
 
-export async function createProduct(token: string, form: FormData): Promise<Product> {
+export async function createProduct(password: string, form: FormData): Promise<Product> {
   const response = await fetch(`${API_URL}/admin/products`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${token}` }, // the browser sets the upload's Content-Type itself
+    headers: adminHeaders(password), // the browser sets the upload's Content-Type itself
     body: form,
   });
   if (!response.ok) throw await failure(response, "Couldn't save the product.");
   return (await response.json()) as Product;
 }
 
-export async function deleteProduct(token: string, id: string): Promise<void> {
+export async function deleteProduct(password: string, id: string): Promise<void> {
   const response = await fetch(`${API_URL}/admin/products/${encodeURIComponent(id)}`, {
     method: "DELETE",
-    headers: { Authorization: `Bearer ${token}` },
+    headers: adminHeaders(password),
   });
   if (!response.ok) throw await failure(response, "Couldn't delete the product.");
 }
@@ -68,4 +87,14 @@ export async function startCheckout(
   });
   if (!response.ok) throw await failure(response, "Checkout isn't available right now.");
   return ((await response.json()) as { url: string }).url;
+}
+
+export async function updateProduct(password: string, id: string, changes: ProductChanges): Promise<Product> {
+  const response = await fetch(`${API_URL}/admin/products/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    headers: { ...adminHeaders(password), "Content-Type": "application/json" },
+    body: JSON.stringify(changes),
+  });
+  if (!response.ok) throw await failure(response, "Couldn't save the changes.");
+  return (await response.json()) as Product;
 }

@@ -10,7 +10,16 @@ from starlette.datastructures import UploadFile
 
 from app.errors import InvalidInputError, NotFoundError, ServiceUnavailableError
 from app.images import MAX_BYTES, MAX_IMAGES, ImageStore, process_image
-from app.products import Category, Department, Product, ProductInput, ProductStore, new_product
+from app.products import (
+    Category,
+    Department,
+    Product,
+    ProductInput,
+    ProductStore,
+    ProductUpdate,
+    new_product,
+    updated_product,
+)
 
 logger = logging.getLogger("astrova")
 MAX_REQUEST = MAX_IMAGES * MAX_BYTES + 64 * 1024  # all photos plus the text fields
@@ -52,7 +61,7 @@ def catalog_router(
         headers = {"Cache-Control": "public, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff"}
         return FileResponse(file, media_type="image/webp", headers=headers)
 
-    # The upload form is read by hand so the token is checked BEFORE any file is accepted
+    # The upload form is read by hand so the password is checked BEFORE any file is accepted
     @router.post("/admin/products", status_code=201, dependencies=[Depends(require_admin)])
     async def create_product(request: Request) -> Product:
         store, photos = stores()
@@ -69,6 +78,7 @@ def catalog_router(
                     sizes=form.getlist("sizes"),
                     colors=form.getlist("colors"),
                     collection=form.get("collection", ""),
+                    stock=form.get("stock") or 0,
                 )
             except ValidationError as exc:
                 field = str(exc.errors()[0]["loc"][0])
@@ -90,6 +100,17 @@ def catalog_router(
             raise
         logger.info("product added: %s", product.id)
         return product
+
+    @router.patch("/admin/products/{product_id}", dependencies=[Depends(require_admin)])
+    def edit_product(product_id: str, changes: ProductUpdate) -> Product:
+        store = stores()[0]
+        product = next((p for p in store.all() if p.id == product_id), None)
+        if product is None:
+            raise NotFoundError("That product is already gone.")
+        saved = updated_product(product, changes)
+        store.replace(saved)
+        logger.info("product updated: %s", product_id)
+        return saved
 
     @router.delete("/admin/products/{product_id}", status_code=204, dependencies=[Depends(require_admin)])
     def delete_product(product_id: str) -> None:

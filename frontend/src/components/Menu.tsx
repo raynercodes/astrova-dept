@@ -1,17 +1,31 @@
 import { useEffect, useRef, useState } from "react";
 import { CATEGORIES, DEPARTMENTS } from "../navigation";
 import { deviceAsksForLessMotion, setAnimations, useAnimations } from "../preferences";
+import SearchForm from "./SearchForm";
+
+const CLOSE_MS = 220; // matches the slide-out in styles.css
 
 export default function Menu() {
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
   const closer = useRef<HTMLButtonElement>(null);
   const animations = useAnimations();
 
-  const close = () => {
+  const finishClosing = () => {
     setOpen(false);
+    setClosing(false);
     opener.current?.focus(); // put keyboard users back where they were
   };
+
+  // Let the slide-out play before removing the drawer
+  const close = () => (animations ? setClosing(true) : finishClosing());
+
+  useEffect(() => {
+    if (!closing) return;
+    const timer = window.setTimeout(finishClosing, CLOSE_MS);
+    return () => window.clearTimeout(timer);
+  }, [closing]);
 
   useEffect(() => {
     if (!open) return;
@@ -32,16 +46,12 @@ export default function Menu() {
       </button>
 
       {open && (
-        <div className="drawer">
+        <div className={closing ? "drawer drawer--closing" : "drawer"}>
           <div className="drawer__backdrop" onClick={close} />
           <div className="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
             <button ref={closer} type="button" className="drawer__close" aria-label="Close menu" onClick={close}>×</button>
 
-            {/* A plain GET form: it opens /shop?q=... with no extra code */}
-            <form className="drawer__search" role="search" action="/shop">
-              <input type="search" name="q" aria-label="Search products" placeholder="Search" maxLength={100} required />
-              <button type="submit">Search</button>
-            </form>
+            <SearchForm />
 
             <nav aria-label="Menu">
               {DEPARTMENTS.map((department) => (

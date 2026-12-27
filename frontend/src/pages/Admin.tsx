@@ -1,14 +1,25 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import { fetchMetrics, type Metrics } from "../api/admin";
 import AdminHeader from "../components/AdminHeader";
+import EditInventory from "./EditInventory";
 import ManageCatalog from "./ManageCatalog";
+import { viewFromHash } from "./adminViews";
+
+const watchHash = (notify: () => void) => {
+  window.addEventListener("hashchange", notify);
+  return () => window.removeEventListener("hashchange", notify);
+};
 
 export default function Admin() {
+  const view = useSyncExternalStore(watchHash, () => viewFromHash(window.location.hash));
+  const [query, setQuery] = useState("");
   // Kept in memory only: a refresh signs you out, and nothing is left on the computer
-  const [token, setToken] = useState("");
+  const [password, setPassword] = useState("");
   const [metrics, setMetrics] = useState<Metrics | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [version, setVersion] = useState(0);
+  const catalogChanged = () => setVersion((v) => v + 1);
 
   useEffect(() => {
     // Ask search engines not to list this page
@@ -23,7 +34,7 @@ export default function Admin() {
     setBusy(true);
     setError("");
     try {
-      setMetrics(await fetchMetrics(token));
+      setMetrics(await fetchMetrics(password));
     } catch (e) {
       setMetrics(null);
       setError(e instanceof Error ? e.message : "Something went wrong.");
@@ -37,34 +48,40 @@ export default function Admin() {
     void load();
   }
 
+  function search(text: string) {
+    setQuery(text);
+    window.location.hash = "inventory"; // results are the products you can edit
+  }
+
   function signOut() {
-    setToken("");
+    setQuery("");
+    setPassword("");
     setMetrics(null);
   }
 
   return (
     <>
-      <AdminHeader />
+      <AdminHeader signedIn={metrics !== null} view={view} onSearch={search} />
       <main className="admin">
         <h1 className="admin__title">ASTROVA Admin</h1>
 
         {!metrics ? (
           <form className="admin__login" onSubmit={handleSubmit}>
-            <label htmlFor="token">Admin token</label>
-            <input id="token" type="password" required autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} />
+            <label htmlFor="password">Password</label>
+            <input id="password" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
             <button type="submit" disabled={busy}>Sign in</button>
             {error && <p role="alert">{error}</p>}
           </form>
         ) : (
           <>
             <div className="admin__actions">
-              <button type="button" onClick={() => void load()} disabled={busy}>Refresh</button>
+              <button type="button" onClick={() => { catalogChanged(); void load(); }} disabled={busy}>Refresh</button>
               <button type="button" onClick={signOut}>Sign out</button>
             </div>
 
-            {/* <details> is the browser's own drop down: keyboard friendly with no extra code */}
-            <details className="admin__section">
-              <summary>Metrics</summary>
+            {/* All three stay loaded and only one shows, so a half typed product isn't lost */}
+            <section className="admin__section" hidden={view !== "metrics"}>
+              <h2 className="admin__heading">Metrics</h2>
               <dl className="admin__cards">
                 <div><dt>Total signups</dt><dd>{metrics.total}</dd></div>
                 <div><dt>Last 7 days</dt><dd>{metrics.last_7_days}</dd></div>
@@ -79,9 +96,14 @@ export default function Admin() {
                   ))}
                 </tbody>
               </table>
-            </details>
+            </section>
 
-            <ManageCatalog token={token} />
+            <div hidden={view !== "catalog"}>
+              <ManageCatalog password={password} version={version} onChange={catalogChanged} />
+            </div>
+            <div hidden={view !== "inventory"}>
+              <EditInventory password={password} version={version} onChange={catalogChanged} query={query} onClearQuery={() => setQuery("")} />
+            </div>
           </>
         )}
       </main>

@@ -23,7 +23,7 @@ class FakeGateway:
 
 def setup(tmp_path: Path) -> tuple[TestClient, FakeGateway, str]:
     store = SqliteProductStore(tmp_path / "c.db")
-    data = ProductInput(name="Tee", department="men", category="t-shirts", price="48.00", sizes=["M"], colors=["Black"])
+    data = ProductInput(name="Tee", department="men", category="t-shirts", price="48.00", sizes=["M"], colors=["Black"], stock=5)
     product = new_product(data, ["x.webp"])
     store.add(product)
     gateway = FakeGateway()
@@ -90,3 +90,12 @@ def test_stripe_is_asked_correctly_and_its_errors_are_hidden(monkeypatch: pytest
     assert "acct_123" not in error.value.message
     assert sent["line_items"][0]["price_data"]["unit_amount"] == 4800
     assert sent["mode"] == "payment"
+
+
+def test_cannot_buy_more_than_is_in_stock(tmp_path: Path) -> None:
+    client, gateway, pid = setup(tmp_path)  # 5 in stock
+    for items in ([item(pid, quantity=6)], [item(pid, quantity=3), item(pid, quantity=3)]):
+        response = client.post("/checkout", json={"items": items})
+        assert response.status_code == 422
+        assert "sold out or low" in response.json()["error"]["message"]
+    assert gateway.calls == []

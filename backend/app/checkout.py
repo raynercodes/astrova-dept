@@ -40,6 +40,13 @@ def checkout_router(
             product = catalog.get(item.product_id)
             if product is None or item.size not in product.sizes or item.color not in product.colors:
                 raise InvalidInputError("Something in your bag is no longer available. Remove it and try again.")
+            # Count every line for the same size and color together, so stock can't be exceeded by splitting
+            wanted = sum(
+                i.quantity for i in body.items
+                if (i.product_id, i.size, i.color) == (item.product_id, item.size, item.color)
+            )
+            if wanted > product.stock_of(item.size, item.color):
+                raise InvalidInputError(f"{product.name} ({item.size} / {item.color}) is sold out or low on stock.")
             lines.append(OrderLine(product.name, f"{item.size} / {item.color}", product.price_cents, item.quantity))
         url = gateway.create_checkout(
             lines,

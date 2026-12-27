@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchProducts, formatPrice, imageUrl, type Product } from "../api/products";
+import { fetchProducts, formatPrice, imageUrl, startCheckout, stockOf, type Product } from "../api/products";
 import { addToBag } from "../cart";
 import { CATEGORIES, DEPARTMENTS } from "../navigation";
 
@@ -25,9 +25,24 @@ export function readShopAddress(path: string, search: string) {
 }
 
 function ProductCard({ product }: { product: Product }) {
-  const [size, setSize] = useState(product.sizes[0] ?? "");
-  const [color, setColor] = useState(product.colors[0] ?? "");
-  const [added, setAdded] = useState(false);
+  // Start on a size and color that can actually be bought
+  const first = product.inventory?.find((v) => v.quantity > 0);
+  const [size, setSize] = useState(first?.size ?? product.sizes[0] ?? "");
+  const [color, setColor] = useState(first?.color ?? product.colors[0] ?? "");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const soldOut = stockOf(product, size, color) === 0;
+
+  async function buyNow() {
+    setBusy(true);
+    setMessage("");
+    try {
+      window.location.assign(await startCheckout([{ productId: product.id, size, color, quantity: 1 }]));
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : "Something went wrong.");
+      setBusy(false);
+    }
+  }
 
   return (
     <li className="product">
@@ -40,17 +55,22 @@ function ProductCard({ product }: { product: Product }) {
       <h3 className="product__name">{product.name}</h3>
       <p className="product__price">{formatPrice(product.price_cents)}</p>
       <div className="product__options">
-        <select aria-label={`Size for ${product.name}`} value={size} onChange={(e) => { setSize(e.target.value); setAdded(false); }}>
+        <select aria-label={`Size for ${product.name}`} value={size} onChange={(e) => { setSize(e.target.value); setMessage(""); }}>
           {product.sizes.map((v) => <option key={v}>{v}</option>)}
         </select>
-        <select aria-label={`Color for ${product.name}`} value={color} onChange={(e) => { setColor(e.target.value); setAdded(false); }}>
+        <select aria-label={`Color for ${product.name}`} value={color} onChange={(e) => { setColor(e.target.value); setMessage(""); }}>
           {product.colors.map((v) => <option key={v}>{v}</option>)}
         </select>
       </div>
-      <button type="button" className="button-dark" onClick={() => { addToBag({ productId: product.id, size, color }); setAdded(true); }}>
-        Add to bag
+      <button type="button" className="button-dark" disabled={soldOut || busy} onClick={() => void buyNow()}>
+        {soldOut ? "Sold Out" : "Buy Now"}
       </button>
-      <p className="product__detail" role="status">{added ? "Added to your bag." : ""}</p>
+      {!soldOut && (
+        <button type="button" className="button-light" onClick={() => { addToBag({ productId: product.id, size, color }); setMessage("Added to your bag."); }}>
+          Add to bag
+        </button>
+      )}
+      <p className="product__detail" role="status">{message}</p>
     </li>
   );
 }

@@ -14,19 +14,29 @@ Department = Literal["men", "women", "unisex"]
 Category = Literal["t-shirts", "hoodies-jackets", "pants", "shorts"]
 
 
-class ProductInput(BaseModel):
+MAX_STOCK = 100_000
+
+
+class Variant(BaseModel):
+    """How many of one size and color are on the shelf."""
+
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+    size: str
+    color: str
+    quantity: int = Field(ge=0, le=MAX_STOCK)
+
+
+class ProductDetails(BaseModel):
     """What the admin types in. Anything outside these limits is rejected."""
 
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
 
     name: str = Field(min_length=1, max_length=120)
-    department: Department
-    category: Category
     # Decimal, never float: money must not pick up rounding errors
     price: Decimal = Field(gt=0, le=100_000, decimal_places=2)
     sizes: list[str] = Field(min_length=1, max_length=20)
     colors: list[str] = Field(min_length=1, max_length=20)
-    collection: str = Field(default="", max_length=80)
 
     @field_validator("sizes", "colors")
     @classmethod
@@ -36,6 +46,21 @@ class ProductInput(BaseModel):
         if not cleaned or any(len(v) > 30 for v in cleaned):
             raise ValueError("Each entry needs 1 to 30 characters.")
         return cleaned
+
+
+class ProductInput(ProductDetails):
+    """A brand new product."""
+
+    department: Department
+    category: Category
+    collection: str = Field(default="", max_length=80)
+    stock: int = Field(default=0, ge=0, le=MAX_STOCK)  # starting count for every size and color
+
+
+class ProductUpdate(ProductDetails):
+    """What can be edited later. Anything left out of `inventory` counts as zero."""
+
+    inventory: list[Variant] = Field(max_length=400)
 
 
 class Product(BaseModel):
@@ -49,6 +74,26 @@ class Product(BaseModel):
     collection: str
     images: list[str]  # file names; the API serves them at /products/images/{name}
     created_at: str
+    inventory: list[Variant] = []
+
+    def stock_of(self, size: str, color: str) -> int:
+        return next((v.quantity for v in self.inventory if v.size == size and v.color == color), 0)
+
+
+def stock_grid(sizes: list[str], colors: list[str], counts: dict[tuple[str, str], int]) -> list[Variant]:
+    """Exactly one entry for every size and color the product comes in."""
+    return [Variant(size=s, color=c, quantity=counts.get((s, c), 0)) for s in sizes for c in colors]
+
+
+def updated_product(product: Product, data: ProductUpdate) -> Product:
+    counts = {(v.size, v.color): v.quantity for v in data.inventory}
+    return product.model_copy(update={
+        "name": data.name,
+        "price_cents": int(data.price * 100),
+        "sizes": data.sizes,
+        "colors": data.colors,
+        "inventory": stock_grid(data.sizes, data.colors, counts),
+    })
 
 
 def new_product(data: ProductInput, images: list[str]) -> Product:
@@ -57,7 +102,8 @@ def new_product(data: ProductInput, images: list[str]) -> Product:
         price_cents=int(data.price * 100),
         images=images,
         created_at=datetime.now(timezone.utc).isoformat(),
-        **data.model_dump(exclude={"price"}),
+        inventory=stock_grid(data.sizes, data.colors, {(s, c): data.stock for s in data.sizes for c in data.colors}),
+        **data.model_dump(exclude={"price", "stock"}),
     )
 
 
@@ -68,13 +114,17 @@ class ProductStore(Protocol):
         """Newest first."""
         ...
 
+    def replace(self, product: Product) -> None:
+        """Save changes to an existing product."""
+        ...
+
     def delete(self, product_id: str) -> Product | None:
         """Remove a product and return it, or None if it wasn't there."""
         ...
 
 
 class SqliteProductStore:
-    """Local development store. DynamoDB will implement the same three methods."""
+    """Local development store. DynamoDB will implement the same four methods."""
 
     def __init__(self, path: Path) -> None:
         self._path = path
@@ -90,6 +140,10 @@ class SqliteProductStore:
         with closing(self._connect()) as db:
             rows = db.execute("SELECT data FROM products ORDER BY created_at DESC").fetchall()
         return [Product(**json.loads(row[0])) for row in rows]
+
+    def replace(self, product: Product) -> None:
+        with closing(self._connect()) as db, db:
+            db.execute("UPDATE products SET data = ? WHERE id = ?", (product.model_dump_json(), product.id))
 
     def delete(self, product_id: str) -> Product | None:
         with closing(self._connect()) as db, db:

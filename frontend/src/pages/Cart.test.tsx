@@ -7,7 +7,7 @@ import CheckoutSuccess from "./CheckoutSuccess";
 
 const product = {
   id: "a", name: "Orbit Tee", department: "men", category: "t-shirts",
-  price_cents: 4000, sizes: ["M"], colors: ["Black"], collection: "", images: [],
+  price_cents: 4000, sizes: ["M"], colors: ["Black"], collection: "", images: [], inventory: [{ size: "M", color: "Black", quantity: 5 }],
 };
 const item = { productId: "a", size: "M", color: "Black" };
 
@@ -56,5 +56,13 @@ describe("Bag", () => {
     render(<CheckoutSuccess />);
     render(<BagLink />);
     expect(screen.getByRole("link", { name: "Shopping bag, 0 items" })).toBeInTheDocument();
+  });
+
+  it("blocks checkout when there isn't enough stock", async () => {
+    serve([{ ...product, inventory: [{ size: "M", color: "Black", quantity: 0 }] }]);
+    addToBag(item);
+    render(<Cart />);
+    expect(await screen.findByText("Sold Out")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Checkout" })).toBeDisabled();
   });
 });

@@ -16,16 +16,16 @@ describe("ManageCatalog", () => {
   it("asks for a size before sending anything", async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => [] });
     vi.stubGlobal("fetch", fetchMock);
-    render(<ManageCatalog token="secret" />);
+    render(<ManageCatalog password="secret" version={0} onChange={() => {}} />);
     fireEvent.submit(document.querySelector("form")!);
     expect(await screen.findByRole("alert")).toHaveTextContent("Pick at least one size.");
     expect(fetchMock).toHaveBeenCalledTimes(1); // only the initial list
   });
 
-  it("sends the sizes and colors with the admin token", async () => {
+  it("sends the sizes and colors with the password", async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => [] });
     vi.stubGlobal("fetch", fetchMock);
-    render(<ManageCatalog token="secret" />);
+    render(<ManageCatalog password="secret" version={0} onChange={() => {}} />);
     fireEvent.click(screen.getByRole("checkbox", { name: "L" }));
     fireEvent.change(screen.getByLabelText(/^Colors/), { target: { value: "Black, Charcoal" } });
     fireEvent.submit(document.querySelector("form")!);
@@ -41,7 +41,7 @@ describe("ManageCatalog", () => {
     vi.stubGlobal("fetch", fetchMock);
     const confirm = vi.fn().mockReturnValue(false);
     vi.stubGlobal("confirm", confirm);
-    render(<ManageCatalog token="secret" />);
+    render(<ManageCatalog password="secret" version={0} onChange={() => {}} />);
     fireEvent.click(await screen.findByLabelText("Delete Orbit Tee"));
     expect(fetchMock).toHaveBeenCalledTimes(1);
     confirm.mockReturnValue(true);

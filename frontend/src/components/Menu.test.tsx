@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { setAnimations } from "../preferences";
 import Menu from "./Menu";
@@ -29,10 +29,11 @@ describe("Menu", () => {
     }
   });
 
-  it("closes on Escape and returns focus to the menu button", () => {
+  it("slides out on Escape and returns focus to the menu button", async () => {
     openMenu();
     fireEvent.keyDown(window, { key: "Escape" });
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(document.querySelector(".drawer--closing")).not.toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(screen.getByRole("button", { name: "Open menu" })).toHaveFocus();
   });
 

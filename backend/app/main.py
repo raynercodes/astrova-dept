@@ -58,7 +58,7 @@ def create_app(
     app.add_middleware(
         CORSMiddleware,
         allow_origins=list(settings.allowed_origins),
-        allow_methods=["GET", "POST", "DELETE"],
+        allow_methods=["GET", "POST", "PATCH", "DELETE"],
         allow_headers=["Content-Type", "Authorization"],
     )
 
@@ -90,14 +90,14 @@ def create_app(
         # Same answer for a repeat signup, so nobody can test who is on the list
         return reply
 
-    @app.get("/admin/metrics", dependencies=[Depends(admin_guard(settings.admin_token))])
+    @app.get("/admin/metrics", dependencies=[Depends(admin_guard(settings))])
     def admin_metrics(response: Response) -> Metrics:
         if store is None:
             raise ServiceUnavailableError("There is no signup database yet.")
         response.headers["Cache-Control"] = "no-store"  # private numbers: don't cache
         return build_metrics(store.counts_by_day(), datetime.now(timezone.utc).date())
 
-    app.include_router(catalog_router(products, images, admin_guard(settings.admin_token)))
+    app.include_router(catalog_router(products, images, admin_guard(settings)))
 
     app.include_router(checkout_router(products, gateway, settings.site_url))
 

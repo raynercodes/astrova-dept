@@ -64,4 +64,12 @@ describe("Footer", () => {
     expect(await screen.findByText("That didn't go through. Please try again.")).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Email address" })).toHaveValue("fan@example.com");
   });
+
+  it("has a contact email", () => {
+    render(<Footer />);
+    expect(screen.getAllByRole("link", { name: "support@astrovadept.com" })[0]).toHaveAttribute(
+      "href",
+      "mailto:support@astrovadept.com",
+    );
+  });
 });
