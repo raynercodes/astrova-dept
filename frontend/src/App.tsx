@@ -1,3 +1,4 @@
+import mark from "./assets/mark.svg";
 import wordmark from "./assets/wordmark.webp";
 
 // Data-driven nav: add a link here and it appears in the header
@@ -8,7 +9,7 @@ export default function App() {
     <>
       <header className="header">
         <a href="/" className="header__mark" aria-label="ASTROVA DEPT. home">
-          <img src="/mark.svg" alt="" width="48" height="43" />
+          <img src={mark} alt="" width="56" height="56" />
         </a>
         <nav aria-label="Main">
           <ul className="nav">
@@ -23,7 +24,7 @@ export default function App() {
 
       <main className="hero">
         <h1>
-          <img className="hero__wordmark" src={wordmark} alt="ASTROVA DEPT." width="1100" height="491" />
+          <img className="hero__wordmark" src={wordmark} alt="ASTROVA DEPT." width="1640" height="667" />
         </h1>
         <p className="hero__tagline">See beyond reality.</p>
         {/* The collection page doesn't exist yet, so we say so instead of linking nowhere */}
