@@ -50,6 +50,14 @@ describe("ProductPage", () => {
     expect(screen.getByRole("img", { name: "Cosmic Soul Tee, photo 2" })).toBeInTheDocument();
   });
 
+  it("opens on the color from the address and shows that color's photos", async () => {
+    window.history.replaceState(null, "", "/product/1?color=Cream");
+    serve([{ ...product, image_colors: ["Black", "Cream"] }]);
+    render(<ProductPage />);
+    expect(await screen.findByRole("button", { name: "Cream" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("img", { name: "Cosmic Soul Tee, photo 1" }).getAttribute("src")).toContain("b.webp");
+  });
+
   it("says when a product is gone", async () => {
     serve([]);
     render(<ProductPage />);

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchProducts, formatPrice, imageUrl, startCheckout, stockOf, type Product } from "../api/products";
+import { fetchProducts, formatPrice, imageUrl, photosFor, startCheckout, stockOf, type Product } from "../api/products";
 import { MAX_QUANTITY, setQuantity, useBag } from "../cart";
 
 export default function Cart() {
@@ -45,7 +45,7 @@ export default function Cart() {
           <ul className="cart__lines">
             {rows.map(({ line, product, stock }) => (
               <li key={`${line.productId}|${line.size}|${line.color}`}>
-                {product?.images[0] && <img src={imageUrl(product.images[0])} alt="" />}
+                {product?.images[0] && <img src={imageUrl(photosFor(product, line.color)[0] ?? product.images[0])} alt="" />}
                 <div className="cart__info">
                   <strong>{product?.name ?? "No longer available"}</strong>
                   <span>{line.size} / {line.color}</span>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchProducts, formatPrice, imageUrl, type Product } from "../api/products";
+import { fetchProducts, formatPrice, imageUrl, photosFor, type Product } from "../api/products";
 import { CATEGORIES, DEPARTMENTS } from "../navigation";
 
 /** Work out what to show from the address, e.g. /shop/men/pants or /shop?q=hoodie */
@@ -25,27 +25,42 @@ export function readShopAddress(path: string, search: string) {
   return { title: only || title, filters, collections, only };
 }
 
-/** The whole card is one link. It lists the colors; sizes and buying are on the product's own page. */
+/** Photo and name open the product page. Pointing at a color shows that color's photo here. */
 function ProductCard({ product }: { product: Product }) {
+  const [color, setColor] = useState(""); // "" until a color is pointed at
   const soldOut = !product.inventory?.some((v) => v.quantity > 0);
+  const forColor = color ? photosFor(product, color) : [];
+  const photos = (forColor.length ? forColor : product.images).slice(0, 2);
+  const address = `/product/${encodeURIComponent(product.id)}`;
+
+  // Fetch the other colors' photos early so switching is instant
+  const preload = () => product.colors.forEach((c) => {
+    const name = photosFor(product, c)[0];
+    if (name) new Image().src = imageUrl(name);
+  });
 
   return (
-    <li className="product">
-      <a className="product__link" href={`/product/${encodeURIComponent(product.id)}`}>
+    <li className="product" onPointerEnter={preload}>
+      <a className="product__link" href={color ? `${address}?${new URLSearchParams({ color })}` : address}>
         {/* The second photo (usually the back) shows on hover */}
         <div className="product__photos">
-          {product.images.slice(0, 2).map((name, i) => (
+          {photos.map((name) => (
             <img key={name} src={imageUrl(name)} alt="" loading="lazy" />
           ))}
         </div>
         <h3 className="product__name">{product.name}</h3>
         <p className="product__price">{formatPrice(product.price_cents)}</p>
-        {/* For looking only: nothing here is picked until the product page */}
-        <ul className="product__colors" aria-label={`Colors of ${product.name}`}>
-          {product.colors.map((color) => <li key={color}>{color}</li>)}
-        </ul>
-        {soldOut && <p className="product__detail">Sold Out</p>}
       </a>
+      {/* Outside the link: tapping a color on a phone changes the photo without leaving */}
+      <div className="product__colors" role="group" aria-label={`Colors of ${product.name}`}>
+        {product.colors.map((c) => (
+          <button key={c} type="button" aria-pressed={color === c}
+            onPointerEnter={() => setColor(c)} onFocus={() => setColor(c)} onClick={() => setColor(c)}>
+            {c}
+          </button>
+        ))}
+      </div>
+      {soldOut && <p className="product__detail">Sold Out</p>}
     </li>
   );
 }

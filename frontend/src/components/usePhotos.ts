@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export const MAX_PHOTOS = 6;
+export const MAX_PHOTOS = 24; // per product, across all colors
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 const TYPES = ["image/png", "image/jpeg", "image/webp"];
 
@@ -8,6 +8,7 @@ export interface Photo {
   id: number;
   file: File;
   url: string; // a temporary address for showing the file before it is uploaded
+  color: string; // "" is a photo for any color
 }
 
 /** The photos picked for a new product. The first one is the main one. */
@@ -21,10 +22,10 @@ export function usePhotos() {
   useEffect(() => () => latest.current.forEach(release), []); // free memory on leaving
 
   /** Adds to what's there. Returns a message if some files couldn't be taken. */
-  function add(files: File[]): string {
+  function add(files: File[], color = ""): string {
     const good = files.filter((f) => TYPES.includes(f.type) && f.size <= MAX_PHOTO_BYTES);
     const taken = good.slice(0, MAX_PHOTOS - photos.length);
-    setPhotos([...photos, ...taken.map((file) => ({ id: nextId.current++, file, url: URL.createObjectURL?.(file) ?? "" }))]);
+    setPhotos([...photos, ...taken.map((file) => ({ id: nextId.current++, file, url: URL.createObjectURL?.(file) ?? "", color }))]);
     if (good.length < files.length) return "Photos must be PNG, JPEG or WebP, 5 MB or smaller.";
     if (taken.length < good.length) return `Up to ${MAX_PHOTOS} photos per product.`;
     return "";

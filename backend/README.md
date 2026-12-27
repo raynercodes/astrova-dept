@@ -26,6 +26,9 @@ characters is set. Replace this with real accounts before going online.
 
 Add products at http://localhost:5173/admin under **Manage Catalog**. In development they are
 saved to `backend/catalog.db` and photos to `backend/uploads/` (neither is committed).
+**Photos by color:** upload photos under each color, when adding a product or later under Edit
+Catalog and Inventory. The first photo of a color is what shoppers see when they pick it.
+
 **Collections:** create them under Manage Catalog; rename them and add or remove products under
 Edit Catalog and Inventory. A product is in one collection at a time, and only collections with
 products appear on the shop's Collections page.

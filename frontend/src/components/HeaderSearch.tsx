@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import SearchForm from "./SearchForm";
 
-/** A magnifying glass that drops a search box down under the top bar. */
+/** A ringed magnifying glass that turns into an X and opens a search bar across the page. */
 export default function HeaderSearch() {
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
@@ -30,8 +30,12 @@ export default function HeaderSearch() {
 
   return (
     <div className="header-search">
-      <button ref={button} type="button" aria-label="Search" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
+      <button ref={button} type="button" aria-label={open ? "Close search" : "Search"} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <svg className="header-search__lens" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7" />
+          <path d="M15.7 15.7 21 21" />
+        </svg>
+        <svg className="header-search__cross" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
       {open && <div ref={panel} className="header-search__panel"><SearchForm /></div>}
     </div>

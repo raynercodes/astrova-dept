@@ -13,7 +13,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 from app.errors import InvalidInputError
 
-MAX_IMAGES = 6
+MAX_IMAGES = 24  # per product, across all its colors
 MAX_BYTES = 5 * 1024 * 1024
 MAX_PIXELS = 40_000_000  # a tiny file can unpack into a huge image
 _NAME = re.compile(r"[0-9a-f]{32}\.webp")

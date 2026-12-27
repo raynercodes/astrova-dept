@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Shop, { readShopAddress } from "./Shop";
 
@@ -35,8 +35,8 @@ describe("Shop", () => {
     render(<Shop />);
     expect(await screen.findByRole("link", { name: /Cosmic Soul Tee/ })).toHaveAttribute("href", "/product/1");
     expect(screen.getByText("$48.50")).toBeInTheDocument();
-    expect(screen.queryByRole("button")).not.toBeInTheDocument(); // no sizes or buying here
-    expect(screen.getByRole("list", { name: "Colors of Cosmic Soul Tee" })).toHaveTextContent("Washed black");
+    expect(screen.queryByRole("button", { name: /Buy|bag|^[SML]$/ })).not.toBeInTheDocument(); // no sizes or buying here
+    expect(screen.getByRole("group", { name: "Colors of Cosmic Soul Tee" })).toHaveTextContent("Washed black");
     expect(fetchMock).toHaveBeenCalledWith("/api/products?department=men&category=t-shirts");
   });
 
@@ -55,6 +55,19 @@ describe("Shop", () => {
     serve([]);
     render(<Shop />);
     expect(await screen.findByText(/Nothing here yet/)).toBeInTheDocument();
+  });
+
+  it("shows a color's photo when it is pointed at", async () => {
+    serve([{ ...product, colors: ["Black", "Cream"], images: ["black.webp", "cream.webp"], image_colors: ["Black", "Cream"] }]);
+    const { container } = render(<Shop />);
+    const cream = await screen.findByRole("button", { name: "Cream" });
+    const shown = () => container.querySelector(".product__photos img")?.getAttribute("src");
+    expect(shown()).toContain("black.webp");
+    fireEvent.pointerEnter(cream);
+    expect(shown()).toContain("cream.webp");
+    expect(screen.getByRole("link")).toHaveAttribute("href", "/product/1?color=Cream");
+    fireEvent.click(screen.getByRole("button", { name: "Black" }));
+    expect(shown()).toContain("black.webp");
   });
 
   it("shows a single collection when asked for by name", async () => {

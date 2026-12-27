@@ -164,3 +164,41 @@ def test_collections_are_admin_only_and_renames_cannot_collide(tmp_path: Path) -
     clash = client.patch("/admin/collections", json={"name": "A", "new_name": "b"}, headers=AUTH)
     assert clash.status_code == 422
     assert client.post("/admin/collections", json={"name": "  "}, headers=AUTH).status_code == 422
+
+
+def test_photos_can_be_tagged_with_a_color(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    made = add(client, files=[photo(), photo()], colors=["Black", "Cream"], image_colors=["cream", ""])
+    assert made.status_code == 201
+    assert made.json()["image_colors"] == ["Cream", ""]
+    assert add(client, colors=["Black"], image_colors=["Pink"]).status_code == 422
+    assert len(saved_files(tmp_path)) == 2  # the rejected one left nothing behind
+
+
+def test_photos_of_a_saved_product_can_be_added_ordered_and_removed(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    product = add(client, colors=["Black", "Cream"]).json()
+    url = f"/admin/products/{product['id']}/images"
+    upload = [("images", ("c.png", photo(), "image/png"))]
+
+    assert client.post(url, files=upload).status_code == 401
+    assert client.post(url, files=upload, data={"color": "Pink"}, headers=AUTH).status_code == 422
+    added = client.post(url, files=upload, data={"color": "cream"}, headers=AUTH)
+    assert added.status_code == 201
+    assert added.json()["image_colors"] == ["", "Cream"]
+    first, second = added.json()["images"]
+
+    moved = client.put(f"{url}/{second}/main", headers=AUTH).json()
+    assert moved["images"] == [second, first] and moved["image_colors"] == ["Cream", ""]
+    assert client.delete(f"{url}/{first}").status_code == 401
+    assert client.delete(f"{url}/{first}", headers=AUTH).json()["images"] == [second]
+    assert [f.name for f in saved_files(tmp_path)] == [second]
+    assert client.delete(f"{url}/{second}", headers=AUTH).status_code == 422  # keeps one
+
+
+def test_removing_a_color_keeps_its_photos_for_any_color(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    product = add(client, colors=["Black", "Cream"], image_colors=["Cream"]).json()
+    changes = {"name": "Tee", "price": "10", "sizes": ["M"], "colors": ["Black"], "inventory": []}
+    saved = client.patch(f"/admin/products/{product['id']}", json=changes, headers=AUTH).json()
+    assert saved["images"] == product["images"] and saved["image_colors"] == [""]

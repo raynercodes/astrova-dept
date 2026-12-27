@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import ColorField from "../components/ColorField";
 import CollectionsEditor from "./CollectionsEditor";
+import SavedPhotos from "./SavedPhotos";
 import { fetchProducts, stockOf, updateProduct, type Product } from "../api/products";
 
 const splitList = (value: string): string[] => [...new Set(value.split(",").map((v) => v.trim()).filter(Boolean))];
@@ -59,6 +60,7 @@ function ProductEditor({ product, password, onChange }: EditorProps) {
   return (
     <details className="inventory__product">
       <summary>{product.name} ({total === 0 ? "Sold Out" : `${total} in stock`})</summary>
+      <SavedPhotos product={product} password={password} onChange={onChange} />
       <form className="catalog-form" onSubmit={(e) => void save(e)}>
         <label>Name<input value={name} required maxLength={120} onChange={(e) => setName(e.target.value)} /></label>
         <label>Price (USD)<input type="number" value={price} required min="0.01" max="100000" step="0.01" onChange={(e) => setPrice(e.target.value)} /></label>

@@ -8,7 +8,9 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Literal, Protocol
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from app.errors import InvalidInputError
 
 Department = Literal["men", "women", "unisex"]
 Category = Literal["t-shirts", "hoodies-jackets", "pants", "shorts"]
@@ -91,6 +93,13 @@ class Product(BaseModel):
     colors: list[str]
     collection: str
     images: list[str]  # file names; the API serves them at /products/images/{name}
+    image_colors: list[str] = []  # same order as images; "" is a photo for any color
+
+    @model_validator(mode="after")
+    def one_color_per_image(self) -> "Product":
+        # Products saved before photos had colors get "" for each one
+        self.image_colors = (self.image_colors + [""] * len(self.images))[: len(self.images)]
+        return self
     created_at: str
     inventory: list[Variant] = []
 
@@ -103,9 +112,21 @@ def stock_grid(sizes: list[str], colors: list[str], counts: dict[tuple[str, str]
     return [Variant(size=s, color=c, quantity=counts.get((s, c), 0)) for s in sizes for c in colors]
 
 
+def match_color(color: str, colors: list[str]) -> str:
+    """The product's own spelling of a color, "" for any color, or an error."""
+    if not color.strip():
+        return ""
+    found = next((c for c in colors if c.casefold() == color.strip().casefold()), None)
+    if found is None:
+        raise InvalidInputError(f"{color.strip()[:40]} isn't one of this product's colors.")
+    return found
+
+
 def updated_product(product: Product, data: ProductUpdate) -> Product:
     counts = {(v.size, v.color): v.quantity for v in data.inventory}
     return product.model_copy(update={
+        # a removed color's photos are kept, as photos for any color
+        "image_colors": [c if c in data.colors else "" for c in product.image_colors],
         "name": data.name,
         "price_cents": int(data.price * 100),
         "sizes": data.sizes,
@@ -114,11 +135,12 @@ def updated_product(product: Product, data: ProductUpdate) -> Product:
     })
 
 
-def new_product(data: ProductInput, images: list[str]) -> Product:
+def new_product(data: ProductInput, images: list[str], image_colors: list[str] | None = None) -> Product:
     return Product(
         id=uuid.uuid4().hex,
         price_cents=int(data.price * 100),
         images=images,
+        image_colors=image_colors or [],
         created_at=datetime.now(timezone.utc).isoformat(),
         inventory=stock_grid(data.sizes, data.colors, {(s, c): data.stock for s in data.sizes for c in data.colors}),
         **data.model_dump(exclude={"price", "stock"}),

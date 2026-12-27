@@ -110,4 +110,21 @@ describe("ManageCatalog", () => {
     const body = fetchMock.mock.calls.find(([url]) => url === "/api/admin/products")![1]!.body as FormData;
     expect(body.getAll("images").map((f) => (f as File).name)).toEqual(["back.png", "front.png"]);
   });
+
+  it("uploads photos under each color", async () => {
+    const fetchMock = vi.fn(async (_url: string, _options?: RequestInit) => ({ ok: true, json: async () => [] }));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<ManageCatalog password="secret" version={0} onChange={() => {}} />);
+    fireEvent.change(screen.getByLabelText(/^Colors/), { target: { value: "Black, Cream" } });
+    const file = (name: string) => ({ target: { files: [new File(["x"], name, { type: "image/png" })] } });
+    fireEvent.change(screen.getByLabelText("Add photos for Cream"), file("cream.png"));
+    fireEvent.change(screen.getByLabelText("Add photos for Black"), file("black.png"));
+    fireEvent.click(screen.getByRole("button", { name: "Preview Black" }));
+    expect(screen.getByRole("img", { name: "Preview photo 1" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("checkbox", { name: "M" }));
+    fireEvent.submit(screen.getByRole("form", { name: "Add a product" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/admin/products", expect.anything()));
+    const body = fetchMock.mock.calls.find(([url]) => url === "/api/admin/products")![1]!.body as FormData;
+    expect(body.getAll("image_colors")).toEqual(["Cream", "Black"]);
+  });
 });

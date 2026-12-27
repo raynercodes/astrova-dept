@@ -32,6 +32,7 @@ export interface Product {
   colors: string[];
   collection: string;
   images: string[];
+  image_colors?: string[]; // same order as images; "" is a photo for any color
   inventory: Variant[];
 }
 
@@ -127,3 +128,29 @@ export const deleteCollection = (password: string, name: string) =>
 /** An empty collection name takes the product out. */
 export const setProductCollection = (password: string, id: string, collection: string) =>
   adminJson(password, `products/${encodeURIComponent(id)}/collection`, "PUT", { collection });
+
+/** The photos uploaded for one color, first one first. Empty color: the untagged photos. */
+export const photosFor = (product: Product, color: string): string[] =>
+  product.images.filter((_, i) => (product.image_colors?.[i] ?? "") === color);
+
+async function changePhotos(password: string, path: string, method: string, body?: FormData): Promise<void> {
+  const response = await fetch(`${API_URL}/admin/products/${path}`, {
+    method,
+    headers: adminHeaders(password),
+    ...(body ? { body } : {}),
+  });
+  if (!response.ok) throw await failure(response, "Couldn't update the photos.");
+}
+
+export function addProductPhotos(password: string, id: string, color: string, files: File[]): Promise<void> {
+  const form = new FormData();
+  form.append("color", color);
+  files.forEach((file) => form.append("images", file));
+  return changePhotos(password, `${encodeURIComponent(id)}/images`, "POST", form);
+}
+
+export const makeMainPhoto = (password: string, id: string, name: string) =>
+  changePhotos(password, `${encodeURIComponent(id)}/images/${encodeURIComponent(name)}/main`, "PUT");
+
+export const deleteProductPhoto = (password: string, id: string, name: string) =>
+  changePhotos(password, `${encodeURIComponent(id)}/images/${encodeURIComponent(name)}`, "DELETE");

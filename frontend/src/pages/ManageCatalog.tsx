@@ -83,7 +83,10 @@ export default function ManageCatalog({ password, version, onChange }: Props) {
     form.delete("new_collection");
     sizes.forEach((s) => form.append("sizes", s));
     colors.forEach((c) => form.append("colors", c));
-    photos.forEach((p) => form.append("images", p.file));
+    photos.forEach((p) => {
+      form.append("images", p.file);
+      form.append("image_colors", colors.includes(p.color) ? p.color : "");
+    });
 
     void run(async () => {
       const saved = await createProduct(password, form);
@@ -170,7 +173,11 @@ export default function ManageCatalog({ password, version, onChange }: Props) {
         {collection === NEW_COLLECTION && (
           <label>Name for the new collection<input name="new_collection" maxLength={80} autoFocus /></label>
         )}
-        <PhotoPicker photos={photos} onAdd={(files) => setError(add(files))} onRemove={removePhoto} onMakeMain={makeMain} />
+        {/* One box for each color typed above, then one for photos that suit any color */}
+        {[...new Set(splitList(colorText)), ""].map((c) => (
+          <PhotoPicker key={c} color={c} colors={splitList(colorText)} photos={photos}
+            onAdd={(files) => setError(add(files, c))} onRemove={removePhoto} onMakeMain={makeMain} />
+        ))}
         </div>
         <ProductPreview name={draft.name} price={draft.price} sizes={draft.sizes} colors={splitList(colorText)} photos={photos} />
         <div className="product-form__submit">

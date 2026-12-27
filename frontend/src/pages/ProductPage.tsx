@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchProducts, formatPrice, imageUrl, startCheckout, stockOf, type Product } from "../api/products";
+import { fetchProducts, formatPrice, imageUrl, photosFor, startCheckout, stockOf, type Product } from "../api/products";
 import { addToBag } from "../cart";
 
 /** "/product/abc" -> "abc" */
@@ -7,7 +7,10 @@ export const productIdFrom = (path: string): string => path.split("/").filter(Bo
 
 function Details({ product }: { product: Product }) {
   // Start on a size that can actually be bought
-  const first = product.inventory?.find((v) => v.quantity > 0);
+  // A color picked on the shop card arrives as ?color=
+  const [wanted] = useState(() => new URLSearchParams(window.location.search).get("color") ?? "");
+  const inStock = product.inventory?.filter((v) => v.quantity > 0) ?? [];
+  const first = inStock.find((v) => v.color === wanted) ?? inStock[0];
   const [photo, setPhoto] = useState(0);
   const [size, setSize] = useState(first?.size ?? product.sizes[0] ?? "");
   const [pickedColor, setColor] = useState(first?.color ?? "");
@@ -18,7 +21,10 @@ function Details({ product }: { product: Product }) {
   const color = available.includes(pickedColor) ? pickedColor : (available[0] ?? "");
   const soldOut = color === "";
   const sizeSoldOut = (s: string) => product.colors.every((c) => stockOf(product, s, c) === 0);
-  const shown = product.images[photo];
+  // This color's photos, then the ones for any color. A color with none shows everything.
+  const own = color ? photosFor(product, color) : [];
+  const photos = own.length ? [...own, ...photosFor(product, "")] : product.images;
+  const shown = photos[photo] ?? photos[0];
 
   async function buyNow() {
     setBusy(true);
@@ -37,9 +43,9 @@ function Details({ product }: { product: Product }) {
         <div className="product__photos">
           {shown && <img key={shown} className="detail__photo" src={imageUrl(shown)} alt={`${product.name}, photo ${photo + 1}`} />}
         </div>
-        {product.images.length > 1 && (
+        {photos.length > 1 && (
           <div className="detail__thumbs" role="group" aria-label="Photos">
-            {product.images.map((name, i) => (
+            {photos.map((name, i) => (
               <button key={name} type="button" aria-label={`Show photo ${i + 1}`} aria-pressed={photo === i} onClick={() => setPhoto(i)}>
                 <img src={imageUrl(name)} alt="" />
               </button>
@@ -55,7 +61,7 @@ function Details({ product }: { product: Product }) {
         <div className="chips" role="group" aria-label="Size">
           {product.sizes.map((v) => (
             <button key={v} type="button" className={sizeSoldOut(v) ? "chip chip--out" : "chip"} aria-pressed={size === v}
-              aria-label={sizeSoldOut(v) ? `${v}, sold out` : v} onClick={() => { setSize(v); setMessage(""); }}>
+              aria-label={sizeSoldOut(v) ? `${v}, sold out` : v} onClick={() => { setSize(v); setPhoto(0); setMessage(""); }}>
               {v}
             </button>
           ))}
@@ -64,7 +70,7 @@ function Details({ product }: { product: Product }) {
         {/* key: a new size fades its own colors in */}
         <div key={size} className="chips chips--fade" role="group" aria-label="Color">
           {available.map((v) => (
-            <button key={v} type="button" className="chip" aria-pressed={color === v} onClick={() => { setColor(v); setMessage(""); }}>
+            <button key={v} type="button" className="chip" aria-pressed={color === v} onClick={() => { setColor(v); setPhoto(0); setMessage(""); }}>
               {v}
             </button>
           ))}

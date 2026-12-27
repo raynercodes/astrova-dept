@@ -20,6 +20,7 @@ from app.products import (
     ProductInput,
     ProductStore,
     ProductUpdate,
+    match_color,
     new_product,
     updated_product,
 )
@@ -71,7 +72,7 @@ def catalog_router(
         length = request.headers.get("content-length", "")
         if not length.isdigit() or int(length) > MAX_REQUEST:
             raise InvalidInputError("That upload is too large.")
-        async with request.form(max_files=MAX_IMAGES, max_fields=60) as form:
+        async with request.form(max_files=MAX_IMAGES, max_fields=90) as form:
             try:
                 data = ProductInput(
                     name=form.get("name", ""),
@@ -90,6 +91,11 @@ def catalog_router(
             if not uploads:
                 raise InvalidInputError("Add at least one photo.")
             raw = [await f.read(MAX_BYTES + 1) for f in uploads]
+            # one "image_colors" entry per photo, in the same order
+            picked = [str(c) for c in form.getlist("image_colors")]
+            if picked and len(picked) != len(uploads):
+                raise InvalidInputError("Check the photo colors.")
+            image_colors = [match_color(c, data.colors) for c in picked]
 
         # Check every photo before saving any, so a bad one leaves nothing behind
         clean = [await run_in_threadpool(process_image, item) for item in raw]
@@ -102,7 +108,7 @@ def catalog_router(
             for name in names:
                 photos.delete(name)
             raise
-        product = new_product(data, names)
+        product = new_product(data, names, image_colors)
         try:
             await run_in_threadpool(store.add, product)
         except Exception:
@@ -121,6 +127,68 @@ def catalog_router(
         saved = updated_product(product, changes)
         store.replace(saved)
         logger.info("product updated: %s", product_id)
+        return saved
+
+    def find(store: ProductStore, product_id: str) -> Product:
+        product = next((p for p in store.all() if p.id == product_id), None)
+        if product is None:
+            raise NotFoundError("That product is already gone.")
+        return product
+
+    def with_photos(store: ProductStore, product: Product, photos: list[tuple[str, str]]) -> Product:
+        saved = product.model_copy(update={"images": [n for n, _ in photos], "image_colors": [c for _, c in photos]})
+        store.replace(saved)
+        return saved
+
+    # Photos of a product that is already saved
+    @router.post("/admin/products/{product_id}/images", status_code=201, dependencies=[Depends(require_admin)])
+    async def add_photos(product_id: str, request: Request) -> Product:
+        store, files = stores()
+        length = request.headers.get("content-length", "")
+        if not length.isdigit() or int(length) > MAX_REQUEST:
+            raise InvalidInputError("That upload is too large.")
+        async with request.form(max_files=MAX_IMAGES, max_fields=5) as form:
+            uploads = [f for f in form.getlist("images") if isinstance(f, UploadFile)]
+            color = str(form.get("color", ""))
+            raw = [await f.read(MAX_BYTES + 1) for f in uploads]
+        if not raw:
+            raise InvalidInputError("Add at least one photo.")
+        product = await run_in_threadpool(find, store, product_id)
+        color = match_color(color, product.colors)
+        if len(product.images) + len(raw) > MAX_IMAGES:
+            raise InvalidInputError(f"Up to {MAX_IMAGES} photos per product.")
+        clean = [await run_in_threadpool(process_image, item) for item in raw]
+        names = [files.save(item) for item in clean]
+        try:
+            return await run_in_threadpool(
+                with_photos, store, product,
+                [*zip(product.images, product.image_colors), *((n, color) for n in names)],
+            )
+        except Exception:
+            for name in names:
+                files.delete(name)
+            raise
+
+    @router.put("/admin/products/{product_id}/images/{name}/main", dependencies=[Depends(require_admin)])
+    def make_main_photo(product_id: str, name: str) -> Product:
+        """Move a photo to the front, so it is the first one shown for its color."""
+        store = stores()[0]
+        product = find(store, product_id)
+        photos = list(zip(product.images, product.image_colors))
+        if name not in product.images:
+            raise NotFoundError("No such image.")
+        return with_photos(store, product, sorted(photos, key=lambda photo: photo[0] != name))
+
+    @router.delete("/admin/products/{product_id}/images/{name}", dependencies=[Depends(require_admin)])
+    def delete_photo(product_id: str, name: str) -> Product:
+        store, files = stores()
+        product = find(store, product_id)
+        if name not in product.images:
+            raise NotFoundError("No such image.")
+        if len(product.images) == 1:
+            raise InvalidInputError("A product needs at least one photo. Add another first.")
+        saved = with_photos(store, product, [p for p in zip(product.images, product.image_colors) if p[0] != name])
+        files.delete(name)
         return saved
 
     def existing_collection(store: ProductStore, name: str) -> str:

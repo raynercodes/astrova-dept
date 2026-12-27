@@ -58,10 +58,21 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 @keyframes fade { from { opacity: 0; } }
 
 /* ---------- Search icon ---------- */
-.header-search > button { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; color: inherit; cursor: pointer; }
-.header-search svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.4; }
-.header-search__panel { position: absolute; right: 24px; top: 100%; width: min(420px, 90vw); padding: 4px 16px; background: var(--black); border: 1px solid #333338; animation: fade 0.2s ease both; }
-.header-search__panel .drawer__search { margin: 8px 0; }
+.header-search > button { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 1px solid #3a3a40; border-radius: 50%; color: inherit; cursor: pointer; transition: border-color 0.25s, box-shadow 0.25s; }
+.header-search > button:hover, .header-search > button[aria-expanded="true"] { border-color: var(--silver); box-shadow: 0 0 14px rgba(217, 217, 220, 0.35); }
+.header-search svg { grid-area: 1 / 1; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; transition: opacity 0.25s, transform 0.35s; }
+.header-search__cross, .header-search [aria-expanded="true"] .header-search__lens { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+.header-search [aria-expanded="true"] .header-search__cross { opacity: 1; transform: none; }
+/* Across the whole page, unrolling downwards, then the line draws out from the middle */
+.header-search__panel { position: absolute; left: 0; right: 0; top: 100%; padding: 34px 24px 40px; background: var(--black); border-bottom: 1px solid #333338; animation: unroll 0.35s ease both; }
+.header-search__panel .drawer__search { position: relative; display: flex; gap: 12px; width: min(720px, 100%); margin: 0 auto; animation: rise 0.35s 0.12s ease both; }
+.header-search__panel .drawer__search::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--silver); animation: draw 0.5s 0.2s ease both; }
+.header-search__panel input { flex: 1; min-width: 0; padding: 12px 0; background: none; border: 0; border-radius: 0; color: var(--white); font-family: var(--serif); font-size: 30px; }
+.header-search__panel input:focus { outline: none; } /* the drawn line shows where you are */
+.header-search__panel button[type="submit"] { padding: 0 8px; background: none; border: 0; color: var(--silver); font: inherit; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer; }
+.header-search__panel button[type="submit"]:focus-visible { outline: 1px solid var(--silver); }
+@keyframes unroll { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0); } }
+@keyframes draw { from { transform: scaleX(0); } }
 
 /* ---------- Shopping bag icon ---------- */
 .bag { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
@@ -391,7 +402,13 @@ h1 { width: 100%; }
 
 /* ---------- Product links and product page ---------- */
 .product__colors { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; list-style: none; }
-.product__colors li { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--muted); }
+.product__colors button { min-height: 32px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+.product__colors button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+.saved-photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0 20px 16px; }
+.photos, .catalog-form fieldset.photos { min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.photos legend { padding: 0 6px; font-size: 13px; }
+label.photos__add { position: relative; display: grid; place-content: center; justify-items: center; aspect-ratio: 4 / 5; border: 1px dashed var(--muted); border-radius: 6px; cursor: pointer; text-align: center; }
+.photos__add input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
 .product__link { display: block; transition: opacity 0.2s, transform 0.2s; }
 .product__link:hover { transform: translateY(-3px); }
 .product__link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
@@ -411,6 +428,13 @@ h1 { width: 100%; }
 
 .footer__motion { display: block; margin: 8px auto 0; padding: 8px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
 @media (max-width: 800px) { .footer__motion { display: none; } }
+
+/* The top bar's search drops the drawer's boxed look (must come after the .drawer__search rules) */
+.header-search__panel .drawer__search { border: 0; box-shadow: none; }
+.header-search__panel .drawer__search input { padding: 12px 0; font-family: var(--serif); font-size: 30px; }
+.header-search__panel .drawer__search button { padding: 0 8px; background: none; color: var(--silver); font-size: 12px; letter-spacing: 0.22em; }
+.header-search__panel .drawer__search button:hover { color: var(--white); letter-spacing: 0.32em; }
+.header-search__panel input::-webkit-search-cancel-button { -webkit-appearance: none; }
 
 /* ---------- Footer reveal on scroll ---------- */
 .footer { transition: opacity 0.7s ease, transform 0.7s ease; }

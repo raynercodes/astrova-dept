@@ -17,22 +17,22 @@ check() { # path, then each acceptable version ("-" means the file doesn't exist
   fail "$path has changes I haven't seen. Send it to Claude; nothing was modified."
 }
 check ".gitignore" e4998174a0ed4ec200a30370fc079fd28da47011 13c7e4c80404058149dda6eff0bad9258fc9cbc1 cf0868811727f5414f75c7506ae1b41208f08ba0
-check "backend/README.md" ce5770cef55d281f7c8cb7a5e75a1946924140b8 12fdea94f60b455f6275035f1226b0becb5df7ba 6005e0e1236e2442435edf35e2a8bdc18ecb6df1 0324a3ac09c6c57399ffc1a489966c0e766056d0 ab0e8614614651a5bcb810efde0936ce1b3c7114 4d0c39e16a66b5f7698bb32cdbbdc4dcbca895a7
-check "backend/app/catalog.py" - 79d5c9381b4e6fe3a24aad91f691661a8cf8ad54 37958ae1771ac3f1a72b9f86ea309ebdf08d6336 12264a9403db6639e001b0b664f0e8dd9e7c660a
+check "backend/README.md" ce5770cef55d281f7c8cb7a5e75a1946924140b8 12fdea94f60b455f6275035f1226b0becb5df7ba 6005e0e1236e2442435edf35e2a8bdc18ecb6df1 0324a3ac09c6c57399ffc1a489966c0e766056d0 ab0e8614614651a5bcb810efde0936ce1b3c7114 4d0c39e16a66b5f7698bb32cdbbdc4dcbca895a7 5dd73f358189c90c713558325d411cb7bf7b015c
+check "backend/app/catalog.py" - 79d5c9381b4e6fe3a24aad91f691661a8cf8ad54 37958ae1771ac3f1a72b9f86ea309ebdf08d6336 12264a9403db6639e001b0b664f0e8dd9e7c660a aa5f2535f82bfa6858a2836974a4d8e7d4fae2d9
 check "backend/app/checkout.py" - fa24dcd23f2dc1a415471ea4acf7772affeceebc 12f63149c0627a80446c9d007f948e1ef67e5d89
 check "backend/app/config.py" 1ab57551e479092745083bf3634ab0a67d40e560 ca2d462606b13e21dae183c5edf949475f614886 e3bd7256efd065be2976dc512f847db94bd7ec58 3ad26c87c80ee47ade4ec2b610aa7c1c7d8fba1f c8ad62f3ff556b436cf0a52614c5d3c37a2a477d
 check "backend/app/errors.py" 41c17efa09e2c72ba76c67f52b97c84c9b059e5f 9a41bcedf7d0e65e1db5f02253264e592c5d4a8d 82294b612ec302f2ca900122dfe56c1a4420e488 70e5e3522c8065b7ff9d1b56799cfdbf212553db
-check "backend/app/images.py" - b0b52e02a521e3ec38e14b4d0176e9d27176db8c
+check "backend/app/images.py" - b0b52e02a521e3ec38e14b4d0176e9d27176db8c 8de2bf101d4143a5f0c5211b404b1b32d09b8872
 check "backend/app/main.py" 052eaf90c361dfc36b17430aaa02c87f4f231c79 6f5b5cb39a384f1fff5fbd9a08108ceeadace3e9 4a9dbe3d637c29c3ee96a468bc068013ac88840a 26b63431d999dc3173ca98f317bcbdffbc1d5482 8ccb5ee4c66809c92138e0cb813fa7869c7dcebb e1543fb1291217403c667fb8c5ccf4f791781e18
 check "backend/app/metrics.py" - 860404e4d027151d20a7018b892e22097c54420c
 check "backend/app/payments.py" - d4f18bc35daf674cd66a6513018a6467f339f14a
-check "backend/app/products.py" - 42539e6da0e20fee893d47f624241f44c5d36f3e fcd3f972928ed2976a6a7b393e1130b8f2993842 7310966b87ffafb9e7e0eaf4179c1e14f1a71d8e
+check "backend/app/products.py" - 42539e6da0e20fee893d47f624241f44c5d36f3e fcd3f972928ed2976a6a7b393e1130b8f2993842 7310966b87ffafb9e7e0eaf4179c1e14f1a71d8e aaf805143c6c39c93859fe053e6cfc0447973734
 check "backend/app/schemas.py" - 50c7cd759d303e329f37f1ceee7e0a31e1e9b495
 check "backend/app/security.py" - 8a4f851f123ee5687867582497409fac5d93755b 850eafb796ef93e71c8a3842288ba842164ba1ad
 check "backend/app/subscribers.py" - 792abe8ad853e9f726ceec9531fce6826ac6a063 c0cb4b4b2f5c3f1de82d752226b073705509d756
 check "backend/requirements.txt" 5c9abf0023c03e62036cfedba6ebf85275537531 2e91c2968491a4a5e5a39dff8a2b0e284d593032 bbf88c2b937af4b687f4d3be67809d97a478e14d
 check "backend/tests/test_admin.py" - 81df6f56eb981ed31ddd02b7bbffa61c4376190a 396ea3f26b5479bb00340bac4ecb715162634916
-check "backend/tests/test_catalog.py" - 39fa4cca78ef030fda32b40b0cdb5e4b95d85d62 0f033f20b930755c6f502ebd6e84264dcaae1342 6c0e223dfe6b54a4b736e6529218dd7a675eeca2
+check "backend/tests/test_catalog.py" - 39fa4cca78ef030fda32b40b0cdb5e4b95d85d62 0f033f20b930755c6f502ebd6e84264dcaae1342 6c0e223dfe6b54a4b736e6529218dd7a675eeca2 1b4415a2881144b170d3f0519871fda4acc30587
 check "backend/tests/test_checkout.py" - 568781597f06762302f125cd0a312b0b30730814 c098eeee2aa206abaf7b0df471d26816404e72a2
 check "backend/tests/test_subscribe.py" - de31447827cb94fd47e805c2cd8e36d71c276837
 check "frontend/package.json" d954fab712ede8786872b99167a378791d02fc42 124c20a32062302493e13c384093eee5e1bb507b
@@ -40,7 +40,7 @@ check "frontend/src/App.test.tsx" bf5fd0b45a624370dd8f1ae71943825f53a7c6e4 a5847
 check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9 0bb9d7b9958d3b153b2d8bc0f562052adfde9395 aab1322d4ab6ae98124a8baf8b844eb905b6f3e2
 check "frontend/src/api/admin.ts" - 058764c737ea89209239d0885882b820dca60aed a1fab86168ead0d1350087631ebb921f1c3438c9
 check "frontend/src/api/checkout.test.ts" - 4dda5f4e22c41cccf73d536d1f1019d7e5bdf515
-check "frontend/src/api/products.ts" - 8361a98fbd2700c6397310dea5afb45240b28ef5 867b5a76ce74840a47b607d27fd6ba3d373be2d1 e4db4179e0ba79050a971f07c171f10a01c47042
+check "frontend/src/api/products.ts" - 8361a98fbd2700c6397310dea5afb45240b28ef5 867b5a76ce74840a47b607d27fd6ba3d373be2d1 e4db4179e0ba79050a971f07c171f10a01c47042 0c0e79e6cea20fff8e52b11a0f5407caa80e7cfd
 check "frontend/src/api/subscribe.ts" - 93b44523002e03b00a5cc75bb285393e9eb6d7b4
 check "frontend/src/assets/galaxy-horizontal-still.svg" - feaa413987674aea6e0b687126930a3cffd8b9d7
 check "frontend/src/assets/galaxy-horizontal.svg" - 5db3a8dcfab0bb86cf6c6536c6cec1cc26619766 c6310ce612033fc100833f762965f539cadce872
@@ -62,38 +62,40 @@ check "frontend/src/components/Footer.test.tsx" - 58b0a65fd5ff9edf37021b8fe440c6
 check "frontend/src/components/Footer.tsx" - 759d675c8b52086498ce7d4307d3d76d24e2fb4e 2d9a8fbb285602307017045a75cceb3b3c4270bc 8f6c8ff92b3a131631b4f19cc96e2fe189079578 31c1a5084ace7d8f978585a7c04b230eae94f054 9ee2b81729e394ac1bac1860ebe3c8b105eca1d0 023cdf9827e334b719f42b7bdd5843d1167ce62f 0e75f5ba4436f36d70a671e3a882195aa769df43
 check "frontend/src/components/Header.test.tsx" - 3f447a5133fa0483ce938aaa35f92118bc93623d
 check "frontend/src/components/Header.tsx" - 3aaad1c0a6d414566fa39a9121fd16ec69005c65 633d4a8b0441060bde4bc9cb9a4526f0408e0b9c
-check "frontend/src/components/HeaderSearch.tsx" - 06727182e55e5f7e8040a3c10efb2273d5fd744e
+check "frontend/src/components/HeaderSearch.tsx" - 06727182e55e5f7e8040a3c10efb2273d5fd744e 21644b1e03ebba08d45fb6905d298d37ae56f39f
 check "frontend/src/components/Hero.tsx" - 5a919e4c6f7f4488a3b0cc99790c32a920057b50 2cea39a785f39d796a1466cbe4e945c504f1facb 56014f123aa67a8edb2bd00a63f393d05a9c370b ff1ea9166eb1c8e5449caec9b3f54e36d026fa15
 check "frontend/src/components/Menu.test.tsx" - b027a41922590a41ceb51bd18116650d16dd0cd7 f7a1e593541e74a5900b662d4152abd28d44c992 9eeb77dc3cbbf98fe47139b309b1b429b2fcb6e6
 check "frontend/src/components/Menu.tsx" - 310121a4bf62e16279f91db82998b0da1c96727f 60bce27685ec5224d71fb5b8c353cef0d1ce70d1 6c61f16aac19a7f3d51f24b86580aefc6f7f1b07
-check "frontend/src/components/PhotoPicker.tsx" - 444f68f7e79c5b1ddd0da7b718055e8a4ff88a1b
-check "frontend/src/components/ProductPreview.tsx" - fee82cfc30862510acb818f7951cd0dee8ce9d61 63dbc7a46d7228ae4e285f5bfe38533dfb6f5e43
+check "frontend/src/components/PhotoPicker.tsx" - 444f68f7e79c5b1ddd0da7b718055e8a4ff88a1b 34e1b934ae09b1fa7f7223c0c3a51276a6f2349a
+check "frontend/src/components/ProductPreview.tsx" - fee82cfc30862510acb818f7951cd0dee8ce9d61 63dbc7a46d7228ae4e285f5bfe38533dfb6f5e43 845f06c8be44d40701c6f1d16bc976d4cba5b55b
 check "frontend/src/components/SearchForm.tsx" - c41af8ce89448b2d0761d74ba46a38863033860f
 check "frontend/src/components/Showcase.test.tsx" - eae184de5fb2bb167e6a44d0fe8eab2b2e9aa4eb
 check "frontend/src/components/Showcase.tsx" - b645d5936381918447530f60b84e74b2fe7a2fd4 80b725b02cfc4435370ee79fa0b787c369003195
 check "frontend/src/components/SignupForm.tsx" - 0f6b7671a04ecd60894f3f50c275b37a8bf4a1e6 68288f3beb95bd5472ed2d92be1452696beb6ab0 24b23d04550d63882001d8d7ca2d392b9178255a
-check "frontend/src/components/usePhotos.ts" - 941a05680d56e1b5505a2887f213f9f671983c9e
+check "frontend/src/components/usePhotos.ts" - 941a05680d56e1b5505a2887f213f9f671983c9e 3340b0b908b91bcc842bf98e613d4cde4b1bce28
 check "frontend/src/components/useReveal.ts" - 5c37c9aa80d23edcdf347b40e9004c979c1ae6fa
 check "frontend/src/main.tsx" 6ec251fa6dc856480c31d4a8950c462083bef13d 6ad207861911c5a7d2ca6024adce1f4525ff81ee
 check "frontend/src/navigation.ts" - eaba515f0c70e4ec0cd82cb274a97cef08ac9aab 1c9e3a0e4070977e17eda50ab570d0acebb7ce15
 check "frontend/src/pages/Admin.test.tsx" - 339c31fdf1ce6b46b19aa356d87e2d92fb92db91 237c244ec818ce9cb59ba48b08a44e3a8244a3a9 31bb4f23c47c1f7e408f54e3e93804fb12069d21
 check "frontend/src/pages/Admin.tsx" - 1dd8a02c05f9b91210e5c86ff8ad3922d194a105 93f000889974c2dabb61fec7ee2080711ba56174 a869448b0bbc96b02ceb1402bea5a74e866d09bf
 check "frontend/src/pages/Cart.test.tsx" - 0154660e9731e669212b67563ed252bd934dc418 76c07f387dbe1de5dac936edfd99e115cd79ff0b
-check "frontend/src/pages/Cart.tsx" - 7743528ee0f84873e8280a00ef250ba89e52aafc 344a00e964644db3cd1ec86175e1bdcbb73c65bb
+check "frontend/src/pages/Cart.tsx" - 7743528ee0f84873e8280a00ef250ba89e52aafc 344a00e964644db3cd1ec86175e1bdcbb73c65bb 858bdc79601e7568379fead072a97df58c2d0813
 check "frontend/src/pages/CheckoutSuccess.tsx" - ad91a31e441d796cda49ac4c76d55b9c07d715ae
 check "frontend/src/pages/CollectionsEditor.test.tsx" - c81a439cf0859bfcbf74a0773d691f0335893eef
 check "frontend/src/pages/CollectionsEditor.tsx" - c97a4260dd4a271c24797fafaf5032c633d83137
 check "frontend/src/pages/EditInventory.test.tsx" - fb4347dbe4f0bbf85521b2bf81c1b73a3f3cddab b33625ee7cfca2b25d99c814ec03fb36e42e21d5
-check "frontend/src/pages/EditInventory.tsx" - c92ba47e88940dad145a8c01fadd716e2eb0bf4f 984a95fec788fe69d23765c356f9d04e14b862c9
-check "frontend/src/pages/ManageCatalog.test.tsx" - 7180e335a7594b366b2b7593d780f070b2cdadc4 430e33cc8a8ff0664f2e27324404b412669f7c24 e649b495a697ea0dee00c41d430f627106ca5c3f
-check "frontend/src/pages/ManageCatalog.tsx" - 7d400fc1fccca4533dd76bb974b82d1832d53440 9597544acdfd41a8d750488c46ce6564e852039b d2d6b4635912be075ec60b215de7714b46d49636
-check "frontend/src/pages/ProductPage.test.tsx" - 6e475e51d438b4a54bbfaf18d9dfe11c0d81d9d3
-check "frontend/src/pages/ProductPage.tsx" - ddeb6566aae96f85abf07113f235c9526a24d742
-check "frontend/src/pages/Shop.test.tsx" - 74c61ec5c93a281ec4176bac6e9af2dba321fb3d 928455da214d5af92b8f879d72bd971cfe355cac 76cbc1a067194c50d8f4f294330e19cc31055f67 4e4551ff91fc16fc8ba42ffc055193edc39a28f9 239519d0c312adf6a1a5fb2b59343c2da37a630b
-check "frontend/src/pages/Shop.tsx" - d70118d645098a4ecf8d221ca63c2a501f5d3c07 fb327c4b0d37d413489e54af18fd3d1c7df9c9e2 23d7f28cf358f8061cda569aefdcad9dedd8819e dddb3506d48724beb600194e202c1d8b404e5ea0 acbda9e0e1c60bd8cb1e36c8dbaea7d42c3473ba
+check "frontend/src/pages/EditInventory.tsx" - c92ba47e88940dad145a8c01fadd716e2eb0bf4f 984a95fec788fe69d23765c356f9d04e14b862c9 cecce36a651837ca7cade86954894a983b6afdc9
+check "frontend/src/pages/ManageCatalog.test.tsx" - 7180e335a7594b366b2b7593d780f070b2cdadc4 430e33cc8a8ff0664f2e27324404b412669f7c24 e649b495a697ea0dee00c41d430f627106ca5c3f e00e059cda26cc4873c3e9773d76405c0fcbec80
+check "frontend/src/pages/ManageCatalog.tsx" - 7d400fc1fccca4533dd76bb974b82d1832d53440 9597544acdfd41a8d750488c46ce6564e852039b d2d6b4635912be075ec60b215de7714b46d49636 0f6c1003e9ca1fde8ba6d4863975400e742084d3
+check "frontend/src/pages/ProductPage.test.tsx" - 6e475e51d438b4a54bbfaf18d9dfe11c0d81d9d3 942c9ed23bfc50a0012db38b3aee75ca9fceb8ef
+check "frontend/src/pages/ProductPage.tsx" - ddeb6566aae96f85abf07113f235c9526a24d742 123c32c0b5b1f4e6e6cd022bf95ef9ab7e8b1d77
+check "frontend/src/pages/SavedPhotos.test.tsx" - 2e96d86d78a2c9cacdf5eb1780f87f32c5bcfff5
+check "frontend/src/pages/SavedPhotos.tsx" - edb88f09a3949bc63ca7ecd0005a901745a945de
+check "frontend/src/pages/Shop.test.tsx" - 74c61ec5c93a281ec4176bac6e9af2dba321fb3d 928455da214d5af92b8f879d72bd971cfe355cac 76cbc1a067194c50d8f4f294330e19cc31055f67 4e4551ff91fc16fc8ba42ffc055193edc39a28f9 239519d0c312adf6a1a5fb2b59343c2da37a630b 8ea97ce777a7063d8a90b5d6bccea3a68237e312
+check "frontend/src/pages/Shop.tsx" - d70118d645098a4ecf8d221ca63c2a501f5d3c07 fb327c4b0d37d413489e54af18fd3d1c7df9c9e2 23d7f28cf358f8061cda569aefdcad9dedd8819e dddb3506d48724beb600194e202c1d8b404e5ea0 acbda9e0e1c60bd8cb1e36c8dbaea7d42c3473ba 89dd69e1cce45708bdc546940f65b8cadf8de81a
 check "frontend/src/pages/adminViews.ts" - ae067ae420719342cda7c292c970babec37fca00
 check "frontend/src/preferences.ts" - 1e7cbb3bf01ad20aeac81d40be983e64fc2dd8f9
-check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3
+check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3 aaa56b19d7a4b70a2fb36ad06240073f2e9a5b9c
 check "frontend/vite.config.ts" 48cdfc7240e96a2273065e4d13ffe38f1a759abf a0f195aae042a34c122bd284272bc8f7cfa8a62a
 
 echo '==> Writing files'
@@ -152,6 +154,9 @@ characters is set. Replace this with real accounts before going online.
 
 Add products at http://localhost:5173/admin under **Manage Catalog**. In development they are
 saved to `backend/catalog.db` and photos to `backend/uploads/` (neither is committed).
+**Photos by color:** upload photos under each color, when adding a product or later under Edit
+Catalog and Inventory. The first photo of a color is what shoppers see when they pick it.
+
 **Collections:** create them under Manage Catalog; rename them and add or remove products under
 Edit Catalog and Inventory. A product is in one collection at a time, and only collections with
 products appear on the shop's Collections page.
@@ -194,6 +199,7 @@ from app.products import (
     ProductInput,
     ProductStore,
     ProductUpdate,
+    match_color,
     new_product,
     updated_product,
 )
@@ -245,7 +251,7 @@ def catalog_router(
         length = request.headers.get("content-length", "")
         if not length.isdigit() or int(length) > MAX_REQUEST:
             raise InvalidInputError("That upload is too large.")
-        async with request.form(max_files=MAX_IMAGES, max_fields=60) as form:
+        async with request.form(max_files=MAX_IMAGES, max_fields=90) as form:
             try:
                 data = ProductInput(
                     name=form.get("name", ""),
@@ -264,6 +270,11 @@ def catalog_router(
             if not uploads:
                 raise InvalidInputError("Add at least one photo.")
             raw = [await f.read(MAX_BYTES + 1) for f in uploads]
+            # one "image_colors" entry per photo, in the same order
+            picked = [str(c) for c in form.getlist("image_colors")]
+            if picked and len(picked) != len(uploads):
+                raise InvalidInputError("Check the photo colors.")
+            image_colors = [match_color(c, data.colors) for c in picked]
 
         # Check every photo before saving any, so a bad one leaves nothing behind
         clean = [await run_in_threadpool(process_image, item) for item in raw]
@@ -276,7 +287,7 @@ def catalog_router(
             for name in names:
                 photos.delete(name)
             raise
-        product = new_product(data, names)
+        product = new_product(data, names, image_colors)
         try:
             await run_in_threadpool(store.add, product)
         except Exception:
@@ -295,6 +306,68 @@ def catalog_router(
         saved = updated_product(product, changes)
         store.replace(saved)
         logger.info("product updated: %s", product_id)
+        return saved
+
+    def find(store: ProductStore, product_id: str) -> Product:
+        product = next((p for p in store.all() if p.id == product_id), None)
+        if product is None:
+            raise NotFoundError("That product is already gone.")
+        return product
+
+    def with_photos(store: ProductStore, product: Product, photos: list[tuple[str, str]]) -> Product:
+        saved = product.model_copy(update={"images": [n for n, _ in photos], "image_colors": [c for _, c in photos]})
+        store.replace(saved)
+        return saved
+
+    # Photos of a product that is already saved
+    @router.post("/admin/products/{product_id}/images", status_code=201, dependencies=[Depends(require_admin)])
+    async def add_photos(product_id: str, request: Request) -> Product:
+        store, files = stores()
+        length = request.headers.get("content-length", "")
+        if not length.isdigit() or int(length) > MAX_REQUEST:
+            raise InvalidInputError("That upload is too large.")
+        async with request.form(max_files=MAX_IMAGES, max_fields=5) as form:
+            uploads = [f for f in form.getlist("images") if isinstance(f, UploadFile)]
+            color = str(form.get("color", ""))
+            raw = [await f.read(MAX_BYTES + 1) for f in uploads]
+        if not raw:
+            raise InvalidInputError("Add at least one photo.")
+        product = await run_in_threadpool(find, store, product_id)
+        color = match_color(color, product.colors)
+        if len(product.images) + len(raw) > MAX_IMAGES:
+            raise InvalidInputError(f"Up to {MAX_IMAGES} photos per product.")
+        clean = [await run_in_threadpool(process_image, item) for item in raw]
+        names = [files.save(item) for item in clean]
+        try:
+            return await run_in_threadpool(
+                with_photos, store, product,
+                [*zip(product.images, product.image_colors), *((n, color) for n in names)],
+            )
+        except Exception:
+            for name in names:
+                files.delete(name)
+            raise
+
+    @router.put("/admin/products/{product_id}/images/{name}/main", dependencies=[Depends(require_admin)])
+    def make_main_photo(product_id: str, name: str) -> Product:
+        """Move a photo to the front, so it is the first one shown for its color."""
+        store = stores()[0]
+        product = find(store, product_id)
+        photos = list(zip(product.images, product.image_colors))
+        if name not in product.images:
+            raise NotFoundError("No such image.")
+        return with_photos(store, product, sorted(photos, key=lambda photo: photo[0] != name))
+
+    @router.delete("/admin/products/{product_id}/images/{name}", dependencies=[Depends(require_admin)])
+    def delete_photo(product_id: str, name: str) -> Product:
+        store, files = stores()
+        product = find(store, product_id)
+        if name not in product.images:
+            raise NotFoundError("No such image.")
+        if len(product.images) == 1:
+            raise InvalidInputError("A product needs at least one photo. Add another first.")
+        saved = with_photos(store, product, [p for p in zip(product.images, product.image_colors) if p[0] != name])
+        files.delete(name)
         return saved
 
     def existing_collection(store: ProductStore, name: str) -> str:
@@ -520,7 +593,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 from app.errors import InvalidInputError
 
-MAX_IMAGES = 6
+MAX_IMAGES = 24  # per product, across all its colors
 MAX_BYTES = 5 * 1024 * 1024
 MAX_PIXELS = 40_000_000  # a tiny file can unpack into a huge image
 _NAME = re.compile(r"[0-9a-f]{32}\.webp")
@@ -790,7 +863,9 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Literal, Protocol
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from app.errors import InvalidInputError
 
 Department = Literal["men", "women", "unisex"]
 Category = Literal["t-shirts", "hoodies-jackets", "pants", "shorts"]
@@ -873,6 +948,13 @@ class Product(BaseModel):
     colors: list[str]
     collection: str
     images: list[str]  # file names; the API serves them at /products/images/{name}
+    image_colors: list[str] = []  # same order as images; "" is a photo for any color
+
+    @model_validator(mode="after")
+    def one_color_per_image(self) -> "Product":
+        # Products saved before photos had colors get "" for each one
+        self.image_colors = (self.image_colors + [""] * len(self.images))[: len(self.images)]
+        return self
     created_at: str
     inventory: list[Variant] = []
 
@@ -885,9 +967,21 @@ def stock_grid(sizes: list[str], colors: list[str], counts: dict[tuple[str, str]
     return [Variant(size=s, color=c, quantity=counts.get((s, c), 0)) for s in sizes for c in colors]
 
 
+def match_color(color: str, colors: list[str]) -> str:
+    """The product's own spelling of a color, "" for any color, or an error."""
+    if not color.strip():
+        return ""
+    found = next((c for c in colors if c.casefold() == color.strip().casefold()), None)
+    if found is None:
+        raise InvalidInputError(f"{color.strip()[:40]} isn't one of this product's colors.")
+    return found
+
+
 def updated_product(product: Product, data: ProductUpdate) -> Product:
     counts = {(v.size, v.color): v.quantity for v in data.inventory}
     return product.model_copy(update={
+        # a removed color's photos are kept, as photos for any color
+        "image_colors": [c if c in data.colors else "" for c in product.image_colors],
         "name": data.name,
         "price_cents": int(data.price * 100),
         "sizes": data.sizes,
@@ -896,11 +990,12 @@ def updated_product(product: Product, data: ProductUpdate) -> Product:
     })
 
 
-def new_product(data: ProductInput, images: list[str]) -> Product:
+def new_product(data: ProductInput, images: list[str], image_colors: list[str] | None = None) -> Product:
     return Product(
         id=uuid.uuid4().hex,
         price_cents=int(data.price * 100),
         images=images,
+        image_colors=image_colors or [],
         created_at=datetime.now(timezone.utc).isoformat(),
         inventory=stock_grid(data.sizes, data.colors, {(s, c): data.stock for s in data.sizes for c in data.colors}),
         **data.model_dump(exclude={"price", "stock"}),
@@ -1373,6 +1468,44 @@ def test_collections_are_admin_only_and_renames_cannot_collide(tmp_path: Path) -
     clash = client.patch("/admin/collections", json={"name": "A", "new_name": "b"}, headers=AUTH)
     assert clash.status_code == 422
     assert client.post("/admin/collections", json={"name": "  "}, headers=AUTH).status_code == 422
+
+
+def test_photos_can_be_tagged_with_a_color(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    made = add(client, files=[photo(), photo()], colors=["Black", "Cream"], image_colors=["cream", ""])
+    assert made.status_code == 201
+    assert made.json()["image_colors"] == ["Cream", ""]
+    assert add(client, colors=["Black"], image_colors=["Pink"]).status_code == 422
+    assert len(saved_files(tmp_path)) == 2  # the rejected one left nothing behind
+
+
+def test_photos_of_a_saved_product_can_be_added_ordered_and_removed(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    product = add(client, colors=["Black", "Cream"]).json()
+    url = f"/admin/products/{product['id']}/images"
+    upload = [("images", ("c.png", photo(), "image/png"))]
+
+    assert client.post(url, files=upload).status_code == 401
+    assert client.post(url, files=upload, data={"color": "Pink"}, headers=AUTH).status_code == 422
+    added = client.post(url, files=upload, data={"color": "cream"}, headers=AUTH)
+    assert added.status_code == 201
+    assert added.json()["image_colors"] == ["", "Cream"]
+    first, second = added.json()["images"]
+
+    moved = client.put(f"{url}/{second}/main", headers=AUTH).json()
+    assert moved["images"] == [second, first] and moved["image_colors"] == ["Cream", ""]
+    assert client.delete(f"{url}/{first}").status_code == 401
+    assert client.delete(f"{url}/{first}", headers=AUTH).json()["images"] == [second]
+    assert [f.name for f in saved_files(tmp_path)] == [second]
+    assert client.delete(f"{url}/{second}", headers=AUTH).status_code == 422  # keeps one
+
+
+def test_removing_a_color_keeps_its_photos_for_any_color(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    product = add(client, colors=["Black", "Cream"], image_colors=["Cream"]).json()
+    changes = {"name": "Tee", "price": "10", "sizes": ["M"], "colors": ["Black"], "inventory": []}
+    saved = client.patch(f"/admin/products/{product['id']}", json=changes, headers=AUTH).json()
+    assert saved["images"] == product["images"] and saved["image_colors"] == [""]
 ASTROVA_EOF
 
 cat > backend/tests/test_checkout.py <<'ASTROVA_EOF'
@@ -1727,6 +1860,7 @@ export interface Product {
   colors: string[];
   collection: string;
   images: string[];
+  image_colors?: string[]; // same order as images; "" is a photo for any color
   inventory: Variant[];
 }
 
@@ -1822,6 +1956,32 @@ export const deleteCollection = (password: string, name: string) =>
 /** An empty collection name takes the product out. */
 export const setProductCollection = (password: string, id: string, collection: string) =>
   adminJson(password, `products/${encodeURIComponent(id)}/collection`, "PUT", { collection });
+
+/** The photos uploaded for one color, first one first. Empty color: the untagged photos. */
+export const photosFor = (product: Product, color: string): string[] =>
+  product.images.filter((_, i) => (product.image_colors?.[i] ?? "") === color);
+
+async function changePhotos(password: string, path: string, method: string, body?: FormData): Promise<void> {
+  const response = await fetch(`${API_URL}/admin/products/${path}`, {
+    method,
+    headers: adminHeaders(password),
+    ...(body ? { body } : {}),
+  });
+  if (!response.ok) throw await failure(response, "Couldn't update the photos.");
+}
+
+export function addProductPhotos(password: string, id: string, color: string, files: File[]): Promise<void> {
+  const form = new FormData();
+  form.append("color", color);
+  files.forEach((file) => form.append("images", file));
+  return changePhotos(password, `${encodeURIComponent(id)}/images`, "POST", form);
+}
+
+export const makeMainPhoto = (password: string, id: string, name: string) =>
+  changePhotos(password, `${encodeURIComponent(id)}/images/${encodeURIComponent(name)}/main`, "PUT");
+
+export const deleteProductPhoto = (password: string, id: string, name: string) =>
+  changePhotos(password, `${encodeURIComponent(id)}/images/${encodeURIComponent(name)}`, "DELETE");
 ASTROVA_EOF
 
 cat > frontend/src/api/subscribe.ts <<'ASTROVA_EOF'
@@ -11616,7 +11776,7 @@ cat > frontend/src/components/HeaderSearch.tsx <<'ASTROVA_EOF'
 import { useEffect, useRef, useState } from "react";
 import SearchForm from "./SearchForm";
 
-/** A magnifying glass that drops a search box down under the top bar. */
+/** A ringed magnifying glass that turns into an X and opens a search bar across the page. */
 export default function HeaderSearch() {
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
@@ -11645,8 +11805,12 @@ export default function HeaderSearch() {
 
   return (
     <div className="header-search">
-      <button ref={button} type="button" aria-label="Search" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
+      <button ref={button} type="button" aria-label={open ? "Close search" : "Search"} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <svg className="header-search__lens" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7" />
+          <path d="M15.7 15.7 21 21" />
+        </svg>
+        <svg className="header-search__cross" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
       {open && <div ref={panel} className="header-search__panel"><SearchForm /></div>}
     </div>
@@ -11833,13 +11997,18 @@ import type { ChangeEvent } from "react";
 import { MAX_PHOTOS, type Photo } from "./usePhotos";
 
 interface Props {
-  photos: Photo[];
+  color: string; // "" for the any color group
+  colors: string[];
+  photos: Photo[]; // every photo of the product; this box shows its own
   onAdd: (files: File[]) => void;
   onRemove: (id: number) => void;
   onMakeMain: (id: number) => void;
 }
 
-export default function PhotoPicker({ photos, onAdd, onRemove, onMakeMain }: Props) {
+export default function PhotoPicker({ color, colors, photos, onAdd, onRemove, onMakeMain }: Props) {
+  // A color that was deleted from the list leaves its photos in the any color group
+  const groupOf = (p: Photo) => (colors.includes(p.color) ? p.color : "");
+  const mine = photos.filter((p) => groupOf(p) === color);
   function pick(event: ChangeEvent<HTMLInputElement>) {
     onAdd([...(event.target.files ?? [])]);
     event.target.value = ""; // so the same file can be picked again after removing it
@@ -11847,24 +12016,27 @@ export default function PhotoPicker({ photos, onAdd, onRemove, onMakeMain }: Pro
 
   return (
     <fieldset className="photos">
-      <legend>Mockup photos ({photos.length} of {MAX_PHOTOS})</legend>
+      <legend>{color ? `Photos of ${color}` : colors.length ? "Photos for any color" : "Mockup photos"} ({mine.length})</legend>
       <ul>
-        {photos.map((photo, i) => (
-          <li key={photo.id}>
-            <img src={photo.url} alt={`Photo ${i + 1}: ${photo.file.name}`} />
-            <button type="button" className="photos__remove" aria-label={`Remove photo ${i + 1}`} onClick={() => onRemove(photo.id)}>×</button>
-            {i === 0 ? (
-              <span className="photos__main">Main</span>
-            ) : (
-              <button type="button" className="photos__main" aria-label={`Make photo ${i + 1} the main one`} onClick={() => onMakeMain(photo.id)}>Set main</button>
-            )}
-          </li>
-        ))}
+        {mine.map((photo, i) => {
+          const number = photos.indexOf(photo) + 1; // unique across all the boxes
+          return (
+            <li key={photo.id}>
+              <img src={photo.url} alt={`Photo ${number}: ${photo.file.name}`} />
+              <button type="button" className="photos__remove" aria-label={`Remove photo ${number}`} onClick={() => onRemove(photo.id)}>×</button>
+              {i === 0 ? (
+                <span className="photos__main">{color ? "Shown first" : "Main"}</span>
+              ) : (
+                <button type="button" className="photos__main" aria-label={`Make photo ${number} the main one`} onClick={() => onMakeMain(photo.id)}>Set first</button>
+              )}
+            </li>
+          );
+        })}
         {photos.length < MAX_PHOTOS && (
           <li>
             <label className="photos__add">
               <span aria-hidden="true">+</span> Add photos
-              <input type="file" aria-label="Add photos" accept="image/png,image/jpeg,image/webp" multiple onChange={pick} />
+              <input type="file" aria-label={color ? `Add photos for ${color}` : "Add photos"} accept="image/png,image/jpeg,image/webp" multiple onChange={pick} />
             </label>
           </li>
         )}
@@ -11890,38 +12062,46 @@ interface Props {
 /** How the product page will look, updating as the form is filled in. */
 export default function ProductPreview({ name, price, sizes, colors, photos }: Props) {
   const [index, setIndex] = useState(0);
-  const shown = photos.length ? Math.min(index, photos.length - 1) : 0; // a removed photo can't leave a gap
-  const step = (by: number) => setIndex((shown + by + photos.length) % photos.length);
+  const [color, setColor] = useState("");
+  // Tap a color in the preview to see just its photos, as a shopper would
+  const own = colors.includes(color) ? photos.filter((p) => p.color === color) : [];
+  const visible = own.length ? own : photos;
+  const shown = visible.length ? Math.min(index, visible.length - 1) : 0; // a removed photo can't leave a gap
+  const step = (by: number) => setIndex((shown + by + visible.length) % visible.length);
 
   return (
     <aside className="preview" aria-label="Live preview">
       <p className="product__label">Live preview</p>
       <div className="product">
         <div className="product__photos">
-          {photos[shown] ? (
-            <img key={photos[shown].id} className="preview__photo" src={photos[shown].url} alt={`Preview photo ${shown + 1}`} />
+          {visible[shown] ? (
+            <img key={visible[shown].id} className="preview__photo" src={visible[shown].url} alt={`Preview photo ${shown + 1}`} />
           ) : (
             <span className="preview__empty">Add a photo to see it here</span>
           )}
         </div>
-        {photos.length > 1 && (
+        {visible.length > 1 && (
           <div className="preview__cycle">
             <button type="button" className="chip" aria-label="Previous photo" onClick={() => step(-1)}>‹</button>
-            <span>{shown + 1} / {photos.length}</span>
+            <span>{shown + 1} / {visible.length}</span>
             <button type="button" className="chip" aria-label="Next photo" onClick={() => step(1)}>›</button>
           </div>
         )}
         <p className="product__name">{name || "Product name"}</p>
         <p className="product__price">{formatPrice(Math.round((Number(price) || 0) * 100))}</p>
-        {[["Size", sizes], ["Color", colors]].map(([label, values]) => (
-          <div key={label as string}>
-            <p className="product__label">{label}</p>
-            <div className="chips">
-              {(values as string[]).map((v) => <span key={v} className="chip preview__chip">{v}</span>)}
-              {values!.length === 0 && <span className="product__detail">None yet</span>}
-            </div>
-          </div>
-        ))}
+        <p className="product__label">Size</p>
+        <div className="chips">
+          {sizes.map((v) => <span key={v} className="chip preview__chip">{v}</span>)}
+          {sizes.length === 0 && <span className="product__detail">None yet</span>}
+        </div>
+        <p className="product__label">Color</p>
+        <div className="chips">
+          {[...new Set(colors)].map((v) => (
+            <button key={v} type="button" className="chip" aria-label={`Preview ${v}`} aria-pressed={color === v}
+              onClick={() => { setColor(v); setIndex(0); }}>{v}</button>
+          ))}
+          {colors.length === 0 && <span className="product__detail">None yet</span>}
+        </div>
         <span className="button-dark preview__buy" aria-hidden="true">Buy Now</span>
       </div>
     </aside>
@@ -12119,7 +12299,7 @@ ASTROVA_EOF
 cat > frontend/src/components/usePhotos.ts <<'ASTROVA_EOF'
 import { useEffect, useRef, useState } from "react";
 
-export const MAX_PHOTOS = 6;
+export const MAX_PHOTOS = 24; // per product, across all colors
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 const TYPES = ["image/png", "image/jpeg", "image/webp"];
 
@@ -12127,6 +12307,7 @@ export interface Photo {
   id: number;
   file: File;
   url: string; // a temporary address for showing the file before it is uploaded
+  color: string; // "" is a photo for any color
 }
 
 /** The photos picked for a new product. The first one is the main one. */
@@ -12140,10 +12321,10 @@ export function usePhotos() {
   useEffect(() => () => latest.current.forEach(release), []); // free memory on leaving
 
   /** Adds to what's there. Returns a message if some files couldn't be taken. */
-  function add(files: File[]): string {
+  function add(files: File[], color = ""): string {
     const good = files.filter((f) => TYPES.includes(f.type) && f.size <= MAX_PHOTO_BYTES);
     const taken = good.slice(0, MAX_PHOTOS - photos.length);
-    setPhotos([...photos, ...taken.map((file) => ({ id: nextId.current++, file, url: URL.createObjectURL?.(file) ?? "" }))]);
+    setPhotos([...photos, ...taken.map((file) => ({ id: nextId.current++, file, url: URL.createObjectURL?.(file) ?? "", color }))]);
     if (good.length < files.length) return "Photos must be PNG, JPEG or WebP, 5 MB or smaller.";
     if (taken.length < good.length) return `Up to ${MAX_PHOTOS} photos per product.`;
     return "";
@@ -12489,7 +12670,7 @@ ASTROVA_EOF
 
 cat > frontend/src/pages/Cart.tsx <<'ASTROVA_EOF'
 import { useEffect, useState } from "react";
-import { fetchProducts, formatPrice, imageUrl, startCheckout, stockOf, type Product } from "../api/products";
+import { fetchProducts, formatPrice, imageUrl, photosFor, startCheckout, stockOf, type Product } from "../api/products";
 import { MAX_QUANTITY, setQuantity, useBag } from "../cart";
 
 export default function Cart() {
@@ -12535,7 +12716,7 @@ export default function Cart() {
           <ul className="cart__lines">
             {rows.map(({ line, product, stock }) => (
               <li key={`${line.productId}|${line.size}|${line.color}`}>
-                {product?.images[0] && <img src={imageUrl(product.images[0])} alt="" />}
+                {product?.images[0] && <img src={imageUrl(photosFor(product, line.color)[0] ?? product.images[0])} alt="" />}
                 <div className="cart__info">
                   <strong>{product?.name ?? "No longer available"}</strong>
                   <span>{line.size} / {line.color}</span>
@@ -12765,6 +12946,7 @@ cat > frontend/src/pages/EditInventory.tsx <<'ASTROVA_EOF'
 import { useEffect, useState, type FormEvent } from "react";
 import ColorField from "../components/ColorField";
 import CollectionsEditor from "./CollectionsEditor";
+import SavedPhotos from "./SavedPhotos";
 import { fetchProducts, stockOf, updateProduct, type Product } from "../api/products";
 
 const splitList = (value: string): string[] => [...new Set(value.split(",").map((v) => v.trim()).filter(Boolean))];
@@ -12823,6 +13005,7 @@ function ProductEditor({ product, password, onChange }: EditorProps) {
   return (
     <details className="inventory__product">
       <summary>{product.name} ({total === 0 ? "Sold Out" : `${total} in stock`})</summary>
+      <SavedPhotos product={product} password={password} onChange={onChange} />
       <form className="catalog-form" onSubmit={(e) => void save(e)}>
         <label>Name<input value={name} required maxLength={120} onChange={(e) => setName(e.target.value)} /></label>
         <label>Price (USD)<input type="number" value={price} required min="0.01" max="100000" step="0.01" onChange={(e) => setPrice(e.target.value)} /></label>
@@ -13021,6 +13204,23 @@ describe("ManageCatalog", () => {
     const body = fetchMock.mock.calls.find(([url]) => url === "/api/admin/products")![1]!.body as FormData;
     expect(body.getAll("images").map((f) => (f as File).name)).toEqual(["back.png", "front.png"]);
   });
+
+  it("uploads photos under each color", async () => {
+    const fetchMock = vi.fn(async (_url: string, _options?: RequestInit) => ({ ok: true, json: async () => [] }));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<ManageCatalog password="secret" version={0} onChange={() => {}} />);
+    fireEvent.change(screen.getByLabelText(/^Colors/), { target: { value: "Black, Cream" } });
+    const file = (name: string) => ({ target: { files: [new File(["x"], name, { type: "image/png" })] } });
+    fireEvent.change(screen.getByLabelText("Add photos for Cream"), file("cream.png"));
+    fireEvent.change(screen.getByLabelText("Add photos for Black"), file("black.png"));
+    fireEvent.click(screen.getByRole("button", { name: "Preview Black" }));
+    expect(screen.getByRole("img", { name: "Preview photo 1" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("checkbox", { name: "M" }));
+    fireEvent.submit(screen.getByRole("form", { name: "Add a product" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/admin/products", expect.anything()));
+    const body = fetchMock.mock.calls.find(([url]) => url === "/api/admin/products")![1]!.body as FormData;
+    expect(body.getAll("image_colors")).toEqual(["Cream", "Black"]);
+  });
 });
 ASTROVA_EOF
 
@@ -13110,7 +13310,10 @@ export default function ManageCatalog({ password, version, onChange }: Props) {
     form.delete("new_collection");
     sizes.forEach((s) => form.append("sizes", s));
     colors.forEach((c) => form.append("colors", c));
-    photos.forEach((p) => form.append("images", p.file));
+    photos.forEach((p) => {
+      form.append("images", p.file);
+      form.append("image_colors", colors.includes(p.color) ? p.color : "");
+    });
 
     void run(async () => {
       const saved = await createProduct(password, form);
@@ -13197,7 +13400,11 @@ export default function ManageCatalog({ password, version, onChange }: Props) {
         {collection === NEW_COLLECTION && (
           <label>Name for the new collection<input name="new_collection" maxLength={80} autoFocus /></label>
         )}
-        <PhotoPicker photos={photos} onAdd={(files) => setError(add(files))} onRemove={removePhoto} onMakeMain={makeMain} />
+        {/* One box for each color typed above, then one for photos that suit any color */}
+        {[...new Set(splitList(colorText)), ""].map((c) => (
+          <PhotoPicker key={c} color={c} colors={splitList(colorText)} photos={photos}
+            onAdd={(files) => setError(add(files, c))} onRemove={removePhoto} onMakeMain={makeMain} />
+        ))}
         </div>
         <ProductPreview name={draft.name} price={draft.price} sizes={draft.sizes} colors={splitList(colorText)} photos={photos} />
         <div className="product-form__submit">
@@ -13278,6 +13485,14 @@ describe("ProductPage", () => {
     expect(screen.getByRole("img", { name: "Cosmic Soul Tee, photo 2" })).toBeInTheDocument();
   });
 
+  it("opens on the color from the address and shows that color's photos", async () => {
+    window.history.replaceState(null, "", "/product/1?color=Cream");
+    serve([{ ...product, image_colors: ["Black", "Cream"] }]);
+    render(<ProductPage />);
+    expect(await screen.findByRole("button", { name: "Cream" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("img", { name: "Cosmic Soul Tee, photo 1" }).getAttribute("src")).toContain("b.webp");
+  });
+
   it("says when a product is gone", async () => {
     serve([]);
     render(<ProductPage />);
@@ -13288,7 +13503,7 @@ ASTROVA_EOF
 
 cat > frontend/src/pages/ProductPage.tsx <<'ASTROVA_EOF'
 import { useEffect, useState } from "react";
-import { fetchProducts, formatPrice, imageUrl, startCheckout, stockOf, type Product } from "../api/products";
+import { fetchProducts, formatPrice, imageUrl, photosFor, startCheckout, stockOf, type Product } from "../api/products";
 import { addToBag } from "../cart";
 
 /** "/product/abc" -> "abc" */
@@ -13296,7 +13511,10 @@ export const productIdFrom = (path: string): string => path.split("/").filter(Bo
 
 function Details({ product }: { product: Product }) {
   // Start on a size that can actually be bought
-  const first = product.inventory?.find((v) => v.quantity > 0);
+  // A color picked on the shop card arrives as ?color=
+  const [wanted] = useState(() => new URLSearchParams(window.location.search).get("color") ?? "");
+  const inStock = product.inventory?.filter((v) => v.quantity > 0) ?? [];
+  const first = inStock.find((v) => v.color === wanted) ?? inStock[0];
   const [photo, setPhoto] = useState(0);
   const [size, setSize] = useState(first?.size ?? product.sizes[0] ?? "");
   const [pickedColor, setColor] = useState(first?.color ?? "");
@@ -13307,7 +13525,10 @@ function Details({ product }: { product: Product }) {
   const color = available.includes(pickedColor) ? pickedColor : (available[0] ?? "");
   const soldOut = color === "";
   const sizeSoldOut = (s: string) => product.colors.every((c) => stockOf(product, s, c) === 0);
-  const shown = product.images[photo];
+  // This color's photos, then the ones for any color. A color with none shows everything.
+  const own = color ? photosFor(product, color) : [];
+  const photos = own.length ? [...own, ...photosFor(product, "")] : product.images;
+  const shown = photos[photo] ?? photos[0];
 
   async function buyNow() {
     setBusy(true);
@@ -13326,9 +13547,9 @@ function Details({ product }: { product: Product }) {
         <div className="product__photos">
           {shown && <img key={shown} className="detail__photo" src={imageUrl(shown)} alt={`${product.name}, photo ${photo + 1}`} />}
         </div>
-        {product.images.length > 1 && (
+        {photos.length > 1 && (
           <div className="detail__thumbs" role="group" aria-label="Photos">
-            {product.images.map((name, i) => (
+            {photos.map((name, i) => (
               <button key={name} type="button" aria-label={`Show photo ${i + 1}`} aria-pressed={photo === i} onClick={() => setPhoto(i)}>
                 <img src={imageUrl(name)} alt="" />
               </button>
@@ -13344,7 +13565,7 @@ function Details({ product }: { product: Product }) {
         <div className="chips" role="group" aria-label="Size">
           {product.sizes.map((v) => (
             <button key={v} type="button" className={sizeSoldOut(v) ? "chip chip--out" : "chip"} aria-pressed={size === v}
-              aria-label={sizeSoldOut(v) ? `${v}, sold out` : v} onClick={() => { setSize(v); setMessage(""); }}>
+              aria-label={sizeSoldOut(v) ? `${v}, sold out` : v} onClick={() => { setSize(v); setPhoto(0); setMessage(""); }}>
               {v}
             </button>
           ))}
@@ -13353,7 +13574,7 @@ function Details({ product }: { product: Product }) {
         {/* key: a new size fades its own colors in */}
         <div key={size} className="chips chips--fade" role="group" aria-label="Color">
           {available.map((v) => (
-            <button key={v} type="button" className="chip" aria-pressed={color === v} onClick={() => { setColor(v); setMessage(""); }}>
+            <button key={v} type="button" className="chip" aria-pressed={color === v} onClick={() => { setColor(v); setPhoto(0); setMessage(""); }}>
               {v}
             </button>
           ))}
@@ -13398,8 +13619,126 @@ export default function ProductPage() {
 }
 ASTROVA_EOF
 
+cat > frontend/src/pages/SavedPhotos.test.tsx <<'ASTROVA_EOF'
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { Product } from "../api/products";
+import SavedPhotos from "./SavedPhotos";
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+const product: Product = {
+  id: "1", name: "Tee", department: "men", category: "t-shirts", price_cents: 4000,
+  sizes: ["M"], colors: ["Black", "Cream"], collection: "", images: ["a.webp", "b.webp"],
+  image_colors: ["Black", "Black"], inventory: [],
+};
+
+describe("SavedPhotos", () => {
+  it("uploads to a color, reorders and deletes", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    const onChange = vi.fn();
+    render(<SavedPhotos product={product} password="secret" onChange={onChange} />);
+    const done = (count: number) => waitFor(() => expect(onChange).toHaveBeenCalledTimes(count));
+
+    fireEvent.change(screen.getByLabelText("Add Cream photos to Tee"), {
+      target: { files: [new File(["x"], "c.png", { type: "image/png" })] },
+    });
+    await done(1);
+    const [url, options] = fetchMock.mock.calls[0]!;
+    expect(url).toBe("/api/admin/products/1/images");
+    expect((options.body as FormData).get("color")).toBe("Cream");
+
+    fireEvent.click(screen.getByRole("button", { name: "Show photo 2 first" }));
+    await done(2);
+    expect(fetchMock.mock.calls[1]![0]).toBe("/api/admin/products/1/images/b.webp/main");
+    fireEvent.click(screen.getByRole("button", { name: "Delete photo 1 of Tee" }));
+    await done(3);
+    expect(fetchMock.mock.calls[2]![1].method).toBe("DELETE");
+  });
+});
+ASTROVA_EOF
+
+cat > frontend/src/pages/SavedPhotos.tsx <<'ASTROVA_EOF'
+import { useState, type ChangeEvent } from "react";
+import { addProductPhotos, deleteProductPhoto, imageUrl, makeMainPhoto, photosFor, type Product } from "../api/products";
+
+interface Props {
+  product: Product;
+  password: string;
+  onChange: () => void;
+}
+
+/** Photos of a product that is already in the catalog, grouped by color. Changes save right away. */
+export default function SavedPhotos({ product, password, onChange }: Props) {
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function run(task: () => Promise<void>) {
+    setBusy(true);
+    setError("");
+    try {
+      await task();
+      onChange();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Something went wrong.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function upload(event: ChangeEvent<HTMLInputElement>, color: string) {
+    const files = [...(event.target.files ?? [])];
+    event.target.value = "";
+    if (files.length) void run(() => addProductPhotos(password, product.id, color, files));
+  }
+
+  return (
+    <div className="saved-photos">
+      {[...product.colors, ""].map((color) => (
+        <fieldset key={color} className="photos">
+          <legend>{color ? `Photos of ${color}` : "Photos for any color"}</legend>
+          <ul>
+            {photosFor(product, color).map((name, i) => {
+              const number = product.images.indexOf(name) + 1;
+              return (
+                <li key={name}>
+                  <img src={imageUrl(name)} alt={`${product.name}, photo ${number}`} />
+                  <button type="button" className="photos__remove" disabled={busy} aria-label={`Delete photo ${number} of ${product.name}`}
+                    onClick={() => window.confirm("Delete this photo?") && void run(() => deleteProductPhoto(password, product.id, name))}>×</button>
+                  {i === 0 ? (
+                    <span className="photos__main">Shown first</span>
+                  ) : (
+                    <button type="button" className="photos__main" disabled={busy} aria-label={`Show photo ${number} first`}
+                      onClick={() => void run(() => makeMainPhoto(password, product.id, name))}>Set first</button>
+                  )}
+                </li>
+              );
+            })}
+            <li>
+              <label className="photos__add">
+                <span aria-hidden="true">+</span> Add photos
+                <input type="file" multiple disabled={busy} accept="image/png,image/jpeg,image/webp"
+                  aria-label={`Add ${color || "any color"} photos to ${product.name}`} onChange={(e) => upload(e, color)} />
+              </label>
+            </li>
+          </ul>
+        </fieldset>
+      ))}
+      {busy && <p role="status">Saving photos…</p>}
+      {error && <p role="alert">{error}</p>}
+    </div>
+  );
+}
+ASTROVA_EOF
+
 cat > frontend/src/pages/Shop.test.tsx <<'ASTROVA_EOF'
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Shop, { readShopAddress } from "./Shop";
 
@@ -13436,8 +13775,8 @@ describe("Shop", () => {
     render(<Shop />);
     expect(await screen.findByRole("link", { name: /Cosmic Soul Tee/ })).toHaveAttribute("href", "/product/1");
     expect(screen.getByText("$48.50")).toBeInTheDocument();
-    expect(screen.queryByRole("button")).not.toBeInTheDocument(); // no sizes or buying here
-    expect(screen.getByRole("list", { name: "Colors of Cosmic Soul Tee" })).toHaveTextContent("Washed black");
+    expect(screen.queryByRole("button", { name: /Buy|bag|^[SML]$/ })).not.toBeInTheDocument(); // no sizes or buying here
+    expect(screen.getByRole("group", { name: "Colors of Cosmic Soul Tee" })).toHaveTextContent("Washed black");
     expect(fetchMock).toHaveBeenCalledWith("/api/products?department=men&category=t-shirts");
   });
 
@@ -13458,6 +13797,19 @@ describe("Shop", () => {
     expect(await screen.findByText(/Nothing here yet/)).toBeInTheDocument();
   });
 
+  it("shows a color's photo when it is pointed at", async () => {
+    serve([{ ...product, colors: ["Black", "Cream"], images: ["black.webp", "cream.webp"], image_colors: ["Black", "Cream"] }]);
+    const { container } = render(<Shop />);
+    const cream = await screen.findByRole("button", { name: "Cream" });
+    const shown = () => container.querySelector(".product__photos img")?.getAttribute("src");
+    expect(shown()).toContain("black.webp");
+    fireEvent.pointerEnter(cream);
+    expect(shown()).toContain("cream.webp");
+    expect(screen.getByRole("link")).toHaveAttribute("href", "/product/1?color=Cream");
+    fireEvent.click(screen.getByRole("button", { name: "Black" }));
+    expect(shown()).toContain("black.webp");
+  });
+
   it("shows a single collection when asked for by name", async () => {
     window.history.replaceState(null, "", "/collections?name=Void");
     serve([product, { ...product, id: "2", name: "Void Tee", collection: "Void" }]);
@@ -13476,7 +13828,7 @@ ASTROVA_EOF
 
 cat > frontend/src/pages/Shop.tsx <<'ASTROVA_EOF'
 import { useEffect, useState } from "react";
-import { fetchProducts, formatPrice, imageUrl, type Product } from "../api/products";
+import { fetchProducts, formatPrice, imageUrl, photosFor, type Product } from "../api/products";
 import { CATEGORIES, DEPARTMENTS } from "../navigation";
 
 /** Work out what to show from the address, e.g. /shop/men/pants or /shop?q=hoodie */
@@ -13502,27 +13854,42 @@ export function readShopAddress(path: string, search: string) {
   return { title: only || title, filters, collections, only };
 }
 
-/** The whole card is one link. It lists the colors; sizes and buying are on the product's own page. */
+/** Photo and name open the product page. Pointing at a color shows that color's photo here. */
 function ProductCard({ product }: { product: Product }) {
+  const [color, setColor] = useState(""); // "" until a color is pointed at
   const soldOut = !product.inventory?.some((v) => v.quantity > 0);
+  const forColor = color ? photosFor(product, color) : [];
+  const photos = (forColor.length ? forColor : product.images).slice(0, 2);
+  const address = `/product/${encodeURIComponent(product.id)}`;
+
+  // Fetch the other colors' photos early so switching is instant
+  const preload = () => product.colors.forEach((c) => {
+    const name = photosFor(product, c)[0];
+    if (name) new Image().src = imageUrl(name);
+  });
 
   return (
-    <li className="product">
-      <a className="product__link" href={`/product/${encodeURIComponent(product.id)}`}>
+    <li className="product" onPointerEnter={preload}>
+      <a className="product__link" href={color ? `${address}?${new URLSearchParams({ color })}` : address}>
         {/* The second photo (usually the back) shows on hover */}
         <div className="product__photos">
-          {product.images.slice(0, 2).map((name, i) => (
+          {photos.map((name) => (
             <img key={name} src={imageUrl(name)} alt="" loading="lazy" />
           ))}
         </div>
         <h3 className="product__name">{product.name}</h3>
         <p className="product__price">{formatPrice(product.price_cents)}</p>
-        {/* For looking only: nothing here is picked until the product page */}
-        <ul className="product__colors" aria-label={`Colors of ${product.name}`}>
-          {product.colors.map((color) => <li key={color}>{color}</li>)}
-        </ul>
-        {soldOut && <p className="product__detail">Sold Out</p>}
       </a>
+      {/* Outside the link: tapping a color on a phone changes the photo without leaving */}
+      <div className="product__colors" role="group" aria-label={`Colors of ${product.name}`}>
+        {product.colors.map((c) => (
+          <button key={c} type="button" aria-pressed={color === c}
+            onPointerEnter={() => setColor(c)} onFocus={() => setColor(c)} onClick={() => setColor(c)}>
+            {c}
+          </button>
+        ))}
+      </div>
+      {soldOut && <p className="product__detail">Sold Out</p>}
     </li>
   );
 }
@@ -13679,10 +14046,21 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 @keyframes fade { from { opacity: 0; } }
 
 /* ---------- Search icon ---------- */
-.header-search > button { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; color: inherit; cursor: pointer; }
-.header-search svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.4; }
-.header-search__panel { position: absolute; right: 24px; top: 100%; width: min(420px, 90vw); padding: 4px 16px; background: var(--black); border: 1px solid #333338; animation: fade 0.2s ease both; }
-.header-search__panel .drawer__search { margin: 8px 0; }
+.header-search > button { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 1px solid #3a3a40; border-radius: 50%; color: inherit; cursor: pointer; transition: border-color 0.25s, box-shadow 0.25s; }
+.header-search > button:hover, .header-search > button[aria-expanded="true"] { border-color: var(--silver); box-shadow: 0 0 14px rgba(217, 217, 220, 0.35); }
+.header-search svg { grid-area: 1 / 1; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; transition: opacity 0.25s, transform 0.35s; }
+.header-search__cross, .header-search [aria-expanded="true"] .header-search__lens { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+.header-search [aria-expanded="true"] .header-search__cross { opacity: 1; transform: none; }
+/* Across the whole page, unrolling downwards, then the line draws out from the middle */
+.header-search__panel { position: absolute; left: 0; right: 0; top: 100%; padding: 34px 24px 40px; background: var(--black); border-bottom: 1px solid #333338; animation: unroll 0.35s ease both; }
+.header-search__panel .drawer__search { position: relative; display: flex; gap: 12px; width: min(720px, 100%); margin: 0 auto; animation: rise 0.35s 0.12s ease both; }
+.header-search__panel .drawer__search::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--silver); animation: draw 0.5s 0.2s ease both; }
+.header-search__panel input { flex: 1; min-width: 0; padding: 12px 0; background: none; border: 0; border-radius: 0; color: var(--white); font-family: var(--serif); font-size: 30px; }
+.header-search__panel input:focus { outline: none; } /* the drawn line shows where you are */
+.header-search__panel button[type="submit"] { padding: 0 8px; background: none; border: 0; color: var(--silver); font: inherit; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer; }
+.header-search__panel button[type="submit"]:focus-visible { outline: 1px solid var(--silver); }
+@keyframes unroll { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0); } }
+@keyframes draw { from { transform: scaleX(0); } }
 
 /* ---------- Shopping bag icon ---------- */
 .bag { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
@@ -14012,7 +14390,13 @@ h1 { width: 100%; }
 
 /* ---------- Product links and product page ---------- */
 .product__colors { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; list-style: none; }
-.product__colors li { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--muted); }
+.product__colors button { min-height: 32px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+.product__colors button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+.saved-photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0 20px 16px; }
+.photos, .catalog-form fieldset.photos { min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.photos legend { padding: 0 6px; font-size: 13px; }
+label.photos__add { position: relative; display: grid; place-content: center; justify-items: center; aspect-ratio: 4 / 5; border: 1px dashed var(--muted); border-radius: 6px; cursor: pointer; text-align: center; }
+.photos__add input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
 .product__link { display: block; transition: opacity 0.2s, transform 0.2s; }
 .product__link:hover { transform: translateY(-3px); }
 .product__link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
@@ -14032,6 +14416,13 @@ h1 { width: 100%; }
 
 .footer__motion { display: block; margin: 8px auto 0; padding: 8px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
 @media (max-width: 800px) { .footer__motion { display: none; } }
+
+/* The top bar's search drops the drawer's boxed look (must come after the .drawer__search rules) */
+.header-search__panel .drawer__search { border: 0; box-shadow: none; }
+.header-search__panel .drawer__search input { padding: 12px 0; font-family: var(--serif); font-size: 30px; }
+.header-search__panel .drawer__search button { padding: 0 8px; background: none; color: var(--silver); font-size: 12px; letter-spacing: 0.22em; }
+.header-search__panel .drawer__search button:hover { color: var(--white); letter-spacing: 0.32em; }
+.header-search__panel input::-webkit-search-cancel-button { -webkit-appearance: none; }
 
 /* ---------- Footer reveal on scroll ---------- */
 .footer { transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -14086,6 +14477,6 @@ cat <<'ASTROVA_EOF'
   git rm --cached --ignore-unmatch update-astrovadept.sh   # scripts don't belong in the repo
   git add -A
   git status        # check: no .db, .env or .sh files being added
-  git commit -m "Add top bar navigation and search, and enlarge the Shop Now button"
+  git commit -m "Add product photos for each color and a new animated desktop search"
   git push origin dev
 ASTROVA_EOF
