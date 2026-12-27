@@ -57,6 +57,14 @@ describe("Shop", () => {
     expect(await screen.findByText(/Nothing here yet/)).toBeInTheDocument();
   });
 
+  it("shows a single collection when asked for by name", async () => {
+    window.history.replaceState(null, "", "/collections?name=Void");
+    serve([product, { ...product, id: "2", name: "Void Tee", collection: "Void" }]);
+    render(<Shop />);
+    expect(await screen.findByText("Void Tee")).toBeInTheDocument();
+    expect(screen.queryByText("Cosmic Soul Tee")).not.toBeInTheDocument();
+  });
+
   it("says so when the shop can't be reached", async () => {
     serve(null, false);
     render(<Shop />);

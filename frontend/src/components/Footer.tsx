@@ -1,6 +1,7 @@
 // Official icon outlines (only these three end up in the build)
 import { siInstagram, siPinterest, siTiktok } from "simple-icons";
 import { NAV_LINKS } from "../navigation";
+import { deviceAsksForLessMotion, setAnimations, useAnimations } from "../preferences";
 import SignupForm from "./SignupForm";
 import { useReveal } from "./useReveal";
 
@@ -15,6 +16,7 @@ const SUPPORT_EMAIL = "support@astrovadept.com";
 export default function Footer() {
   // Read at render time, so it rolls over on January 1 with no code change
   const year = new Date().getFullYear();
+  const animations = useAnimations();
   const { ref, shown } = useReveal<HTMLElement>(); // fades in when scrolled to
 
   return (
@@ -61,6 +63,11 @@ export default function Footer() {
       </div>
 
       <p className="footer__legal">© {year} ASTROVA DEPT. All rights reserved.</p>
+      {!deviceAsksForLessMotion() && (
+        <button type="button" className="footer__motion" aria-pressed={animations} onClick={() => setAnimations(!animations)}>
+          Animations: {animations ? "On" : "Off"}
+        </button>
+      )}
     </footer>
   );
 }

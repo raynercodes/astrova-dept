@@ -29,16 +29,39 @@ a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 
 .header {
-  display: flex;
+  position: relative;
+  z-index: 15; /* dropdowns sit above the page */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* the middle stays centred */
+  grid-template-areas: "mark nav right";
   align-items: center;
-  justify-content: space-between;
-  padding: 10px 32px;
+  min-height: 76px;
+  padding: 0 32px;
   background: var(--black);
   color: var(--silver);
 }
-.header__left { display: flex; align-items: center; gap: 20px; }
-.header__mark { display: flex; }
-.header__right { display: flex; align-items: center; gap: 32px; }
+.header__menu { grid-area: menu; display: none; justify-self: start; }
+.header__mark { grid-area: mark; display: flex; justify-self: start; }
+.header__right { grid-area: right; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+
+/* ---------- Top bar links and their dropdowns ---------- */
+.topnav { grid-area: nav; align-self: stretch; }
+.topnav > ul { display: flex; height: 100%; list-style: none; }
+.topnav > ul > li { display: flex; padding: 0 24px; } /* padding, not gaps: no dead space */
+.topnav button { padding: 0 2px; background: none; border: 0; color: inherit; font: inherit; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+.topnav button::after { content: ""; display: block; height: 1px; margin-top: 4px; background: currentColor; transform: scaleX(0); transition: transform 0.25s ease; }
+.topnav button:hover::after, .topnav button:focus-visible::after, .topnav button[aria-expanded="true"]::after { transform: scaleX(1); }
+/* Positioned against the header, not the word, so it spans the whole screen */
+.topnav__options { position: absolute; left: 0; right: 0; top: 100%; height: 50vh; min-height: 320px; overflow-y: auto; display: flex; flex-direction: column; flex-wrap: wrap; justify-content: center; align-content: center; column-gap: 80px; padding: 24px 32px; list-style: none; background: var(--black); border-bottom: 1px solid #333338; animation: fade 0.25s ease both; }
+.topnav__options a { display: block; padding: 8px 0; font-family: var(--serif); font-size: 26px; text-align: center; }
+.topnav__options a:hover, .topnav__options a:focus-visible { text-decoration: underline; text-underline-offset: 6px; }
+@keyframes fade { from { opacity: 0; } }
+
+/* ---------- Search icon ---------- */
+.header-search > button { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; color: inherit; cursor: pointer; }
+.header-search svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.header-search__panel { position: absolute; right: 24px; top: 100%; width: min(420px, 90vw); padding: 4px 16px; background: var(--black); border: 1px solid #333338; animation: fade 0.2s ease both; }
+.header-search__panel .drawer__search { margin: 8px 0; }
 
 /* ---------- Shopping bag icon ---------- */
 .bag { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
@@ -66,9 +89,6 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 .drawer__setting { background: none; border: 0; cursor: pointer; }
 .drawer__note { color: #8d8d95; font-size: 13px; }
 
-.nav { display: flex; gap: 40px; list-style: none; font-size: 13px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; }
-.nav a { display: inline-block; padding: 12px 0; } /* bigger tap target */
-
 .hero {
   flex: 1;
   display: grid;
@@ -85,7 +105,7 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 h1 { width: 100%; }
 .hero__wordmark { display: block; width: min(820px, 100%); height: auto; margin: 0 auto; }
 .hero__tagline { margin-top: 32px; font-family: var(--serif); text-transform: uppercase; font-size: clamp(15px, 1.8vw, 22px); letter-spacing: 0.35em; }
-.hero__cta { display: inline-block; margin-top: 32px; padding: 14px 40px; border: 1px solid var(--silver); font-size: 14px; letter-spacing: 0.25em; text-transform: uppercase; transition: background 0.2s, color 0.2s; }
+.hero__cta { display: inline-block; width: min(420px, 100%); margin-top: 40px; padding: 26px 24px; border: 2px solid var(--silver); font-size: 22px; letter-spacing: 0.3em; text-transform: uppercase; transition: background 0.2s, color 0.2s; }
 .hero__cta:hover { background: var(--silver); color: var(--black); }
 /* Zero-height box so the streak never changes the layout; the image spills out of it */
 .hero__galaxy { position: relative; align-self: stretch; pointer-events: none; }
@@ -107,19 +127,17 @@ h1 { width: 100%; }
   .hero__wordmark { width: calc(100% + 16px); max-width: 640px; margin-left: 50%; transform: translateX(-50%); }
 }
 
-/* Phones: stack the header so four links never clip */
-@media (max-width: 600px) {
-  .header { position: relative; flex-direction: column; gap: 4px; padding: 16px 16px 4px; }
-  /* menu stays in the left corner while the mark stays centred */
-  .header .menu-button { position: absolute; left: 8px; top: 22px; }
-  .header .bag { position: absolute; right: 8px; top: 22px; }
-  .nav { gap: 22px; font-size: 13px; letter-spacing: 0.12em; }
-  .hero__tagline { letter-spacing: 0.25em; }
+/* Phones and small tablets: three line menu, logo in the middle, bag. No words, no search icon. */
+@media (max-width: 800px) {
+  .header { grid-template-areas: "menu mark right"; padding: 0 12px; }
+  .hero__cta { width: 220px; margin-top: 28px; padding: 15px 20px; border-width: 1px; font-size: 15px; letter-spacing: 0.25em; }
+  .header__menu { display: block; }
+  .header__mark { justify-self: center; }
+  .topnav, .header-search { display: none; }
+  .footer__motion { display: none; } /* it's in the menu here */
 }
-
-/* Very small phones (320px): tighten so the links keep a margin */
-@media (max-width: 360px) {
-  .nav { gap: 14px; letter-spacing: 0.08em; }
+@media (max-width: 600px) {
+  .hero__tagline { letter-spacing: 0.25em; }
 }
 
 /* ---------- Footer ---------- */
@@ -390,6 +408,9 @@ h1 { width: 100%; }
 .detail__info { min-width: 0; overflow-wrap: anywhere; }
 .detail__info .shop__title { margin-bottom: 4px; }
 .detail__back { display: inline-block; padding: 8px 0; font-size: 14px; }
+
+.footer__motion { display: block; margin: 8px auto 0; padding: 8px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
+@media (max-width: 800px) { .footer__motion { display: none; } }
 
 /* ---------- Footer reveal on scroll ---------- */
 .footer { transition: opacity 0.7s ease, transform 0.7s ease; }

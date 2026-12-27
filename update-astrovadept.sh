@@ -36,7 +36,7 @@ check "backend/tests/test_catalog.py" - 39fa4cca78ef030fda32b40b0cdb5e4b95d85d62
 check "backend/tests/test_checkout.py" - 568781597f06762302f125cd0a312b0b30730814 c098eeee2aa206abaf7b0df471d26816404e72a2
 check "backend/tests/test_subscribe.py" - de31447827cb94fd47e805c2cd8e36d71c276837
 check "frontend/package.json" d954fab712ede8786872b99167a378791d02fc42 124c20a32062302493e13c384093eee5e1bb507b
-check "frontend/src/App.test.tsx" bf5fd0b45a624370dd8f1ae71943825f53a7c6e4 a5847570c20dabd0bbeda3701ec7987395286268 9d271f0236870e49c324ea670eb8f81af31ce69c
+check "frontend/src/App.test.tsx" bf5fd0b45a624370dd8f1ae71943825f53a7c6e4 a5847570c20dabd0bbeda3701ec7987395286268 9d271f0236870e49c324ea670eb8f81af31ce69c 838d8c95c0d9b3a704f54feeab615af444b6522a
 check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9 0bb9d7b9958d3b153b2d8bc0f562052adfde9395 aab1322d4ab6ae98124a8baf8b844eb905b6f3e2
 check "frontend/src/api/admin.ts" - 058764c737ea89209239d0885882b820dca60aed a1fab86168ead0d1350087631ebb921f1c3438c9
 check "frontend/src/api/checkout.test.ts" - 4dda5f4e22c41cccf73d536d1f1019d7e5bdf515
@@ -57,9 +57,12 @@ check "frontend/src/cart.ts" - d659aa52cb39c1e6d9c5d7265384c064099abc8b
 check "frontend/src/components/AdminHeader.tsx" - 3c3f6b2fd83c440be9cd0278028aa88d00368210 b432d5fb84aa3be1b04de278a07ccb576704ba7c
 check "frontend/src/components/BagLink.tsx" - 94d08e278218e5b42cc3761c9cbf1c964fb47c97
 check "frontend/src/components/ColorField.tsx" - 25c255802b894df213bfb2f12c7c2cc7bafb578d
+check "frontend/src/components/DesktopNav.tsx" - ad3201e3ba9f8c4ac90ca332268e1e5d39fa8bab
 check "frontend/src/components/Footer.test.tsx" - 58b0a65fd5ff9edf37021b8fe440c634f818a350 7d763de4fad1959b8cc13c5be2c9fb5e90b7a4ba c6a3daf7b66ceb5788c6e892fa92a923574b84a5 532a11d0bdeb6a85f7d1c1b7f344c2860b315712 ec06ca8de8eaaee9398b667105be05e0c0be4d63
-check "frontend/src/components/Footer.tsx" - 759d675c8b52086498ce7d4307d3d76d24e2fb4e 2d9a8fbb285602307017045a75cceb3b3c4270bc 8f6c8ff92b3a131631b4f19cc96e2fe189079578 31c1a5084ace7d8f978585a7c04b230eae94f054 9ee2b81729e394ac1bac1860ebe3c8b105eca1d0 023cdf9827e334b719f42b7bdd5843d1167ce62f
-check "frontend/src/components/Header.tsx" - 3aaad1c0a6d414566fa39a9121fd16ec69005c65
+check "frontend/src/components/Footer.tsx" - 759d675c8b52086498ce7d4307d3d76d24e2fb4e 2d9a8fbb285602307017045a75cceb3b3c4270bc 8f6c8ff92b3a131631b4f19cc96e2fe189079578 31c1a5084ace7d8f978585a7c04b230eae94f054 9ee2b81729e394ac1bac1860ebe3c8b105eca1d0 023cdf9827e334b719f42b7bdd5843d1167ce62f 0e75f5ba4436f36d70a671e3a882195aa769df43
+check "frontend/src/components/Header.test.tsx" - 3f447a5133fa0483ce938aaa35f92118bc93623d
+check "frontend/src/components/Header.tsx" - 3aaad1c0a6d414566fa39a9121fd16ec69005c65 633d4a8b0441060bde4bc9cb9a4526f0408e0b9c
+check "frontend/src/components/HeaderSearch.tsx" - 06727182e55e5f7e8040a3c10efb2273d5fd744e
 check "frontend/src/components/Hero.tsx" - 5a919e4c6f7f4488a3b0cc99790c32a920057b50 2cea39a785f39d796a1466cbe4e945c504f1facb 56014f123aa67a8edb2bd00a63f393d05a9c370b ff1ea9166eb1c8e5449caec9b3f54e36d026fa15
 check "frontend/src/components/Menu.test.tsx" - b027a41922590a41ceb51bd18116650d16dd0cd7 f7a1e593541e74a5900b662d4152abd28d44c992 9eeb77dc3cbbf98fe47139b309b1b429b2fcb6e6
 check "frontend/src/components/Menu.tsx" - 310121a4bf62e16279f91db82998b0da1c96727f 60bce27685ec5224d71fb5b8c353cef0d1ce70d1 6c61f16aac19a7f3d51f24b86580aefc6f7f1b07
@@ -86,11 +89,11 @@ check "frontend/src/pages/ManageCatalog.test.tsx" - 7180e335a7594b366b2b7593d780
 check "frontend/src/pages/ManageCatalog.tsx" - 7d400fc1fccca4533dd76bb974b82d1832d53440 9597544acdfd41a8d750488c46ce6564e852039b d2d6b4635912be075ec60b215de7714b46d49636
 check "frontend/src/pages/ProductPage.test.tsx" - 6e475e51d438b4a54bbfaf18d9dfe11c0d81d9d3
 check "frontend/src/pages/ProductPage.tsx" - ddeb6566aae96f85abf07113f235c9526a24d742
-check "frontend/src/pages/Shop.test.tsx" - 74c61ec5c93a281ec4176bac6e9af2dba321fb3d 928455da214d5af92b8f879d72bd971cfe355cac 76cbc1a067194c50d8f4f294330e19cc31055f67 4e4551ff91fc16fc8ba42ffc055193edc39a28f9
-check "frontend/src/pages/Shop.tsx" - d70118d645098a4ecf8d221ca63c2a501f5d3c07 fb327c4b0d37d413489e54af18fd3d1c7df9c9e2 23d7f28cf358f8061cda569aefdcad9dedd8819e dddb3506d48724beb600194e202c1d8b404e5ea0
+check "frontend/src/pages/Shop.test.tsx" - 74c61ec5c93a281ec4176bac6e9af2dba321fb3d 928455da214d5af92b8f879d72bd971cfe355cac 76cbc1a067194c50d8f4f294330e19cc31055f67 4e4551ff91fc16fc8ba42ffc055193edc39a28f9 239519d0c312adf6a1a5fb2b59343c2da37a630b
+check "frontend/src/pages/Shop.tsx" - d70118d645098a4ecf8d221ca63c2a501f5d3c07 fb327c4b0d37d413489e54af18fd3d1c7df9c9e2 23d7f28cf358f8061cda569aefdcad9dedd8819e dddb3506d48724beb600194e202c1d8b404e5ea0 acbda9e0e1c60bd8cb1e36c8dbaea7d42c3473ba
 check "frontend/src/pages/adminViews.ts" - ae067ae420719342cda7c292c970babec37fca00
 check "frontend/src/preferences.ts" - 1e7cbb3bf01ad20aeac81d40be983e64fc2dd8f9
-check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2
+check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3
 check "frontend/vite.config.ts" 48cdfc7240e96a2273065e4d13ffe38f1a759abf a0f195aae042a34c122bd284272bc8f7cfa8a62a
 
 echo '==> Writing files'
@@ -1583,11 +1586,11 @@ describe("App", () => {
     expect(main.getByRole("link", { name: "Shop Now" })).toHaveAttribute("href", "/shop");
   });
 
-  it("shows the four main links", () => {
+  it("shows the three main choices in the top bar", () => {
     render(<App />);
-    const header = within(screen.getByRole("navigation", { name: "Main" })); // the footer repeats them
-    for (const name of ["Shop", "Collections", "About", "Vision"]) {
-      expect(header.getByRole("link", { name })).toBeInTheDocument();
+    const header = within(screen.getByRole("navigation", { name: "Main" }));
+    for (const name of ["Men", "Women", "Collections"]) {
+      expect(header.getByRole("button", { name })).toBeInTheDocument();
     }
   });
 });
@@ -11289,6 +11292,93 @@ export default function ColorField({ value, onChange, name, required }: Props) {
 }
 ASTROVA_EOF
 
+cat > frontend/src/components/DesktopNav.tsx <<'ASTROVA_EOF'
+import { useEffect, useRef, useState } from "react";
+import { fetchProducts } from "../api/products";
+import { CATEGORIES, DEPARTMENTS } from "../navigation";
+
+interface Option {
+  label: string;
+  href: string;
+}
+
+const departmentOptions = (slug: string, label: string): Option[] => [
+  { label: `All ${label}`, href: `/shop/${slug}` },
+  ...CATEGORIES.map((c) => ({ label: c.label, href: `/shop/${slug}/${c.slug}` })),
+];
+
+/** "Men", "Women", "Collections" across the top on wide screens. Hover, tap or Enter shows the options. */
+export default function DesktopNav() {
+  const [open, setOpen] = useState("");
+  const [collections, setCollections] = useState<string[] | null>(null); // loaded the first time it's needed
+  const nav = useRef<HTMLElement>(null);
+  // A short grace period, so cutting a corner on the way to a link doesn't close the panel
+  const leaving = useRef<number | undefined>(undefined);
+  const stay = () => window.clearTimeout(leaving.current);
+  const leave = () => {
+    stay();
+    leaving.current = window.setTimeout(() => setOpen(""), 200);
+  };
+  useEffect(() => stay, []);
+
+  function show(label: string) {
+    setOpen(label);
+    if (label === "Collections" && !collections) {
+      // Only collections that have something in them
+      fetchProducts().then(
+        (all) => setCollections([...new Set(all.map((p) => p.collection).filter(Boolean))].sort()),
+        () => setCollections([]),
+      );
+    }
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen("");
+    const onPress = (e: Event) => !nav.current?.contains(e.target as Node) && setOpen("");
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPress);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPress);
+    };
+  }, [open]);
+
+  const items = [
+    ...DEPARTMENTS.map((d) => ({ label: d.label as string, options: departmentOptions(d.slug, d.label) })),
+    {
+      label: "Collections",
+      options: [
+        { label: "All Collections", href: "/collections" },
+        ...(collections ?? []).map((name) => ({ label: name, href: `/collections?${new URLSearchParams({ name })}` })),
+      ],
+    },
+  ];
+
+  return (
+    <nav ref={nav} className="topnav" aria-label="Main"
+      // The panel is inside the nav, so moving down into it doesn't count as leaving
+      onPointerEnter={stay} onPointerLeave={(e) => e.pointerType !== "touch" && leave()}>
+      <ul>
+        {items.map(({ label, options }) => (
+          <li key={label}
+            // Touch screens have no hover; they use the click below
+            onPointerEnter={(e) => e.pointerType !== "touch" && show(label)}
+            onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && e.relatedTarget && setOpen("")}>
+            <button type="button" aria-expanded={open === label} onClick={() => show(label)}>{label}</button>
+            {open === label && (
+              <ul className="topnav__options">
+                {options.map((o) => <li key={o.href}><a href={o.href}>{o.label}</a></li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+ASTROVA_EOF
+
 cat > frontend/src/components/Footer.test.tsx <<'ASTROVA_EOF'
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -11387,6 +11477,7 @@ cat > frontend/src/components/Footer.tsx <<'ASTROVA_EOF'
 // Official icon outlines (only these three end up in the build)
 import { siInstagram, siPinterest, siTiktok } from "simple-icons";
 import { NAV_LINKS } from "../navigation";
+import { deviceAsksForLessMotion, setAnimations, useAnimations } from "../preferences";
 import SignupForm from "./SignupForm";
 import { useReveal } from "./useReveal";
 
@@ -11401,6 +11492,7 @@ const SUPPORT_EMAIL = "support@astrovadept.com";
 export default function Footer() {
   // Read at render time, so it rolls over on January 1 with no code change
   const year = new Date().getFullYear();
+  const animations = useAnimations();
   const { ref, shown } = useReveal<HTMLElement>(); // fades in when scrolled to
 
   return (
@@ -11447,39 +11539,117 @@ export default function Footer() {
       </div>
 
       <p className="footer__legal">© {year} ASTROVA DEPT. All rights reserved.</p>
+      {!deviceAsksForLessMotion() && (
+        <button type="button" className="footer__motion" aria-pressed={animations} onClick={() => setAnimations(!animations)}>
+          Animations: {animations ? "On" : "Off"}
+        </button>
+      )}
     </footer>
   );
 }
 ASTROVA_EOF
 
+cat > frontend/src/components/Header.test.tsx <<'ASTROVA_EOF'
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import Header from "./Header";
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+describe("Header", () => {
+  it("shows Men, Women and Collections, with options on demand", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => [{ collection: "Orbit" }, { collection: "" }] }));
+    render(<Header />);
+    expect(screen.queryByRole("link", { name: "Pants" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Men" }));
+    expect(screen.getByRole("link", { name: "Pants" })).toHaveAttribute("href", "/shop/men/pants");
+    fireEvent.click(screen.getByRole("button", { name: "Women" }));
+    expect(screen.getByRole("link", { name: "All Women" })).toHaveAttribute("href", "/shop/women");
+    fireEvent.click(screen.getByRole("button", { name: "Collections" }));
+    expect(await screen.findByRole("link", { name: "Orbit" })).toHaveAttribute("href", "/collections?name=Orbit");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("link", { name: "Orbit" })).not.toBeInTheDocument();
+  });
+
+  it("opens a search box from the search icon and closes it with Escape", () => {
+    render(<Header />);
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    expect(screen.getByRole("searchbox", { name: "Search products" })).toHaveFocus();
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+  });
+});
+ASTROVA_EOF
+
 cat > frontend/src/components/Header.tsx <<'ASTROVA_EOF'
 import mark from "../assets/mark.svg";
-import { NAV_LINKS } from "../navigation";
 import BagLink from "./BagLink";
+import DesktopNav from "./DesktopNav";
+import HeaderSearch from "./HeaderSearch";
 import Menu from "./Menu";
 
+// Wide screens: logo, links in the middle, search and bag. Phones: menu, logo, bag.
 export default function Header() {
   return (
     <header className="header">
-      <div className="header__left">
+      <div className="header__menu">
         <Menu />
-        <a href="/" className="header__mark" aria-label="ASTROVA DEPT. home">
-          <img src={mark} alt="" width="56" height="56" />
-        </a>
       </div>
+      <a href="/" className="header__mark" aria-label="ASTROVA DEPT. home">
+        <img src={mark} alt="" width="56" height="56" />
+      </a>
+      <DesktopNav />
       <div className="header__right">
-        <nav aria-label="Main">
-          <ul className="nav">
-            {NAV_LINKS.map(({ label, href }) => (
-              <li key={label}>
-                <a href={href}>{label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <HeaderSearch />
         <BagLink />
       </div>
     </header>
+  );
+}
+ASTROVA_EOF
+
+cat > frontend/src/components/HeaderSearch.tsx <<'ASTROVA_EOF'
+import { useEffect, useRef, useState } from "react";
+import SearchForm from "./SearchForm";
+
+/** A magnifying glass that drops a search box down under the top bar. */
+export default function HeaderSearch() {
+  const [open, setOpen] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    panel.current?.querySelector("input")?.focus();
+    const close = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      close();
+      button.current?.focus();
+    };
+    const onPress = (e: Event) => {
+      const target = e.target as Node;
+      if (!panel.current?.contains(target) && !button.current?.contains(target)) close();
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPress);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPress);
+    };
+  }, [open]);
+
+  return (
+    <div className="header-search">
+      <button ref={button} type="button" aria-label="Search" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
+      </button>
+      {open && <div ref={panel} className="header-search__panel"><SearchForm /></div>}
+    </div>
   );
 }
 ASTROVA_EOF
@@ -13288,6 +13458,14 @@ describe("Shop", () => {
     expect(await screen.findByText(/Nothing here yet/)).toBeInTheDocument();
   });
 
+  it("shows a single collection when asked for by name", async () => {
+    window.history.replaceState(null, "", "/collections?name=Void");
+    serve([product, { ...product, id: "2", name: "Void Tee", collection: "Void" }]);
+    render(<Shop />);
+    expect(await screen.findByText("Void Tee")).toBeInTheDocument();
+    expect(screen.queryByText("Cosmic Soul Tee")).not.toBeInTheDocument();
+  });
+
   it("says so when the shop can't be reached", async () => {
     serve(null, false);
     render(<Shop />);
@@ -13319,7 +13497,9 @@ export function readShopAddress(path: string, search: string) {
     : q
       ? `Results for “${q}”`
       : [department?.label, category?.label].filter(Boolean).join(" · ") || "Shop";
-  return { title, filters, collections };
+  // /collections?name=Orbit shows just that one
+  const only = collections ? (new URLSearchParams(search).get("name") ?? "") : "";
+  return { title: only || title, filters, collections, only };
 }
 
 /** The whole card is one link. It lists the colors; sizes and buying are on the product's own page. */
@@ -13354,7 +13534,7 @@ const Grid = ({ products }: { products: Product[] }) => (
 );
 
 export default function Shop() {
-  const [{ title, filters, collections }] = useState(() => readShopAddress(window.location.pathname, window.location.search));
+  const [{ title, filters, collections, only }] = useState(() => readShopAddress(window.location.pathname, window.location.search));
   const [products, setProducts] = useState<Product[] | null>(null);
   const [error, setError] = useState("");
 
@@ -13363,7 +13543,7 @@ export default function Shop() {
   }, [filters]);
 
   // Only products given a collection name appear on the Collections page
-  const groups = [...new Set((products ?? []).map((p) => p.collection).filter(Boolean))];
+  const groups = [...new Set((products ?? []).map((p) => p.collection).filter((name) => name && (!only || name === only)))];
   const empty = products && (collections ? groups.length === 0 : products.length === 0);
 
   return (
@@ -13375,7 +13555,7 @@ export default function Shop() {
       {products && !collections && <Grid products={products} />}
       {products && collections && groups.map((name) => (
         <section key={name}>
-          <h2 className="shop__collection">{name}</h2>
+          {!only && <h2 className="shop__collection">{name}</h2>}
           <Grid products={products.filter((p) => p.collection === name)} />
         </section>
       ))}
@@ -13470,16 +13650,39 @@ a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 
 .header {
-  display: flex;
+  position: relative;
+  z-index: 15; /* dropdowns sit above the page */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* the middle stays centred */
+  grid-template-areas: "mark nav right";
   align-items: center;
-  justify-content: space-between;
-  padding: 10px 32px;
+  min-height: 76px;
+  padding: 0 32px;
   background: var(--black);
   color: var(--silver);
 }
-.header__left { display: flex; align-items: center; gap: 20px; }
-.header__mark { display: flex; }
-.header__right { display: flex; align-items: center; gap: 32px; }
+.header__menu { grid-area: menu; display: none; justify-self: start; }
+.header__mark { grid-area: mark; display: flex; justify-self: start; }
+.header__right { grid-area: right; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+
+/* ---------- Top bar links and their dropdowns ---------- */
+.topnav { grid-area: nav; align-self: stretch; }
+.topnav > ul { display: flex; height: 100%; list-style: none; }
+.topnav > ul > li { display: flex; padding: 0 24px; } /* padding, not gaps: no dead space */
+.topnav button { padding: 0 2px; background: none; border: 0; color: inherit; font: inherit; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+.topnav button::after { content: ""; display: block; height: 1px; margin-top: 4px; background: currentColor; transform: scaleX(0); transition: transform 0.25s ease; }
+.topnav button:hover::after, .topnav button:focus-visible::after, .topnav button[aria-expanded="true"]::after { transform: scaleX(1); }
+/* Positioned against the header, not the word, so it spans the whole screen */
+.topnav__options { position: absolute; left: 0; right: 0; top: 100%; height: 50vh; min-height: 320px; overflow-y: auto; display: flex; flex-direction: column; flex-wrap: wrap; justify-content: center; align-content: center; column-gap: 80px; padding: 24px 32px; list-style: none; background: var(--black); border-bottom: 1px solid #333338; animation: fade 0.25s ease both; }
+.topnav__options a { display: block; padding: 8px 0; font-family: var(--serif); font-size: 26px; text-align: center; }
+.topnav__options a:hover, .topnav__options a:focus-visible { text-decoration: underline; text-underline-offset: 6px; }
+@keyframes fade { from { opacity: 0; } }
+
+/* ---------- Search icon ---------- */
+.header-search > button { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; color: inherit; cursor: pointer; }
+.header-search svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.header-search__panel { position: absolute; right: 24px; top: 100%; width: min(420px, 90vw); padding: 4px 16px; background: var(--black); border: 1px solid #333338; animation: fade 0.2s ease both; }
+.header-search__panel .drawer__search { margin: 8px 0; }
 
 /* ---------- Shopping bag icon ---------- */
 .bag { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
@@ -13507,9 +13710,6 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 .drawer__setting { background: none; border: 0; cursor: pointer; }
 .drawer__note { color: #8d8d95; font-size: 13px; }
 
-.nav { display: flex; gap: 40px; list-style: none; font-size: 13px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; }
-.nav a { display: inline-block; padding: 12px 0; } /* bigger tap target */
-
 .hero {
   flex: 1;
   display: grid;
@@ -13526,7 +13726,7 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 h1 { width: 100%; }
 .hero__wordmark { display: block; width: min(820px, 100%); height: auto; margin: 0 auto; }
 .hero__tagline { margin-top: 32px; font-family: var(--serif); text-transform: uppercase; font-size: clamp(15px, 1.8vw, 22px); letter-spacing: 0.35em; }
-.hero__cta { display: inline-block; margin-top: 32px; padding: 14px 40px; border: 1px solid var(--silver); font-size: 14px; letter-spacing: 0.25em; text-transform: uppercase; transition: background 0.2s, color 0.2s; }
+.hero__cta { display: inline-block; width: min(420px, 100%); margin-top: 40px; padding: 26px 24px; border: 2px solid var(--silver); font-size: 22px; letter-spacing: 0.3em; text-transform: uppercase; transition: background 0.2s, color 0.2s; }
 .hero__cta:hover { background: var(--silver); color: var(--black); }
 /* Zero-height box so the streak never changes the layout; the image spills out of it */
 .hero__galaxy { position: relative; align-self: stretch; pointer-events: none; }
@@ -13548,19 +13748,17 @@ h1 { width: 100%; }
   .hero__wordmark { width: calc(100% + 16px); max-width: 640px; margin-left: 50%; transform: translateX(-50%); }
 }
 
-/* Phones: stack the header so four links never clip */
-@media (max-width: 600px) {
-  .header { position: relative; flex-direction: column; gap: 4px; padding: 16px 16px 4px; }
-  /* menu stays in the left corner while the mark stays centred */
-  .header .menu-button { position: absolute; left: 8px; top: 22px; }
-  .header .bag { position: absolute; right: 8px; top: 22px; }
-  .nav { gap: 22px; font-size: 13px; letter-spacing: 0.12em; }
-  .hero__tagline { letter-spacing: 0.25em; }
+/* Phones and small tablets: three line menu, logo in the middle, bag. No words, no search icon. */
+@media (max-width: 800px) {
+  .header { grid-template-areas: "menu mark right"; padding: 0 12px; }
+  .hero__cta { width: 220px; margin-top: 28px; padding: 15px 20px; border-width: 1px; font-size: 15px; letter-spacing: 0.25em; }
+  .header__menu { display: block; }
+  .header__mark { justify-self: center; }
+  .topnav, .header-search { display: none; }
+  .footer__motion { display: none; } /* it's in the menu here */
 }
-
-/* Very small phones (320px): tighten so the links keep a margin */
-@media (max-width: 360px) {
-  .nav { gap: 14px; letter-spacing: 0.08em; }
+@media (max-width: 600px) {
+  .hero__tagline { letter-spacing: 0.25em; }
 }
 
 /* ---------- Footer ---------- */
@@ -13832,6 +14030,9 @@ h1 { width: 100%; }
 .detail__info .shop__title { margin-bottom: 4px; }
 .detail__back { display: inline-block; padding: 8px 0; font-size: 14px; }
 
+.footer__motion { display: block; margin: 8px auto 0; padding: 8px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
+@media (max-width: 800px) { .footer__motion { display: none; } }
+
 /* ---------- Footer reveal on scroll ---------- */
 .footer { transition: opacity 0.7s ease, transform 0.7s ease; }
 .footer--waiting { opacity: 0; transform: translateY(48px); }
@@ -13885,6 +14086,6 @@ cat <<'ASTROVA_EOF'
   git rm --cached --ignore-unmatch update-astrovadept.sh   # scripts don't belong in the repo
   git add -A
   git status        # check: no .db, .env or .sh files being added
-  git commit -m "Add shop, bag, Stripe checkout, catalog admin, collections and new hero"
+  git commit -m "Add top bar navigation and search, and enlarge the Shop Now button"
   git push origin dev
 ASTROVA_EOF

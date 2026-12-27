@@ -20,7 +20,9 @@ export function readShopAddress(path: string, search: string) {
     : q
       ? `Results for “${q}”`
       : [department?.label, category?.label].filter(Boolean).join(" · ") || "Shop";
-  return { title, filters, collections };
+  // /collections?name=Orbit shows just that one
+  const only = collections ? (new URLSearchParams(search).get("name") ?? "") : "";
+  return { title: only || title, filters, collections, only };
 }
 
 /** The whole card is one link. It lists the colors; sizes and buying are on the product's own page. */
@@ -55,7 +57,7 @@ const Grid = ({ products }: { products: Product[] }) => (
 );
 
 export default function Shop() {
-  const [{ title, filters, collections }] = useState(() => readShopAddress(window.location.pathname, window.location.search));
+  const [{ title, filters, collections, only }] = useState(() => readShopAddress(window.location.pathname, window.location.search));
   const [products, setProducts] = useState<Product[] | null>(null);
   const [error, setError] = useState("");
 
@@ -64,7 +66,7 @@ export default function Shop() {
   }, [filters]);
 
   // Only products given a collection name appear on the Collections page
-  const groups = [...new Set((products ?? []).map((p) => p.collection).filter(Boolean))];
+  const groups = [...new Set((products ?? []).map((p) => p.collection).filter((name) => name && (!only || name === only)))];
   const empty = products && (collections ? groups.length === 0 : products.length === 0);
 
   return (
@@ -76,7 +78,7 @@ export default function Shop() {
       {products && !collections && <Grid products={products} />}
       {products && collections && groups.map((name) => (
         <section key={name}>
-          <h2 className="shop__collection">{name}</h2>
+          {!only && <h2 className="shop__collection">{name}</h2>}
           <Grid products={products.filter((p) => p.collection === name)} />
         </section>
       ))}

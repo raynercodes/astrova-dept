@@ -11,11 +11,11 @@ describe("App", () => {
     expect(main.getByRole("link", { name: "Shop Now" })).toHaveAttribute("href", "/shop");
   });
 
-  it("shows the four main links", () => {
+  it("shows the three main choices in the top bar", () => {
     render(<App />);
-    const header = within(screen.getByRole("navigation", { name: "Main" })); // the footer repeats them
-    for (const name of ["Shop", "Collections", "About", "Vision"]) {
-      expect(header.getByRole("link", { name })).toBeInTheDocument();
+    const header = within(screen.getByRole("navigation", { name: "Main" }));
+    for (const name of ["Men", "Women", "Collections"]) {
+      expect(header.getByRole("button", { name })).toBeInTheDocument();
     }
   });
 });
