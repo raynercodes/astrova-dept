@@ -26,6 +26,10 @@ characters is set. Replace this with real accounts before going online.
 
 Add products at http://localhost:5173/admin under **Manage Catalog**. In development they are
 saved to `backend/catalog.db` and photos to `backend/uploads/` (neither is committed).
+**Collections:** create them under Manage Catalog; rename them and add or remove products under
+Edit Catalog and Inventory. A product is in one collection at a time, and only collections with
+products appear on the shop's Collections page.
+
 The catalog is switched off in production until a real database and S3 are added.
 
 ## Checkout

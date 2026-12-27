@@ -35,7 +35,9 @@ describe("Shop", () => {
     render(<Shop />);
     expect(await screen.findByText("Cosmic Soul Tee")).toBeInTheDocument();
     expect(screen.getByText("$48.50")).toBeInTheDocument();
-    expect(screen.getByRole("combobox", { name: "Size for Cosmic Soul Tee" })).toHaveValue("S");
+    expect(screen.getByRole("button", { name: "S" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Washed black" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("2 in stock")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Add to bag" })).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith("/api/products?department=men&category=t-shirts");
   });
@@ -44,9 +46,27 @@ describe("Shop", () => {
     serve([product]);
     render(<Shop />);
     expect(await screen.findByRole("button", { name: "Buy Now" })).toBeEnabled();
-    fireEvent.change(screen.getByRole("combobox", { name: "Size for Cosmic Soul Tee" }), { target: { value: "M" } });
+    fireEvent.click(screen.getByRole("button", { name: "M, sold out" }));
+    expect(screen.queryByText(/in stock/)).not.toBeInTheDocument();
+    expect(screen.getByText("Sold out in M")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Sold Out" })).toBeDisabled();
     expect(screen.queryByRole("button", { name: "Add to bag" })).not.toBeInTheDocument();
+  });
+
+  it("shows only the colors left in the chosen size, with their counts", async () => {
+    const inventory = [
+      { size: "S", color: "Black", quantity: 3 }, { size: "S", color: "Cream", quantity: 0 },
+      { size: "M", color: "Black", quantity: 0 }, { size: "M", color: "Cream", quantity: 1 },
+    ];
+    serve([{ ...product, colors: ["Black", "Cream"], inventory }]);
+    render(<Shop />);
+    expect(await screen.findByRole("button", { name: "Black" })).toBeInTheDocument();
+    expect(screen.getByText("3 in stock")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Cream/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "M" }));
+    expect(screen.getByRole("button", { name: "Cream" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("1 in stock")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Black/ })).not.toBeInTheDocument();
   });
 
   it("groups the collections page and says when a page is empty", async () => {

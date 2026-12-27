@@ -125,3 +125,42 @@ def test_admin_edits_sizes_colors_and_stock(tmp_path: Path) -> None:
     changes["inventory"] = [{"size": "M", "color": "Black", "quantity": -1}]
     assert client.patch(url, json=changes, headers=AUTH).status_code == 422
     assert client.patch("/admin/products/nope", json={**changes, "inventory": []}, headers=AUTH).status_code == 404
+
+
+def test_collections_can_be_created_renamed_filled_and_deleted(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    assert client.post("/admin/collections", json={"name": "Nebula"}, headers=AUTH).status_code == 201
+    assert client.post("/admin/collections", json={"name": "nebula"}, headers=AUTH).status_code == 422
+    product_id = add(client, collection="").json()["id"]
+    url = f"/admin/products/{product_id}/collection"
+
+    assert client.put(url, json={"collection": "NEBULA"}, headers=AUTH).json()["collection"] == "Nebula"
+    renamed = client.patch("/admin/collections", json={"name": "Nebula", "new_name": "Void / 01"}, headers=AUTH)
+    assert renamed.status_code == 200
+    assert client.get("/collections").json() == ["Void / 01"]
+    assert client.get("/products").json()[0]["collection"] == "Void / 01"
+
+    assert client.put(url, json={"collection": ""}, headers=AUTH).json()["collection"] == ""
+    assert client.put(url, json={"collection": "Missing"}, headers=AUTH).status_code == 404
+    client.put(url, json={"collection": "Void / 01"}, headers=AUTH)
+    assert client.delete("/admin/collections", params={"name": "Void / 01"}, headers=AUTH).status_code == 204
+    assert client.get("/collections").json() == []
+    assert client.get("/products").json()[0]["collection"] == ""  # the product itself stays
+
+
+def test_adding_a_product_reuses_the_collection_spelling(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    add(client, collection="Orbit")
+    assert add(client, collection="orbit").json()["collection"] == "Orbit"
+    assert client.get("/collections").json() == ["Orbit"]
+
+
+def test_collections_are_admin_only_and_renames_cannot_collide(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    assert client.post("/admin/collections", json={"name": "A"}).status_code == 401
+    assert client.delete("/admin/collections?name=A").status_code == 401
+    for name in ("A", "B"):
+        client.post("/admin/collections", json={"name": name}, headers=AUTH)
+    clash = client.patch("/admin/collections", json={"name": "A", "new_name": "b"}, headers=AUTH)
+    assert clash.status_code == 422
+    assert client.post("/admin/collections", json={"name": "  "}, headers=AUTH).status_code == 422

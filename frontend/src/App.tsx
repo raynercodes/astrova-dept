@@ -23,10 +23,15 @@ export default function App() {
     : /^\/(shop|collections)(\/|$)/.test(path) ? <Shop />
     : <Hero />;
 
+  // On the home page the header and hero together fill the first screen
+  const home = page.type === Hero;
+
   return (
     <>
-      <Header />
-      {page}
+      <div className={home ? "first-screen" : "page"}>
+        <Header />
+        {page}
+      </div>
       <Footer />
     </>
   );

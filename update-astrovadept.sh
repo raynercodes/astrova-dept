@@ -17,30 +17,30 @@ check() { # path, then each acceptable version ("-" means the file doesn't exist
   fail "$path has changes I haven't seen. Send it to Claude; nothing was modified."
 }
 check ".gitignore" e4998174a0ed4ec200a30370fc079fd28da47011 13c7e4c80404058149dda6eff0bad9258fc9cbc1 cf0868811727f5414f75c7506ae1b41208f08ba0
-check "backend/README.md" ce5770cef55d281f7c8cb7a5e75a1946924140b8 12fdea94f60b455f6275035f1226b0becb5df7ba 6005e0e1236e2442435edf35e2a8bdc18ecb6df1 0324a3ac09c6c57399ffc1a489966c0e766056d0 ab0e8614614651a5bcb810efde0936ce1b3c7114
-check "backend/app/catalog.py" - 79d5c9381b4e6fe3a24aad91f691661a8cf8ad54 37958ae1771ac3f1a72b9f86ea309ebdf08d6336
+check "backend/README.md" ce5770cef55d281f7c8cb7a5e75a1946924140b8 12fdea94f60b455f6275035f1226b0becb5df7ba 6005e0e1236e2442435edf35e2a8bdc18ecb6df1 0324a3ac09c6c57399ffc1a489966c0e766056d0 ab0e8614614651a5bcb810efde0936ce1b3c7114 4d0c39e16a66b5f7698bb32cdbbdc4dcbca895a7
+check "backend/app/catalog.py" - 79d5c9381b4e6fe3a24aad91f691661a8cf8ad54 37958ae1771ac3f1a72b9f86ea309ebdf08d6336 12264a9403db6639e001b0b664f0e8dd9e7c660a
 check "backend/app/checkout.py" - fa24dcd23f2dc1a415471ea4acf7772affeceebc 12f63149c0627a80446c9d007f948e1ef67e5d89
 check "backend/app/config.py" 1ab57551e479092745083bf3634ab0a67d40e560 ca2d462606b13e21dae183c5edf949475f614886 e3bd7256efd065be2976dc512f847db94bd7ec58 3ad26c87c80ee47ade4ec2b610aa7c1c7d8fba1f c8ad62f3ff556b436cf0a52614c5d3c37a2a477d
 check "backend/app/errors.py" 41c17efa09e2c72ba76c67f52b97c84c9b059e5f 9a41bcedf7d0e65e1db5f02253264e592c5d4a8d 82294b612ec302f2ca900122dfe56c1a4420e488 70e5e3522c8065b7ff9d1b56799cfdbf212553db
 check "backend/app/images.py" - b0b52e02a521e3ec38e14b4d0176e9d27176db8c
-check "backend/app/main.py" 052eaf90c361dfc36b17430aaa02c87f4f231c79 6f5b5cb39a384f1fff5fbd9a08108ceeadace3e9 4a9dbe3d637c29c3ee96a468bc068013ac88840a 26b63431d999dc3173ca98f317bcbdffbc1d5482 8ccb5ee4c66809c92138e0cb813fa7869c7dcebb
+check "backend/app/main.py" 052eaf90c361dfc36b17430aaa02c87f4f231c79 6f5b5cb39a384f1fff5fbd9a08108ceeadace3e9 4a9dbe3d637c29c3ee96a468bc068013ac88840a 26b63431d999dc3173ca98f317bcbdffbc1d5482 8ccb5ee4c66809c92138e0cb813fa7869c7dcebb e1543fb1291217403c667fb8c5ccf4f791781e18
 check "backend/app/metrics.py" - 860404e4d027151d20a7018b892e22097c54420c
 check "backend/app/payments.py" - d4f18bc35daf674cd66a6513018a6467f339f14a
-check "backend/app/products.py" - 42539e6da0e20fee893d47f624241f44c5d36f3e fcd3f972928ed2976a6a7b393e1130b8f2993842
+check "backend/app/products.py" - 42539e6da0e20fee893d47f624241f44c5d36f3e fcd3f972928ed2976a6a7b393e1130b8f2993842 7310966b87ffafb9e7e0eaf4179c1e14f1a71d8e
 check "backend/app/schemas.py" - 50c7cd759d303e329f37f1ceee7e0a31e1e9b495
 check "backend/app/security.py" - 8a4f851f123ee5687867582497409fac5d93755b 850eafb796ef93e71c8a3842288ba842164ba1ad
 check "backend/app/subscribers.py" - 792abe8ad853e9f726ceec9531fce6826ac6a063 c0cb4b4b2f5c3f1de82d752226b073705509d756
 check "backend/requirements.txt" 5c9abf0023c03e62036cfedba6ebf85275537531 2e91c2968491a4a5e5a39dff8a2b0e284d593032 bbf88c2b937af4b687f4d3be67809d97a478e14d
 check "backend/tests/test_admin.py" - 81df6f56eb981ed31ddd02b7bbffa61c4376190a 396ea3f26b5479bb00340bac4ecb715162634916
-check "backend/tests/test_catalog.py" - 39fa4cca78ef030fda32b40b0cdb5e4b95d85d62 0f033f20b930755c6f502ebd6e84264dcaae1342
+check "backend/tests/test_catalog.py" - 39fa4cca78ef030fda32b40b0cdb5e4b95d85d62 0f033f20b930755c6f502ebd6e84264dcaae1342 6c0e223dfe6b54a4b736e6529218dd7a675eeca2
 check "backend/tests/test_checkout.py" - 568781597f06762302f125cd0a312b0b30730814 c098eeee2aa206abaf7b0df471d26816404e72a2
 check "backend/tests/test_subscribe.py" - de31447827cb94fd47e805c2cd8e36d71c276837
 check "frontend/package.json" d954fab712ede8786872b99167a378791d02fc42 124c20a32062302493e13c384093eee5e1bb507b
 check "frontend/src/App.test.tsx" bf5fd0b45a624370dd8f1ae71943825f53a7c6e4 a5847570c20dabd0bbeda3701ec7987395286268 9d271f0236870e49c324ea670eb8f81af31ce69c
-check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9
+check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9 0bb9d7b9958d3b153b2d8bc0f562052adfde9395
 check "frontend/src/api/admin.ts" - 058764c737ea89209239d0885882b820dca60aed a1fab86168ead0d1350087631ebb921f1c3438c9
 check "frontend/src/api/checkout.test.ts" - 4dda5f4e22c41cccf73d536d1f1019d7e5bdf515
-check "frontend/src/api/products.ts" - 8361a98fbd2700c6397310dea5afb45240b28ef5 867b5a76ce74840a47b607d27fd6ba3d373be2d1
+check "frontend/src/api/products.ts" - 8361a98fbd2700c6397310dea5afb45240b28ef5 867b5a76ce74840a47b607d27fd6ba3d373be2d1 e4db4179e0ba79050a971f07c171f10a01c47042
 check "frontend/src/api/subscribe.ts" - 93b44523002e03b00a5cc75bb285393e9eb6d7b4
 check "frontend/src/assets/galaxy-horizontal-still.svg" - feaa413987674aea6e0b687126930a3cffd8b9d7
 check "frontend/src/assets/galaxy-horizontal.svg" - 5db3a8dcfab0bb86cf6c6536c6cec1cc26619766 c6310ce612033fc100833f762965f539cadce872
@@ -56,16 +56,21 @@ check "frontend/src/assets/wordmark.webp" 492b2f074f705e7670a330cc67da3a3fc2af21
 check "frontend/src/cart.ts" - d659aa52cb39c1e6d9c5d7265384c064099abc8b
 check "frontend/src/components/AdminHeader.tsx" - 3c3f6b2fd83c440be9cd0278028aa88d00368210 b432d5fb84aa3be1b04de278a07ccb576704ba7c
 check "frontend/src/components/BagLink.tsx" - 94d08e278218e5b42cc3761c9cbf1c964fb47c97
-check "frontend/src/components/Footer.test.tsx" - 58b0a65fd5ff9edf37021b8fe440c634f818a350 7d763de4fad1959b8cc13c5be2c9fb5e90b7a4ba c6a3daf7b66ceb5788c6e892fa92a923574b84a5 532a11d0bdeb6a85f7d1c1b7f344c2860b315712
-check "frontend/src/components/Footer.tsx" - 759d675c8b52086498ce7d4307d3d76d24e2fb4e 2d9a8fbb285602307017045a75cceb3b3c4270bc 8f6c8ff92b3a131631b4f19cc96e2fe189079578 31c1a5084ace7d8f978585a7c04b230eae94f054 9ee2b81729e394ac1bac1860ebe3c8b105eca1d0
+check "frontend/src/components/ColorField.tsx" - 25c255802b894df213bfb2f12c7c2cc7bafb578d
+check "frontend/src/components/Footer.test.tsx" - 58b0a65fd5ff9edf37021b8fe440c634f818a350 7d763de4fad1959b8cc13c5be2c9fb5e90b7a4ba c6a3daf7b66ceb5788c6e892fa92a923574b84a5 532a11d0bdeb6a85f7d1c1b7f344c2860b315712 ec06ca8de8eaaee9398b667105be05e0c0be4d63
+check "frontend/src/components/Footer.tsx" - 759d675c8b52086498ce7d4307d3d76d24e2fb4e 2d9a8fbb285602307017045a75cceb3b3c4270bc 8f6c8ff92b3a131631b4f19cc96e2fe189079578 31c1a5084ace7d8f978585a7c04b230eae94f054 9ee2b81729e394ac1bac1860ebe3c8b105eca1d0 023cdf9827e334b719f42b7bdd5843d1167ce62f
 check "frontend/src/components/Header.tsx" - 3aaad1c0a6d414566fa39a9121fd16ec69005c65
 check "frontend/src/components/Hero.tsx" - 5a919e4c6f7f4488a3b0cc99790c32a920057b50 2cea39a785f39d796a1466cbe4e945c504f1facb 56014f123aa67a8edb2bd00a63f393d05a9c370b ff1ea9166eb1c8e5449caec9b3f54e36d026fa15
-check "frontend/src/components/Menu.test.tsx" - b027a41922590a41ceb51bd18116650d16dd0cd7 f7a1e593541e74a5900b662d4152abd28d44c992
-check "frontend/src/components/Menu.tsx" - 310121a4bf62e16279f91db82998b0da1c96727f 60bce27685ec5224d71fb5b8c353cef0d1ce70d1
+check "frontend/src/components/Menu.test.tsx" - b027a41922590a41ceb51bd18116650d16dd0cd7 f7a1e593541e74a5900b662d4152abd28d44c992 9eeb77dc3cbbf98fe47139b309b1b429b2fcb6e6
+check "frontend/src/components/Menu.tsx" - 310121a4bf62e16279f91db82998b0da1c96727f 60bce27685ec5224d71fb5b8c353cef0d1ce70d1 6c61f16aac19a7f3d51f24b86580aefc6f7f1b07
+check "frontend/src/components/PhotoPicker.tsx" - 444f68f7e79c5b1ddd0da7b718055e8a4ff88a1b
+check "frontend/src/components/ProductPreview.tsx" - fee82cfc30862510acb818f7951cd0dee8ce9d61
 check "frontend/src/components/SearchForm.tsx" - c41af8ce89448b2d0761d74ba46a38863033860f
 check "frontend/src/components/Showcase.test.tsx" - eae184de5fb2bb167e6a44d0fe8eab2b2e9aa4eb
 check "frontend/src/components/Showcase.tsx" - b645d5936381918447530f60b84e74b2fe7a2fd4 80b725b02cfc4435370ee79fa0b787c369003195
 check "frontend/src/components/SignupForm.tsx" - 0f6b7671a04ecd60894f3f50c275b37a8bf4a1e6 68288f3beb95bd5472ed2d92be1452696beb6ab0 24b23d04550d63882001d8d7ca2d392b9178255a
+check "frontend/src/components/usePhotos.ts" - 941a05680d56e1b5505a2887f213f9f671983c9e
+check "frontend/src/components/useReveal.ts" - 5c37c9aa80d23edcdf347b40e9004c979c1ae6fa
 check "frontend/src/main.tsx" 6ec251fa6dc856480c31d4a8950c462083bef13d 6ad207861911c5a7d2ca6024adce1f4525ff81ee
 check "frontend/src/navigation.ts" - eaba515f0c70e4ec0cd82cb274a97cef08ac9aab 1c9e3a0e4070977e17eda50ab570d0acebb7ce15
 check "frontend/src/pages/Admin.test.tsx" - 339c31fdf1ce6b46b19aa356d87e2d92fb92db91 237c244ec818ce9cb59ba48b08a44e3a8244a3a9 31bb4f23c47c1f7e408f54e3e93804fb12069d21
@@ -73,15 +78,17 @@ check "frontend/src/pages/Admin.tsx" - 1dd8a02c05f9b91210e5c86ff8ad3922d194a105 
 check "frontend/src/pages/Cart.test.tsx" - 0154660e9731e669212b67563ed252bd934dc418 76c07f387dbe1de5dac936edfd99e115cd79ff0b
 check "frontend/src/pages/Cart.tsx" - 7743528ee0f84873e8280a00ef250ba89e52aafc 344a00e964644db3cd1ec86175e1bdcbb73c65bb
 check "frontend/src/pages/CheckoutSuccess.tsx" - ad91a31e441d796cda49ac4c76d55b9c07d715ae
-check "frontend/src/pages/EditInventory.test.tsx" - fb4347dbe4f0bbf85521b2bf81c1b73a3f3cddab
-check "frontend/src/pages/EditInventory.tsx" - c92ba47e88940dad145a8c01fadd716e2eb0bf4f
-check "frontend/src/pages/ManageCatalog.test.tsx" - 7180e335a7594b366b2b7593d780f070b2cdadc4 430e33cc8a8ff0664f2e27324404b412669f7c24
-check "frontend/src/pages/ManageCatalog.tsx" - 7d400fc1fccca4533dd76bb974b82d1832d53440 9597544acdfd41a8d750488c46ce6564e852039b
-check "frontend/src/pages/Shop.test.tsx" - 74c61ec5c93a281ec4176bac6e9af2dba321fb3d 928455da214d5af92b8f879d72bd971cfe355cac
-check "frontend/src/pages/Shop.tsx" - d70118d645098a4ecf8d221ca63c2a501f5d3c07 fb327c4b0d37d413489e54af18fd3d1c7df9c9e2
+check "frontend/src/pages/CollectionsEditor.test.tsx" - c81a439cf0859bfcbf74a0773d691f0335893eef
+check "frontend/src/pages/CollectionsEditor.tsx" - c97a4260dd4a271c24797fafaf5032c633d83137
+check "frontend/src/pages/EditInventory.test.tsx" - fb4347dbe4f0bbf85521b2bf81c1b73a3f3cddab b33625ee7cfca2b25d99c814ec03fb36e42e21d5
+check "frontend/src/pages/EditInventory.tsx" - c92ba47e88940dad145a8c01fadd716e2eb0bf4f 984a95fec788fe69d23765c356f9d04e14b862c9
+check "frontend/src/pages/ManageCatalog.test.tsx" - 7180e335a7594b366b2b7593d780f070b2cdadc4 430e33cc8a8ff0664f2e27324404b412669f7c24 e649b495a697ea0dee00c41d430f627106ca5c3f
+check "frontend/src/pages/ManageCatalog.tsx" - 7d400fc1fccca4533dd76bb974b82d1832d53440 9597544acdfd41a8d750488c46ce6564e852039b d2d6b4635912be075ec60b215de7714b46d49636
+check "frontend/src/pages/Shop.test.tsx" - 74c61ec5c93a281ec4176bac6e9af2dba321fb3d 928455da214d5af92b8f879d72bd971cfe355cac 76cbc1a067194c50d8f4f294330e19cc31055f67
+check "frontend/src/pages/Shop.tsx" - d70118d645098a4ecf8d221ca63c2a501f5d3c07 fb327c4b0d37d413489e54af18fd3d1c7df9c9e2 23d7f28cf358f8061cda569aefdcad9dedd8819e
 check "frontend/src/pages/adminViews.ts" - ae067ae420719342cda7c292c970babec37fca00
 check "frontend/src/preferences.ts" - 1e7cbb3bf01ad20aeac81d40be983e64fc2dd8f9
-check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00
+check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8
 check "frontend/vite.config.ts" 48cdfc7240e96a2273065e4d13ffe38f1a759abf a0f195aae042a34c122bd284272bc8f7cfa8a62a
 
 echo '==> Writing files'
@@ -140,6 +147,10 @@ characters is set. Replace this with real accounts before going online.
 
 Add products at http://localhost:5173/admin under **Manage Catalog**. In development they are
 saved to `backend/catalog.db` and photos to `backend/uploads/` (neither is committed).
+**Collections:** create them under Manage Catalog; rename them and add or remove products under
+Edit Catalog and Inventory. A product is in one collection at a time, and only collections with
+products appear on the shop's Collections page.
+
 The catalog is switched off in production until a real database and S3 are added.
 
 ## Checkout
@@ -170,6 +181,9 @@ from app.errors import InvalidInputError, NotFoundError, ServiceUnavailableError
 from app.images import MAX_BYTES, MAX_IMAGES, ImageStore, process_image
 from app.products import (
     Category,
+    CollectionChoice,
+    CollectionName,
+    CollectionRename,
     Department,
     Product,
     ProductInput,
@@ -249,6 +263,14 @@ def catalog_router(
         # Check every photo before saving any, so a bad one leaves nothing behind
         clean = [await run_in_threadpool(process_image, item) for item in raw]
         names = [photos.save(item) for item in clean]
+        try:
+            if data.collection:  # reuse the existing spelling, or start the collection
+                name = await run_in_threadpool(store.add_collection, data.collection)
+                data = data.model_copy(update={"collection": name})
+        except Exception:
+            for name in names:
+                photos.delete(name)
+            raise
         product = new_product(data, names)
         try:
             await run_in_threadpool(store.add, product)
@@ -268,6 +290,54 @@ def catalog_router(
         saved = updated_product(product, changes)
         store.replace(saved)
         logger.info("product updated: %s", product_id)
+        return saved
+
+    def existing_collection(store: ProductStore, name: str) -> str:
+        found = next((n for n in store.collections() if n.casefold() == name.casefold()), None)
+        if found is None:
+            raise NotFoundError("That collection doesn't exist.")
+        return found
+
+    @router.get("/collections")
+    def list_collections() -> list[str]:
+        return stores()[0].collections()
+
+    @router.post("/admin/collections", status_code=201, dependencies=[Depends(require_admin)])
+    def create_collection(body: CollectionName) -> CollectionName:
+        store = stores()[0]
+        if any(n.casefold() == body.name.casefold() for n in store.collections()):
+            raise InvalidInputError("You already have a collection with that name.")
+        store.add_collection(body.name)
+        logger.info("collection created")
+        return body
+
+    # Names travel in the body or query, not the path, so a "/" in a name can't break the address
+    @router.patch("/admin/collections", dependencies=[Depends(require_admin)])
+    def rename_collection(body: CollectionRename) -> CollectionName:
+        store = stores()[0]
+        old = existing_collection(store, body.name)
+        taken = any(n.casefold() == body.new_name.casefold() and n != old for n in store.collections())
+        if taken:
+            raise InvalidInputError("You already have a collection with that name.")
+        store.rename_collection(old, body.new_name)
+        logger.info("collection renamed")
+        return CollectionName(name=body.new_name)
+
+    @router.delete("/admin/collections", status_code=204, dependencies=[Depends(require_admin)])
+    def delete_collection(name: str) -> None:
+        store = stores()[0]
+        store.delete_collection(existing_collection(store, name))
+        logger.info("collection deleted")
+
+    @router.put("/admin/products/{product_id}/collection", dependencies=[Depends(require_admin)])
+    def set_collection(product_id: str, body: CollectionChoice) -> Product:
+        store = stores()[0]
+        product = next((p for p in store.all() if p.id == product_id), None)
+        if product is None:
+            raise NotFoundError("That product is already gone.")
+        name = existing_collection(store, body.collection) if body.collection else ""
+        saved = product.model_copy(update={"collection": name})
+        store.replace(saved)
         return saved
 
     @router.delete("/admin/products/{product_id}", status_code=204, dependencies=[Depends(require_admin)])
@@ -565,7 +635,7 @@ def create_app(
     app.add_middleware(
         CORSMiddleware,
         allow_origins=list(settings.allowed_origins),
-        allow_methods=["GET", "POST", "PATCH", "DELETE"],
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
         allow_headers=["Content-Type", "Authorization"],
     )
 
@@ -770,6 +840,24 @@ class ProductUpdate(ProductDetails):
     inventory: list[Variant] = Field(max_length=400)
 
 
+class CollectionName(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+    name: str = Field(min_length=1, max_length=80)
+
+
+class CollectionRename(CollectionName):
+    new_name: str = Field(min_length=1, max_length=80)
+
+
+class CollectionChoice(BaseModel):
+    """Which collection a product is in. Empty takes it out of its collection."""
+
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+    collection: str = Field(max_length=80)
+
+
 class Product(BaseModel):
     id: str
     name: str
@@ -829,6 +917,22 @@ class ProductStore(Protocol):
         """Remove a product and return it, or None if it wasn't there."""
         ...
 
+    def collections(self) -> list[str]:
+        """Every collection name, A to Z, including ones with no products yet."""
+        ...
+
+    def add_collection(self, name: str) -> str:
+        """Create it if new. Returns the stored spelling, so "orbit" can't duplicate "Orbit"."""
+        ...
+
+    def rename_collection(self, old: str, new: str) -> None:
+        """Rename it and move its products along."""
+        ...
+
+    def delete_collection(self, name: str) -> None:
+        """Remove the collection. Its products stay in the catalog."""
+        ...
+
 
 class SqliteProductStore:
     """Local development store. DynamoDB will implement the same four methods."""
@@ -860,12 +964,47 @@ class SqliteProductStore:
             db.execute("DELETE FROM products WHERE id = ?", (product_id,))
         return Product(**json.loads(row[0]))
 
+    def collections(self) -> list[str]:
+        with closing(self._connect()) as db:
+            rows = db.execute("SELECT name FROM collections").fetchall()
+        names = {row[0].casefold(): row[0] for row in rows}
+        for product in self.all():  # catalogs made before collections had their own table
+            if product.collection:
+                names.setdefault(product.collection.casefold(), product.collection)
+        return sorted(names.values(), key=str.casefold)
+
+    def add_collection(self, name: str) -> str:
+        existing = next((n for n in self.collections() if n.casefold() == name.casefold()), None)
+        if existing is not None:
+            return existing
+        with closing(self._connect()) as db, db:
+            db.execute("INSERT OR IGNORE INTO collections (name) VALUES (?)", (name,))
+        return name
+
+    def rename_collection(self, old: str, new: str) -> None:
+        moved = [p for p in self.all() if p.collection.casefold() == old.casefold()]
+        with closing(self._connect()) as db, db:  # one transaction: all of it or none
+            db.execute("DELETE FROM collections WHERE name = ?", (old,))
+            db.execute("INSERT OR IGNORE INTO collections (name) VALUES (?)", (new,))
+            for product in moved:
+                changed = product.model_copy(update={"collection": new})
+                db.execute("UPDATE products SET data = ? WHERE id = ?", (changed.model_dump_json(), product.id))
+
+    def delete_collection(self, name: str) -> None:
+        members = [p for p in self.all() if p.collection.casefold() == name.casefold()]
+        with closing(self._connect()) as db, db:
+            db.execute("DELETE FROM collections WHERE name = ?", (name,))
+            for product in members:
+                changed = product.model_copy(update={"collection": ""})
+                db.execute("UPDATE products SET data = ? WHERE id = ?", (changed.model_dump_json(), product.id))
+
     def _connect(self) -> sqlite3.Connection:
         db = sqlite3.connect(self._path)
         db.execute(
             "CREATE TABLE IF NOT EXISTS products ("
             "id TEXT PRIMARY KEY, created_at TEXT NOT NULL, data TEXT NOT NULL)"
         )
+        db.execute("CREATE TABLE IF NOT EXISTS collections (name TEXT PRIMARY KEY)")
         return db
 ASTROVA_EOF
 
@@ -1190,6 +1329,45 @@ def test_admin_edits_sizes_colors_and_stock(tmp_path: Path) -> None:
     changes["inventory"] = [{"size": "M", "color": "Black", "quantity": -1}]
     assert client.patch(url, json=changes, headers=AUTH).status_code == 422
     assert client.patch("/admin/products/nope", json={**changes, "inventory": []}, headers=AUTH).status_code == 404
+
+
+def test_collections_can_be_created_renamed_filled_and_deleted(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    assert client.post("/admin/collections", json={"name": "Nebula"}, headers=AUTH).status_code == 201
+    assert client.post("/admin/collections", json={"name": "nebula"}, headers=AUTH).status_code == 422
+    product_id = add(client, collection="").json()["id"]
+    url = f"/admin/products/{product_id}/collection"
+
+    assert client.put(url, json={"collection": "NEBULA"}, headers=AUTH).json()["collection"] == "Nebula"
+    renamed = client.patch("/admin/collections", json={"name": "Nebula", "new_name": "Void / 01"}, headers=AUTH)
+    assert renamed.status_code == 200
+    assert client.get("/collections").json() == ["Void / 01"]
+    assert client.get("/products").json()[0]["collection"] == "Void / 01"
+
+    assert client.put(url, json={"collection": ""}, headers=AUTH).json()["collection"] == ""
+    assert client.put(url, json={"collection": "Missing"}, headers=AUTH).status_code == 404
+    client.put(url, json={"collection": "Void / 01"}, headers=AUTH)
+    assert client.delete("/admin/collections", params={"name": "Void / 01"}, headers=AUTH).status_code == 204
+    assert client.get("/collections").json() == []
+    assert client.get("/products").json()[0]["collection"] == ""  # the product itself stays
+
+
+def test_adding_a_product_reuses_the_collection_spelling(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    add(client, collection="Orbit")
+    assert add(client, collection="orbit").json()["collection"] == "Orbit"
+    assert client.get("/collections").json() == ["Orbit"]
+
+
+def test_collections_are_admin_only_and_renames_cannot_collide(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    assert client.post("/admin/collections", json={"name": "A"}).status_code == 401
+    assert client.delete("/admin/collections?name=A").status_code == 401
+    for name in ("A", "B"):
+        client.post("/admin/collections", json={"name": name}, headers=AUTH)
+    clash = client.patch("/admin/collections", json={"name": "A", "new_name": "b"}, headers=AUTH)
+    assert clash.status_code == 422
+    assert client.post("/admin/collections", json={"name": "  "}, headers=AUTH).status_code == 422
 ASTROVA_EOF
 
 cat > backend/tests/test_checkout.py <<'ASTROVA_EOF'
@@ -1439,10 +1617,15 @@ export default function App() {
     : /^\/(shop|collections)(\/|$)/.test(path) ? <Shop />
     : <Hero />;
 
+  // On the home page the header and hero together fill the first screen
+  const home = page.type === Hero;
+
   return (
     <>
-      <Header />
-      {page}
+      <div className={home ? "first-screen" : "page"}>
+        <Header />
+        {page}
+      </div>
       <Footer />
     </>
   );
@@ -1603,6 +1786,35 @@ export async function updateProduct(password: string, id: string, changes: Produ
   if (!response.ok) throw await failure(response, "Couldn't save the changes.");
   return (await response.json()) as Product;
 }
+
+export async function fetchCollections(): Promise<string[]> {
+  const response = await fetch(`${API_URL}/collections`);
+  const body: unknown = response.ok ? await response.json() : null;
+  if (!Array.isArray(body) || !body.every((n) => typeof n === "string")) throw new Error("Couldn't load collections.");
+  return body;
+}
+
+async function adminJson(password: string, path: string, method: string, body?: unknown): Promise<void> {
+  const response = await fetch(`${API_URL}/admin/${path}`, {
+    method,
+    headers: { ...adminHeaders(password), ...(body ? { "Content-Type": "application/json" } : {}) },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  });
+  if (!response.ok) throw await failure(response, "Couldn't update the collection.");
+}
+
+export const createCollection = (password: string, name: string) =>
+  adminJson(password, "collections", "POST", { name });
+
+export const renameCollection = (password: string, name: string, newName: string) =>
+  adminJson(password, "collections", "PATCH", { name, new_name: newName });
+
+export const deleteCollection = (password: string, name: string) =>
+  adminJson(password, `collections?${new URLSearchParams({ name })}`, "DELETE");
+
+/** An empty collection name takes the product out. */
+export const setProductCollection = (password: string, id: string, collection: string) =>
+  adminJson(password, `products/${encodeURIComponent(id)}/collection`, "PUT", { collection });
 ASTROVA_EOF
 
 cat > frontend/src/api/subscribe.ts <<'ASTROVA_EOF'
@@ -11033,8 +11245,48 @@ export default function BagLink() {
 }
 ASTROVA_EOF
 
+cat > frontend/src/components/ColorField.tsx <<'ASTROVA_EOF'
+export const COLOR_SUGGESTIONS = ["Black", "Washed black", "Charcoal", "White", "Cream", "Silver", "Grey", "Navy"];
+
+const parse = (value: string): string[] => value.split(",").map((v) => v.trim()).filter(Boolean);
+
+interface Props {
+  value: string; // comma separated, exactly as typed
+  onChange: (value: string) => void;
+  name?: string;
+  required?: boolean;
+}
+
+/** A colors box with one tap suggestions underneath. Tapping a chosen one removes it. */
+export default function ColorField({ value, onChange, name, required }: Props) {
+  const chosen = parse(value);
+  const has = (color: string) => chosen.some((c) => c.toLowerCase() === color.toLowerCase());
+
+  const toggle = (color: string) =>
+    onChange(
+      (has(color) ? chosen.filter((c) => c.toLowerCase() !== color.toLowerCase()) : [...chosen, color]).join(", "),
+    );
+
+  return (
+    <div className="color-field">
+      <label>
+        Colors (comma separated)
+        <input name={name} value={value} required={required} placeholder="Washed black, Charcoal" onChange={(e) => onChange(e.target.value)} />
+      </label>
+      <div className="chips" role="group" aria-label="Suggested colors">
+        {COLOR_SUGGESTIONS.map((color) => (
+          <button key={color} type="button" className="chip" aria-pressed={has(color)} onClick={() => toggle(color)}>
+            {has(color) ? "✓ " : "+ "}{color}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+ASTROVA_EOF
+
 cat > frontend/src/components/Footer.test.tsx <<'ASTROVA_EOF'
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Footer from "./Footer";
 
@@ -11101,6 +11353,22 @@ describe("Footer", () => {
     expect(screen.getByRole("textbox", { name: "Email address" })).toHaveValue("fan@example.com");
   });
 
+  it("stays hidden until scrolled into view", () => {
+    let scrollIntoView = () => {};
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
+        scrollIntoView = () => callback([{ isIntersecting: true }]);
+      }
+      observe() {}
+      disconnect() {}
+    });
+    render(<Footer />);
+    const footer = screen.getByRole("contentinfo");
+    expect(footer).toHaveClass("footer--waiting");
+    act(() => scrollIntoView());
+    expect(footer).not.toHaveClass("footer--waiting");
+  });
+
   it("has a contact email", () => {
     render(<Footer />);
     expect(screen.getAllByRole("link", { name: "support@astrovadept.com" })[0]).toHaveAttribute(
@@ -11116,6 +11384,7 @@ cat > frontend/src/components/Footer.tsx <<'ASTROVA_EOF'
 import { siInstagram, siPinterest, siTiktok } from "simple-icons";
 import { NAV_LINKS } from "../navigation";
 import SignupForm from "./SignupForm";
+import { useReveal } from "./useReveal";
 
 const SOCIALS = [
   { label: "Instagram", href: "https://www.instagram.com/astrovadept/", icon: siInstagram },
@@ -11128,9 +11397,10 @@ const SUPPORT_EMAIL = "support@astrovadept.com";
 export default function Footer() {
   // Read at render time, so it rolls over on January 1 with no code change
   const year = new Date().getFullYear();
+  const { ref, shown } = useReveal<HTMLElement>(); // fades in when scrolled to
 
   return (
-    <footer className="footer">
+    <footer ref={ref} className={shown ? "footer" : "footer footer--waiting"}>
       <div className="footer__grid">
         <div className="footer__about">
           <p className="footer__brand">ASTROVA DEPT.</p>
@@ -11264,6 +11534,7 @@ describe("Menu", () => {
     openMenu();
     expect(screen.getByRole("searchbox", { name: "Search products" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Search" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
     for (const text of ["Men", "Women", "Collections", "Site settings"]) {
       expect(screen.getByText(text)).toBeInTheDocument();
     }
@@ -11349,6 +11620,7 @@ export default function Menu() {
             <SearchForm />
 
             <nav aria-label="Menu">
+              <a className="drawer__link" href="/" aria-current={window.location.pathname === "/" ? "page" : undefined}>Home</a>
               {DEPARTMENTS.map((department) => (
                 <details key={department.slug}>
                   <summary>{department.label}</summary>
@@ -11378,6 +11650,107 @@ export default function Menu() {
         </div>
       )}
     </>
+  );
+}
+ASTROVA_EOF
+
+cat > frontend/src/components/PhotoPicker.tsx <<'ASTROVA_EOF'
+import type { ChangeEvent } from "react";
+import { MAX_PHOTOS, type Photo } from "./usePhotos";
+
+interface Props {
+  photos: Photo[];
+  onAdd: (files: File[]) => void;
+  onRemove: (id: number) => void;
+  onMakeMain: (id: number) => void;
+}
+
+export default function PhotoPicker({ photos, onAdd, onRemove, onMakeMain }: Props) {
+  function pick(event: ChangeEvent<HTMLInputElement>) {
+    onAdd([...(event.target.files ?? [])]);
+    event.target.value = ""; // so the same file can be picked again after removing it
+  }
+
+  return (
+    <fieldset className="photos">
+      <legend>Mockup photos ({photos.length} of {MAX_PHOTOS})</legend>
+      <ul>
+        {photos.map((photo, i) => (
+          <li key={photo.id}>
+            <img src={photo.url} alt={`Photo ${i + 1}: ${photo.file.name}`} />
+            <button type="button" className="photos__remove" aria-label={`Remove photo ${i + 1}`} onClick={() => onRemove(photo.id)}>×</button>
+            {i === 0 ? (
+              <span className="photos__main">Main</span>
+            ) : (
+              <button type="button" className="photos__main" aria-label={`Make photo ${i + 1} the main one`} onClick={() => onMakeMain(photo.id)}>Set main</button>
+            )}
+          </li>
+        ))}
+        {photos.length < MAX_PHOTOS && (
+          <li>
+            <label className="photos__add">
+              <span aria-hidden="true">+</span> Add photos
+              <input type="file" aria-label="Add photos" accept="image/png,image/jpeg,image/webp" multiple onChange={pick} />
+            </label>
+          </li>
+        )}
+      </ul>
+    </fieldset>
+  );
+}
+ASTROVA_EOF
+
+cat > frontend/src/components/ProductPreview.tsx <<'ASTROVA_EOF'
+import { useState } from "react";
+import { formatPrice } from "../api/products";
+import type { Photo } from "./usePhotos";
+
+interface Props {
+  name: string;
+  price: string;
+  sizes: string[];
+  colors: string[];
+  photos: Photo[];
+}
+
+/** How the product card will look in the shop, updating as the form is filled in. */
+export default function ProductPreview({ name, price, sizes, colors, photos }: Props) {
+  const [index, setIndex] = useState(0);
+  const shown = photos.length ? Math.min(index, photos.length - 1) : 0; // a removed photo can't leave a gap
+  const step = (by: number) => setIndex((shown + by + photos.length) % photos.length);
+
+  return (
+    <aside className="preview" aria-label="Live preview">
+      <p className="product__label">Live preview</p>
+      <div className="product">
+        <div className="product__photos">
+          {photos[shown] ? (
+            <img key={photos[shown].id} className="preview__photo" src={photos[shown].url} alt={`Preview photo ${shown + 1}`} />
+          ) : (
+            <span className="preview__empty">Add a photo to see it here</span>
+          )}
+        </div>
+        {photos.length > 1 && (
+          <div className="preview__cycle">
+            <button type="button" className="chip" aria-label="Previous photo" onClick={() => step(-1)}>‹</button>
+            <span>{shown + 1} / {photos.length}</span>
+            <button type="button" className="chip" aria-label="Next photo" onClick={() => step(1)}>›</button>
+          </div>
+        )}
+        <p className="product__name">{name || "Product name"}</p>
+        <p className="product__price">{formatPrice(Math.round((Number(price) || 0) * 100))}</p>
+        {[["Size", sizes], ["Color", colors]].map(([label, values]) => (
+          <div key={label as string}>
+            <p className="product__label">{label}</p>
+            <div className="chips">
+              {(values as string[]).map((v) => <span key={v} className="chip preview__chip">{v}</span>)}
+              {values!.length === 0 && <span className="product__detail">None yet</span>}
+            </div>
+          </div>
+        ))}
+        <span className="button-dark preview__buy" aria-hidden="true">Buy Now</span>
+      </div>
+    </aside>
   );
 }
 ASTROVA_EOF
@@ -11566,6 +11939,85 @@ export default function SignupForm() {
       <p className="signup__fine">Unsubscribe any time.</p>
     </section>
   );
+}
+ASTROVA_EOF
+
+cat > frontend/src/components/usePhotos.ts <<'ASTROVA_EOF'
+import { useEffect, useRef, useState } from "react";
+
+export const MAX_PHOTOS = 6;
+export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+const TYPES = ["image/png", "image/jpeg", "image/webp"];
+
+export interface Photo {
+  id: number;
+  file: File;
+  url: string; // a temporary address for showing the file before it is uploaded
+}
+
+/** The photos picked for a new product. The first one is the main one. */
+export function usePhotos() {
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  const latest = useRef<Photo[]>([]);
+  const nextId = useRef(0);
+  latest.current = photos;
+
+  const release = (photo: Photo) => photo.url && URL.revokeObjectURL?.(photo.url);
+  useEffect(() => () => latest.current.forEach(release), []); // free memory on leaving
+
+  /** Adds to what's there. Returns a message if some files couldn't be taken. */
+  function add(files: File[]): string {
+    const good = files.filter((f) => TYPES.includes(f.type) && f.size <= MAX_PHOTO_BYTES);
+    const taken = good.slice(0, MAX_PHOTOS - photos.length);
+    setPhotos([...photos, ...taken.map((file) => ({ id: nextId.current++, file, url: URL.createObjectURL?.(file) ?? "" }))]);
+    if (good.length < files.length) return "Photos must be PNG, JPEG or WebP, 5 MB or smaller.";
+    if (taken.length < good.length) return `Up to ${MAX_PHOTOS} photos per product.`;
+    return "";
+  }
+
+  function remove(id: number) {
+    photos.filter((p) => p.id === id).forEach(release);
+    setPhotos(photos.filter((p) => p.id !== id));
+  }
+
+  const makeMain = (id: number) =>
+    setPhotos([...photos.filter((p) => p.id === id), ...photos.filter((p) => p.id !== id)]);
+
+  function clear() {
+    photos.forEach(release);
+    setPhotos([]);
+  }
+
+  return { photos, add, remove, makeMain, clear };
+}
+ASTROVA_EOF
+
+cat > frontend/src/components/useReveal.ts <<'ASTROVA_EOF'
+import { useEffect, useRef, useState } from "react";
+
+/**
+ * Says when an element has been scrolled into view, so it can animate in.
+ * Stays true afterwards. Without IntersectionObserver it is true from the start,
+ * so content can never be left invisible.
+ */
+export function useReveal<T extends Element>() {
+  const ref = useRef<T>(null);
+  const [shown, setShown] = useState(() => typeof IntersectionObserver === "undefined");
+
+  useEffect(() => {
+    if (shown || !ref.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setShown(true);
+      },
+      // Wait until it is a little way up the screen, not just peeking at the bottom edge
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [shown]);
+
+  return { ref, shown };
 }
 ASTROVA_EOF
 
@@ -11963,6 +12415,140 @@ export default function CheckoutSuccess() {
 }
 ASTROVA_EOF
 
+cat > frontend/src/pages/CollectionsEditor.test.tsx <<'ASTROVA_EOF'
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { Product } from "../api/products";
+import CollectionsEditor from "./CollectionsEditor";
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+const base: Product = {
+  id: "1", name: "Orbit Tee", department: "men", category: "t-shirts", price_cents: 4000,
+  sizes: ["M"], colors: ["Black"], collection: "Orbit", images: [], inventory: [],
+};
+
+describe("CollectionsEditor", () => {
+  it("renames a collection and adds and removes products", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ["Orbit"] });
+    vi.stubGlobal("fetch", fetchMock);
+    const onChange = vi.fn();
+    const products = [base, { ...base, id: "2", name: "Void Hoodie", collection: "" }];
+    render(<CollectionsEditor password="secret" version={0} products={products} onChange={onChange} />);
+    fireEvent.click(await screen.findByText("Orbit (1 product)"));
+    const sent = (path: string, method: string, body: object) =>
+      waitFor(() => expect(fetchMock).toHaveBeenCalledWith(path, expect.objectContaining({ method, body: JSON.stringify(body) })));
+
+    fireEvent.click(screen.getByRole("button", { name: "Remove Orbit Tee from Orbit" }));
+    await sent("/api/admin/products/1/collection", "PUT", { collection: "" });
+    await waitFor(() => expect(onChange).toHaveBeenCalledTimes(1));
+
+    fireEvent.change(screen.getByRole("combobox", { name: "Add a product to Orbit" }), { target: { value: "2" } });
+    await sent("/api/admin/products/2/collection", "PUT", { collection: "Orbit" });
+    await waitFor(() => expect(onChange).toHaveBeenCalledTimes(2));
+
+    fireEvent.change(screen.getByRole("textbox", { name: "Name of Orbit" }), { target: { value: "Nebula" } });
+    fireEvent.click(screen.getByRole("button", { name: "Rename" }));
+    await sent("/api/admin/collections", "PATCH", { name: "Orbit", new_name: "Nebula" });
+  });
+});
+ASTROVA_EOF
+
+cat > frontend/src/pages/CollectionsEditor.tsx <<'ASTROVA_EOF'
+import { useEffect, useState, type FormEvent } from "react";
+import { deleteCollection, fetchCollections, renameCollection, setProductCollection, type Product } from "../api/products";
+
+interface Props {
+  password: string;
+  version: number;
+  products: Product[];
+  onChange: () => void;
+}
+
+/** Rename collections and choose which products are in them. */
+export default function CollectionsEditor({ password, version, products, onChange }: Props) {
+  const [names, setNames] = useState<string[]>([]);
+  const [open, setOpen] = useState(""); // which collection is expanded; survives reloads
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    fetchCollections().then(setNames, (e: Error) => setError(e.message));
+  }, [version]);
+
+  async function run(task: () => Promise<void>) {
+    setBusy(true);
+    setError("");
+    try {
+      await task();
+      onChange();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Something went wrong.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function rename(event: FormEvent<HTMLFormElement>, name: string) {
+    event.preventDefault();
+    const next = String(new FormData(event.currentTarget).get("name") ?? "").trim();
+    if (!next || next === name) return;
+    void run(async () => {
+      await renameCollection(password, name, next);
+      setOpen(next);
+    });
+  }
+
+  function remove(name: string) {
+    if (!window.confirm(`Delete the collection "${name}"? Its products stay in your catalog.`)) return;
+    void run(() => deleteCollection(password, name));
+  }
+
+  return (
+    <div className="collections">
+      <h3>Collections</h3>
+      {error && <p role="alert">{error}</p>}
+      {names.length === 0 && <p className="collections__empty">No collections yet. Create one under Manage Catalog.</p>}
+      {names.map((name) => {
+        const inside = products.filter((p) => p.collection === name);
+        const outside = products.filter((p) => p.collection !== name);
+        return (
+          <details key={name} className="inventory__product" open={open === name}>
+            <summary onClick={(e) => { e.preventDefault(); setOpen(open === name ? "" : name); }}>
+              {name} ({inside.length} {inside.length === 1 ? "product" : "products"})
+            </summary>
+            <form className="inline-field" onSubmit={(e) => rename(e, name)}>
+              <input name="name" aria-label={`Name of ${name}`} defaultValue={name} maxLength={80} required />
+              <button type="submit" disabled={busy}>Rename</button>
+            </form>
+            <ul className="collections__list">
+              {inside.map((p) => (
+                <li key={p.id}>
+                  <span>{p.name}</span>
+                  <button type="button" disabled={busy} aria-label={`Remove ${p.name} from ${name}`}
+                    onClick={() => void run(() => setProductCollection(password, p.id, ""))}>Remove</button>
+                </li>
+              ))}
+            </ul>
+            <select aria-label={`Add a product to ${name}`} value="" disabled={busy || outside.length === 0}
+              onChange={(e) => { const id = e.target.value; void run(() => setProductCollection(password, id, name)); }}>
+              <option value="">+ Add a product…</option>
+              {outside.map((p) => (
+                <option key={p.id} value={p.id}>{p.name}{p.collection ? ` (moves from ${p.collection})` : ""}</option>
+              ))}
+            </select>
+            <button type="button" className="collections__delete" disabled={busy} onClick={() => remove(name)}>Delete collection</button>
+          </details>
+        );
+      })}
+    </div>
+  );
+}
+ASTROVA_EOF
+
 cat > frontend/src/pages/EditInventory.test.tsx <<'ASTROVA_EOF'
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -11981,7 +12567,7 @@ const product = {
 
 describe("EditInventory", () => {
   it("saves new sizes, colors and counts", async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => [product] });
+    const fetchMock = vi.fn(async (url: string, _options?: RequestInit) => ({ ok: true, json: async () => (url === "/api/collections" ? [] : [product]) }));
     vi.stubGlobal("fetch", fetchMock);
     const onChange = vi.fn();
     render(<EditInventory password="secret" version={0} onChange={onChange} />);
@@ -11990,10 +12576,10 @@ describe("EditInventory", () => {
     fireEvent.change(screen.getByLabelText("Stock for L Black"), { target: { value: "7" } });
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
     await waitFor(() => expect(onChange).toHaveBeenCalled());
-    const [url, options] = fetchMock.mock.calls[1]!;
+    const [url, options] = fetchMock.mock.calls.find(([, o]) => o?.method === "PATCH")!;
     expect(url).toBe("/api/admin/products/abc");
-    expect(options.method).toBe("PATCH");
-    expect(JSON.parse(options.body).inventory).toEqual([
+    expect(options!.method).toBe("PATCH");
+    expect(JSON.parse(String(options!.body)).inventory).toEqual([
       { size: "M", color: "Black", quantity: 0 },
       { size: "L", color: "Black", quantity: 7 },
     ]);
@@ -12003,6 +12589,8 @@ ASTROVA_EOF
 
 cat > frontend/src/pages/EditInventory.tsx <<'ASTROVA_EOF'
 import { useEffect, useState, type FormEvent } from "react";
+import ColorField from "../components/ColorField";
+import CollectionsEditor from "./CollectionsEditor";
 import { fetchProducts, stockOf, updateProduct, type Product } from "../api/products";
 
 const splitList = (value: string): string[] => [...new Set(value.split(",").map((v) => v.trim()).filter(Boolean))];
@@ -12065,7 +12653,7 @@ function ProductEditor({ product, password, onChange }: EditorProps) {
         <label>Name<input value={name} required maxLength={120} onChange={(e) => setName(e.target.value)} /></label>
         <label>Price (USD)<input type="number" value={price} required min="0.01" max="100000" step="0.01" onChange={(e) => setPrice(e.target.value)} /></label>
         <label>Sizes (comma separated)<input value={sizeText} onChange={(e) => setSizeText(e.target.value)} /></label>
-        <label>Colors (comma separated)<input value={colorText} onChange={(e) => setColorText(e.target.value)} /></label>
+        <ColorField value={colorText} onChange={setColorText} />
 
         <div className="inventory__scroll">
           <table>
@@ -12123,7 +12711,9 @@ export default function EditInventory({ password, version, onChange, query = "",
   return (
     <section className="admin__section">
       <h2 className="admin__heading">Edit Catalog and Inventory</h2>
+      <CollectionsEditor password={password} version={version} products={products} onChange={onChange} />
       <div className="inventory">
+        <h3>Products</h3>
         {error && <p role="alert">{error}</p>}
         {!error && products.length === 0 && <p>Add a product under Manage Catalog first.</p>}
         {query && (
@@ -12145,9 +12735,15 @@ export default function EditInventory({ password, version, onChange, query = "",
 ASTROVA_EOF
 
 cat > frontend/src/pages/ManageCatalog.test.tsx <<'ASTROVA_EOF'
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ManageCatalog from "./ManageCatalog";
+
+beforeEach(() => {
+  // jsdom can't turn a file into an address; a real browser can
+  URL.createObjectURL = vi.fn(() => "blob:photo");
+  URL.revokeObjectURL = vi.fn();
+});
 
 afterEach(() => {
   cleanup();
@@ -12159,14 +12755,19 @@ const product = {
   price_cents: 4000, sizes: ["M"], colors: ["Black"], collection: "", images: [],
 };
 
+const addPhotos = (...names: string[]) =>
+  fireEvent.change(screen.getByLabelText("Add photos"), {
+    target: { files: names.map((n) => new File(["x"], n, { type: "image/png" })) },
+  });
+
 describe("ManageCatalog", () => {
   it("asks for a size before sending anything", async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => [] });
     vi.stubGlobal("fetch", fetchMock);
     render(<ManageCatalog password="secret" version={0} onChange={() => {}} />);
-    fireEvent.submit(document.querySelector("form")!);
+    fireEvent.submit(screen.getByRole("form", { name: "Add a product" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Pick at least one size.");
-    expect(fetchMock).toHaveBeenCalledTimes(1); // only the initial list
+    expect(fetchMock).toHaveBeenCalledTimes(2); // only the two lists loaded at the start
   });
 
   it("sends the sizes and colors with the password", async () => {
@@ -12175,7 +12776,8 @@ describe("ManageCatalog", () => {
     render(<ManageCatalog password="secret" version={0} onChange={() => {}} />);
     fireEvent.click(screen.getByRole("checkbox", { name: "L" }));
     fireEvent.change(screen.getByLabelText(/^Colors/), { target: { value: "Black, Charcoal" } });
-    fireEvent.submit(document.querySelector("form")!);
+    addPhotos("front.png");
+    fireEvent.submit(screen.getByRole("form", { name: "Add a product" }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/admin/products", expect.anything()));
     const [, options] = fetchMock.mock.calls.find(([url]) => url === "/api/admin/products")!;
     expect(options.headers.Authorization).toBe("Bearer secret");
@@ -12190,25 +12792,76 @@ describe("ManageCatalog", () => {
     vi.stubGlobal("confirm", confirm);
     render(<ManageCatalog password="secret" version={0} onChange={() => {}} />);
     fireEvent.click(await screen.findByLabelText("Delete Orbit Tee"));
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
     confirm.mockReturnValue(true);
     fireEvent.click(screen.getByLabelText("Delete Orbit Tee"));
     await waitFor(() =>
       expect(fetchMock).toHaveBeenCalledWith("/api/admin/products/abc", expect.objectContaining({ method: "DELETE" })),
     );
   });
+
+  it("picks or creates a collection and adds suggested colors", async () => {
+    const fetchMock = vi.fn(async (url: string, _options?: RequestInit) => ({ ok: true, json: async () => (url === "/api/collections" ? ["Orbit"] : []) }));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<ManageCatalog password="secret" version={0} onChange={() => {}} />);
+    const select = screen.getByRole("combobox", { name: "Collection (optional)" });
+    expect(await screen.findByRole("option", { name: "Orbit" })).toBeInTheDocument();
+    fireEvent.change(select, { target: { value: "__new__" } });
+    fireEvent.change(screen.getByLabelText("Name for the new collection"), { target: { value: "Nebula" } });
+    fireEvent.click(screen.getByRole("button", { name: "+ Black" }));
+    fireEvent.click(screen.getByRole("button", { name: "+ Cream" }));
+    expect(screen.getByLabelText(/^Colors/)).toHaveValue("Black, Cream");
+    fireEvent.click(screen.getByRole("button", { name: "✓ Black" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "M" }));
+    addPhotos("front.png");
+    fireEvent.submit(screen.getByRole("form", { name: "Add a product" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/admin/products", expect.anything()));
+    const body = fetchMock.mock.calls.find(([url]) => url === "/api/admin/products")![1]!.body as FormData;
+    expect(body.get("collection")).toBe("Nebula");
+    expect(body.getAll("colors")).toEqual(["Cream"]);
+  });
+
+  it("previews the product and lets photos be flipped through, added and removed", async () => {
+    const fetchMock = vi.fn(async (_url: string, _options?: RequestInit) => ({ ok: true, json: async () => [] }));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<ManageCatalog password="secret" version={0} onChange={() => {}} />);
+    const preview = within(screen.getByRole("complementary", { name: "Live preview" }));
+    fireEvent.change(screen.getByLabelText("Product name"), { target: { value: "Soul Tee" } });
+    fireEvent.change(screen.getByLabelText("Price (USD)"), { target: { value: "48.5" } });
+    expect(preview.getByText("Soul Tee")).toBeInTheDocument();
+    expect(preview.getByText("$48.50")).toBeInTheDocument();
+
+    addPhotos("front.png");
+    addPhotos("back.png", "side.png");
+    expect(preview.getByText("1 / 3")).toBeInTheDocument();
+    fireEvent.click(preview.getByRole("button", { name: "Previous photo" }));
+    expect(preview.getByText("3 / 3")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Remove photo 3" }));
+    expect(preview.getByText("2 / 2")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Make photo 2 the main one" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "M" }));
+    fireEvent.change(screen.getByLabelText(/^Colors/), { target: { value: "Black" } });
+    fireEvent.submit(screen.getByRole("form", { name: "Add a product" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/admin/products", expect.anything()));
+    const body = fetchMock.mock.calls.find(([url]) => url === "/api/admin/products")![1]!.body as FormData;
+    expect(body.getAll("images").map((f) => (f as File).name)).toEqual(["back.png", "front.png"]);
+  });
 });
 ASTROVA_EOF
 
 cat > frontend/src/pages/ManageCatalog.tsx <<'ASTROVA_EOF'
 import { useEffect, useState, type FormEvent } from "react";
-import { createProduct, deleteProduct, fetchProducts, formatPrice, imageUrl, type Product } from "../api/products";
+import { createCollection, createProduct, deleteProduct, fetchCollections, fetchProducts, formatPrice, imageUrl, type Product } from "../api/products";
+import ColorField from "../components/ColorField";
+import PhotoPicker from "../components/PhotoPicker";
+import ProductPreview from "../components/ProductPreview";
+import { usePhotos } from "../components/usePhotos";
 import { CATEGORIES } from "../navigation";
 
 const SIZES = ["XS", "S", "M", "L", "XL", "XXL", "3XL"];
 const WAIST_SIZES = ["28", "30", "32", "34", "36", "38"];
-const MAX_PHOTOS = 6;
-const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+const NEW_COLLECTION = "__new__"; // the "create one" choice in the list
 
 /** "Black, Washed grey" -> ["Black", "Washed grey"] */
 const splitList = (value: string): string[] => value.split(",").map((v) => v.trim()).filter(Boolean);
@@ -12226,9 +12879,24 @@ export default function ManageCatalog({ password, version, onChange }: Props) {
   const [busy, setBusy] = useState(false);
   const [category, setCategory] = useState("t-shirts");
   const usesWaist = category === "pants" || category === "shorts";
+  const [colorText, setColorText] = useState("");
+  const [collections, setCollections] = useState<string[]>([]);
+  const [collection, setCollection] = useState("");
+  const [draft, setDraft] = useState({ name: "", price: "", sizes: [] as string[] }); // for the preview
+  const { photos, add, remove: removePhoto, makeMain, clear } = usePhotos();
+
+  function readDraft(form: HTMLFormElement) {
+    const data = new FormData(form);
+    setDraft({
+      name: String(data.get("name") ?? ""),
+      price: String(data.get("price") ?? ""),
+      sizes: [...data.getAll("sizes").map(String), ...splitList(String(data.get("other_sizes") ?? ""))],
+    });
+  }
 
   useEffect(() => {
     fetchProducts().then(setProducts, (e: Error) => setError(e.message));
+    fetchCollections().then(setCollections, () => setCollections([]));
   }, [version]);
 
   async function run(task: () => Promise<string>) {
@@ -12253,23 +12921,44 @@ export default function ManageCatalog({ password, version, onChange }: Props) {
     // Quick checks here for a friendly message; the server checks everything again
     const sizes = [...form.getAll("sizes").map(String), ...splitList(String(form.get("other_sizes")))];
     const colors = splitList(String(form.get("colors")));
-    const photos = form.getAll("images").filter((f): f is File => f instanceof File && f.size > 0);
     if (!sizes.length) return setError("Pick at least one size.");
     if (!colors.length) return setError("Add at least one color.");
-    if (photos.length > MAX_PHOTOS) return setError(`Up to ${MAX_PHOTOS} photos per product.`);
-    if (photos.some((f) => f.size > MAX_PHOTO_BYTES)) return setError("Each photo must be 5 MB or smaller.");
+    if (!photos.length) return setError("Add at least one photo.");
 
     form.delete("other_sizes");
     form.delete("sizes");
     form.delete("colors");
+    if (collection === NEW_COLLECTION) {
+      const name = String(form.get("new_collection") ?? "").trim();
+      if (!name) return setError("Name the new collection, or pick another option.");
+      form.set("collection", name);
+    }
+    form.delete("new_collection");
     sizes.forEach((s) => form.append("sizes", s));
     colors.forEach((c) => form.append("colors", c));
+    photos.forEach((p) => form.append("images", p.file));
 
     void run(async () => {
       const saved = await createProduct(password, form);
       element.reset();
       setCategory("t-shirts");
+      setColorText("");
+      setDraft({ name: "", price: "", sizes: [] });
+      clear();
+      setCollection("");
       return `Added ${saved.name}.`;
+    });
+  }
+
+  function addCollection(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const name = String(new FormData(element).get("name") ?? "").trim();
+    if (!name) return setError("Give the collection a name.");
+    void run(async () => {
+      await createCollection(password, name);
+      element.reset();
+      return `Created the collection ${name}.`;
     });
   }
 
@@ -12285,7 +12974,18 @@ export default function ManageCatalog({ password, version, onChange }: Props) {
     <section className="admin__section">
       <h2 className="admin__heading">Manage Catalog</h2>
 
-      <form className="catalog-form" onSubmit={handleSubmit}>
+      <form className="collection-create" aria-label="Create a collection" onSubmit={addCollection}>
+        <h3>Create a collection</h3>
+        <div className="inline-field">
+          <input name="name" aria-label="New collection name" maxLength={80} placeholder="Collection name" required />
+          <button type="submit" disabled={busy}>Create</button>
+        </div>
+        {collections.length > 0 && <p className="collection-create__list">Your collections: {collections.join(", ")}</p>}
+      </form>
+
+      <form className="catalog-form product-form" aria-label="Add a product" onSubmit={handleSubmit} onChange={(e) => readDraft(e.currentTarget)}>
+        <div className="product-form__fields">
+        <h3>Add a product</h3>
         <label>Product name<input name="name" required maxLength={120} /></label>
         <label>
           For
@@ -12311,15 +13011,26 @@ export default function ManageCatalog({ password, version, onChange }: Props) {
         </fieldset>
         <label>Starting stock for each size and color<input name="stock" type="number" required min="0" max="100000" step="1" inputMode="numeric" /></label>
         <label>Other sizes (comma separated)<input name="other_sizes" /></label>
-        <label>Colors (comma separated)<input name="colors" required placeholder="Washed black, Charcoal" /></label>
-        <label>Collection (optional)<input name="collection" maxLength={80} /></label>
+        <ColorField name="colors" required value={colorText} onChange={setColorText} />
         <label>
-          Mockup photos (up to {MAX_PHOTOS}; the first is the main one)
-          <input name="images" type="file" accept="image/png,image/jpeg,image/webp" multiple required />
+          Collection (optional)
+          <select name="collection" value={collection} onChange={(e) => setCollection(e.target.value)}>
+            <option value="">No collection</option>
+            {collections.map((c) => <option key={c} value={c}>{c}</option>)}
+            <option value={NEW_COLLECTION}>+ Create a new collection…</option>
+          </select>
         </label>
-        <button type="submit" disabled={busy}>{busy ? "Saving…" : "Add product"}</button>
-        {error && <p role="alert">{error}</p>}
-        {message && <p role="status">{message}</p>}
+        {collection === NEW_COLLECTION && (
+          <label>Name for the new collection<input name="new_collection" maxLength={80} autoFocus /></label>
+        )}
+        <PhotoPicker photos={photos} onAdd={(files) => setError(add(files))} onRemove={removePhoto} onMakeMain={makeMain} />
+        </div>
+        <ProductPreview name={draft.name} price={draft.price} sizes={draft.sizes} colors={splitList(colorText)} photos={photos} />
+        <div className="product-form__submit">
+          <button type="submit" disabled={busy}>{busy ? "Saving…" : "Add product"}</button>
+          {error && <p role="alert">{error}</p>}
+          {message && <p role="status">{message}</p>}
+        </div>
       </form>
 
       <ul className="catalog-list">
@@ -12378,7 +13089,9 @@ describe("Shop", () => {
     render(<Shop />);
     expect(await screen.findByText("Cosmic Soul Tee")).toBeInTheDocument();
     expect(screen.getByText("$48.50")).toBeInTheDocument();
-    expect(screen.getByRole("combobox", { name: "Size for Cosmic Soul Tee" })).toHaveValue("S");
+    expect(screen.getByRole("button", { name: "S" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Washed black" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("2 in stock")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Add to bag" })).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith("/api/products?department=men&category=t-shirts");
   });
@@ -12387,9 +13100,27 @@ describe("Shop", () => {
     serve([product]);
     render(<Shop />);
     expect(await screen.findByRole("button", { name: "Buy Now" })).toBeEnabled();
-    fireEvent.change(screen.getByRole("combobox", { name: "Size for Cosmic Soul Tee" }), { target: { value: "M" } });
+    fireEvent.click(screen.getByRole("button", { name: "M, sold out" }));
+    expect(screen.queryByText(/in stock/)).not.toBeInTheDocument();
+    expect(screen.getByText("Sold out in M")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Sold Out" })).toBeDisabled();
     expect(screen.queryByRole("button", { name: "Add to bag" })).not.toBeInTheDocument();
+  });
+
+  it("shows only the colors left in the chosen size, with their counts", async () => {
+    const inventory = [
+      { size: "S", color: "Black", quantity: 3 }, { size: "S", color: "Cream", quantity: 0 },
+      { size: "M", color: "Black", quantity: 0 }, { size: "M", color: "Cream", quantity: 1 },
+    ];
+    serve([{ ...product, colors: ["Black", "Cream"], inventory }]);
+    render(<Shop />);
+    expect(await screen.findByRole("button", { name: "Black" })).toBeInTheDocument();
+    expect(screen.getByText("3 in stock")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Cream/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "M" }));
+    expect(screen.getByRole("button", { name: "Cream" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("1 in stock")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Black/ })).not.toBeInTheDocument();
   });
 
   it("groups the collections page and says when a page is empty", async () => {
@@ -12442,10 +13173,14 @@ function ProductCard({ product }: { product: Product }) {
   // Start on a size and color that can actually be bought
   const first = product.inventory?.find((v) => v.quantity > 0);
   const [size, setSize] = useState(first?.size ?? product.sizes[0] ?? "");
-  const [color, setColor] = useState(first?.color ?? product.colors[0] ?? "");
+  const [pickedColor, setColor] = useState(first?.color ?? "");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const soldOut = stockOf(product, size, color) === 0;
+  // Only what's left in this size. Keep the shopper's color if this size has it.
+  const available = product.colors.filter((c) => stockOf(product, size, c) > 0);
+  const color = available.includes(pickedColor) ? pickedColor : (available[0] ?? "");
+  const soldOut = color === "";
+  const sizeSoldOut = (s: string) => product.colors.every((c) => stockOf(product, s, c) === 0);
 
   async function buyNow() {
     setBusy(true);
@@ -12468,14 +13203,26 @@ function ProductCard({ product }: { product: Product }) {
       </div>
       <h3 className="product__name">{product.name}</h3>
       <p className="product__price">{formatPrice(product.price_cents)}</p>
-      <div className="product__options">
-        <select aria-label={`Size for ${product.name}`} value={size} onChange={(e) => { setSize(e.target.value); setMessage(""); }}>
-          {product.sizes.map((v) => <option key={v}>{v}</option>)}
-        </select>
-        <select aria-label={`Color for ${product.name}`} value={color} onChange={(e) => { setColor(e.target.value); setMessage(""); }}>
-          {product.colors.map((v) => <option key={v}>{v}</option>)}
-        </select>
+      <p className="product__label">Size</p>
+      <div className="chips" role="group" aria-label={`Size for ${product.name}`}>
+        {product.sizes.map((v) => (
+          <button key={v} type="button" className={sizeSoldOut(v) ? "chip chip--out" : "chip"} aria-pressed={size === v}
+            aria-label={sizeSoldOut(v) ? `${v}, sold out` : v} onClick={() => { setSize(v); setMessage(""); }}>
+            {v}
+          </button>
+        ))}
       </div>
+      <p className="product__label">Color</p>
+      {/* key: a new size fades its own colors in */}
+      <div key={size} className="chips chips--fade" role="group" aria-label={`Color for ${product.name}`}>
+        {available.map((v) => (
+          <button key={v} type="button" className="chip" aria-pressed={color === v} onClick={() => { setColor(v); setMessage(""); }}>
+            {v}
+          </button>
+        ))}
+        {soldOut && <span className="product__detail">Sold out in {size}</span>}
+      </div>
+      {!soldOut && <p className="product__detail product__stock">{stockOf(product, size, color)} in stock</p>}
       <button type="button" className="button-dark" disabled={soldOut || busy} onClick={() => void buyNow()}>
         {soldOut ? "Sold Out" : "Buy Now"}
       </button>
@@ -12604,6 +13351,9 @@ body {
 }
 
 #root { display: flex; flex-direction: column; min-height: 100svh; }
+/* Header plus page. The page stretches, so a short one still pushes the footer down. */
+.page, .first-screen { display: flex; flex-direction: column; flex: 1 0 auto; }
+.first-screen { min-height: 100svh; } /* desktop: the hero fills the whole screen */
 
 a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
@@ -12678,7 +13428,8 @@ h1 { width: 100%; }
 
 /* Narrow screens: one column, logo on top and products at the bottom */
 @media (max-width: 900px) {
-  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 48px 16px 40px; gap: 8px; overflow: hidden; }
+  .first-screen { min-height: 90svh; } /* phones: most of the screen */
+  .hero { grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 0; padding: 48px 16px 40px; gap: 8px; overflow: hidden; }
   .hero__galaxy { height: 72px; }
   .hero__galaxy img { top: 50%; width: 110%; height: 90px; transform: translate(-50%, -50%) rotate(-4deg); }
   .showcase__stage { mask-image: linear-gradient(to bottom, transparent, #000 7%); }
@@ -12890,6 +13641,73 @@ h1 { width: 100%; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-10px); } }
 
+/* ---------- Chips and buttons ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips--fade { animation: rise 0.25s ease both; }
+.chip, .admin button.chip { min-height: 36px; min-width: 40px; padding: 6px 12px; border: 1px solid #c9c9cf; border-radius: 999px; background: var(--white); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed="true"], .admin button.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.chip--out { color: #85858c; text-decoration: line-through; }
+.product__stock { margin-top: 6px; }
+.product__label { margin: 10px 0 6px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.product .button-dark { margin-top: 14px; }
+
+.button-dark, .button-light, .chip, .admin button, .admin input, .admin select { border-radius: 6px; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.12s, opacity 0.2s; }
+.chip, .admin button.chip { border-radius: 999px; }
+.button-dark:hover:enabled, .admin button[type="submit"]:hover:enabled { background: #2a2a2f; }
+.button-light:hover, .admin button:not([type="submit"]):not(.chip):hover:enabled { background: #f1f1f3; }
+.button-dark:active:enabled, .button-light:active, .chip:active, .admin button:active:enabled { transform: scale(0.97); }
+.admin__section { border-radius: 10px; }
+.admin select:focus-visible, .admin input:focus-visible, .admin button:focus-visible, .chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- Collections (admin) ---------- */
+.admin h3 { font-family: var(--serif); font-weight: 400; font-size: 18px; }
+.collection-create { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 4px 20px 20px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.collection-create__list, .collections__empty { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.inline-field { display: flex; gap: 8px; margin-bottom: 4px; }
+.inline-field input { flex: 1; width: 100%; min-width: 0; }
+.collections select { width: 100%; min-width: 0; }
+.color-field { display: grid; gap: 8px; min-width: 0; }
+.collections { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0 20px 20px; }
+.collections__list { list-style: none; margin: 8px 0; }
+.collections__list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; font-size: 14px; }
+.collections__list span { overflow-wrap: anywhere; min-width: 0; }
+.collections__delete { margin: 10px 0 14px; display: block; }
+.admin .collections__delete { color: #a3261b; }
+
+/* ---------- Add a product: photos and live preview ---------- */
+.admin { width: min(1040px, 100%); }
+.product-form { grid-template-columns: minmax(0, 1fr); }
+.product-form__fields, .product-form__submit { display: grid; gap: 16px; min-width: 0; align-content: start; }
+@media (min-width: 900px) {
+  .product-form { grid-template-columns: minmax(0, 1fr) 320px; column-gap: 32px; grid-template-areas: "fields preview" "submit preview"; }
+  .product-form__fields { grid-area: fields; }
+  .product-form__submit { grid-area: submit; }
+  .preview { grid-area: preview; position: sticky; top: 16px; align-self: start; }
+}
+.preview { width: min(320px, 100%); justify-self: center; min-width: 0; }
+.preview__photo { animation: rise 0.25s ease both; }
+.preview__empty { grid-area: 1 / 1; align-self: center; justify-self: center; padding: 16px; text-align: center; font-size: 13px; color: var(--muted); }
+.preview__cycle { display: flex; justify-content: center; align-items: center; gap: 14px; margin-bottom: 10px; font-size: 13px; }
+.preview__chip { display: inline-flex; align-items: center; justify-content: center; cursor: default; }
+.preview__buy { display: block; width: 100%; margin-top: 14px; text-align: center; }
+.photos ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; width: 100%; padding: 4px 0; }
+.photos li { position: relative; display: grid; gap: 4px; min-width: 0; }
+.photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: #f4f4f5; border-radius: 6px; animation: rise 0.25s ease both; }
+.admin .photos button.photos__remove { position: absolute; top: 4px; right: 4px; width: 30px; height: 30px; padding: 0; border-radius: 999px; font-size: 18px; line-height: 1; }
+.admin .photos .photos__main { padding: 4px; font-size: 12px; text-align: center; }
+.catalog-form label.photos__add { position: relative; display: grid; place-content: center; justify-items: center; aspect-ratio: 4 / 5; border: 1px dashed var(--muted); border-radius: 6px; cursor: pointer; text-align: center; }
+.photos__add:hover, .photos__add:focus-within { background: #f4f4f5; }
+.photos__add span { font-size: 24px; }
+.catalog-form .photos__add input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+/* ---------- Footer reveal on scroll ---------- */
+.footer { transition: opacity 0.7s ease, transform 0.7s ease; }
+.footer--waiting { opacity: 0; transform: translateY(48px); }
+/* No motion wanted: never hide it */
+[data-motion="off"] .footer--waiting { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .footer--waiting { opacity: 1; transform: none; } }
+
 /* Switched off in Site settings, or the device asks for less motion */
 [data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
@@ -12936,6 +13754,6 @@ cat <<'ASTROVA_EOF'
   git rm --cached --ignore-unmatch update-astrovadept.sh   # scripts don't belong in the repo
   git add -A
   git status        # check: no .db, .env or .sh files being added
-  git commit -m "Add shop, bag and Stripe checkout, catalog admin, menu and animated hero"
+  git commit -m "Add shop, bag, Stripe checkout, catalog admin, collections and new hero"
   git push origin dev
 ASTROVA_EOF

@@ -28,10 +28,14 @@ function ProductCard({ product }: { product: Product }) {
   // Start on a size and color that can actually be bought
   const first = product.inventory?.find((v) => v.quantity > 0);
   const [size, setSize] = useState(first?.size ?? product.sizes[0] ?? "");
-  const [color, setColor] = useState(first?.color ?? product.colors[0] ?? "");
+  const [pickedColor, setColor] = useState(first?.color ?? "");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const soldOut = stockOf(product, size, color) === 0;
+  // Only what's left in this size. Keep the shopper's color if this size has it.
+  const available = product.colors.filter((c) => stockOf(product, size, c) > 0);
+  const color = available.includes(pickedColor) ? pickedColor : (available[0] ?? "");
+  const soldOut = color === "";
+  const sizeSoldOut = (s: string) => product.colors.every((c) => stockOf(product, s, c) === 0);
 
   async function buyNow() {
     setBusy(true);
@@ -54,14 +58,26 @@ function ProductCard({ product }: { product: Product }) {
       </div>
       <h3 className="product__name">{product.name}</h3>
       <p className="product__price">{formatPrice(product.price_cents)}</p>
-      <div className="product__options">
-        <select aria-label={`Size for ${product.name}`} value={size} onChange={(e) => { setSize(e.target.value); setMessage(""); }}>
-          {product.sizes.map((v) => <option key={v}>{v}</option>)}
-        </select>
-        <select aria-label={`Color for ${product.name}`} value={color} onChange={(e) => { setColor(e.target.value); setMessage(""); }}>
-          {product.colors.map((v) => <option key={v}>{v}</option>)}
-        </select>
+      <p className="product__label">Size</p>
+      <div className="chips" role="group" aria-label={`Size for ${product.name}`}>
+        {product.sizes.map((v) => (
+          <button key={v} type="button" className={sizeSoldOut(v) ? "chip chip--out" : "chip"} aria-pressed={size === v}
+            aria-label={sizeSoldOut(v) ? `${v}, sold out` : v} onClick={() => { setSize(v); setMessage(""); }}>
+            {v}
+          </button>
+        ))}
       </div>
+      <p className="product__label">Color</p>
+      {/* key: a new size fades its own colors in */}
+      <div key={size} className="chips chips--fade" role="group" aria-label={`Color for ${product.name}`}>
+        {available.map((v) => (
+          <button key={v} type="button" className="chip" aria-pressed={color === v} onClick={() => { setColor(v); setMessage(""); }}>
+            {v}
+          </button>
+        ))}
+        {soldOut && <span className="product__detail">Sold out in {size}</span>}
+      </div>
+      {!soldOut && <p className="product__detail product__stock">{stockOf(product, size, color)} in stock</p>}
       <button type="button" className="button-dark" disabled={soldOut || busy} onClick={() => void buyNow()}>
         {soldOut ? "Sold Out" : "Buy Now"}
       </button>

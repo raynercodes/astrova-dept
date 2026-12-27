@@ -63,6 +63,24 @@ class ProductUpdate(ProductDetails):
     inventory: list[Variant] = Field(max_length=400)
 
 
+class CollectionName(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+    name: str = Field(min_length=1, max_length=80)
+
+
+class CollectionRename(CollectionName):
+    new_name: str = Field(min_length=1, max_length=80)
+
+
+class CollectionChoice(BaseModel):
+    """Which collection a product is in. Empty takes it out of its collection."""
+
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+    collection: str = Field(max_length=80)
+
+
 class Product(BaseModel):
     id: str
     name: str
@@ -122,6 +140,22 @@ class ProductStore(Protocol):
         """Remove a product and return it, or None if it wasn't there."""
         ...
 
+    def collections(self) -> list[str]:
+        """Every collection name, A to Z, including ones with no products yet."""
+        ...
+
+    def add_collection(self, name: str) -> str:
+        """Create it if new. Returns the stored spelling, so "orbit" can't duplicate "Orbit"."""
+        ...
+
+    def rename_collection(self, old: str, new: str) -> None:
+        """Rename it and move its products along."""
+        ...
+
+    def delete_collection(self, name: str) -> None:
+        """Remove the collection. Its products stay in the catalog."""
+        ...
+
 
 class SqliteProductStore:
     """Local development store. DynamoDB will implement the same four methods."""
@@ -153,10 +187,45 @@ class SqliteProductStore:
             db.execute("DELETE FROM products WHERE id = ?", (product_id,))
         return Product(**json.loads(row[0]))
 
+    def collections(self) -> list[str]:
+        with closing(self._connect()) as db:
+            rows = db.execute("SELECT name FROM collections").fetchall()
+        names = {row[0].casefold(): row[0] for row in rows}
+        for product in self.all():  # catalogs made before collections had their own table
+            if product.collection:
+                names.setdefault(product.collection.casefold(), product.collection)
+        return sorted(names.values(), key=str.casefold)
+
+    def add_collection(self, name: str) -> str:
+        existing = next((n for n in self.collections() if n.casefold() == name.casefold()), None)
+        if existing is not None:
+            return existing
+        with closing(self._connect()) as db, db:
+            db.execute("INSERT OR IGNORE INTO collections (name) VALUES (?)", (name,))
+        return name
+
+    def rename_collection(self, old: str, new: str) -> None:
+        moved = [p for p in self.all() if p.collection.casefold() == old.casefold()]
+        with closing(self._connect()) as db, db:  # one transaction: all of it or none
+            db.execute("DELETE FROM collections WHERE name = ?", (old,))
+            db.execute("INSERT OR IGNORE INTO collections (name) VALUES (?)", (new,))
+            for product in moved:
+                changed = product.model_copy(update={"collection": new})
+                db.execute("UPDATE products SET data = ? WHERE id = ?", (changed.model_dump_json(), product.id))
+
+    def delete_collection(self, name: str) -> None:
+        members = [p for p in self.all() if p.collection.casefold() == name.casefold()]
+        with closing(self._connect()) as db, db:
+            db.execute("DELETE FROM collections WHERE name = ?", (name,))
+            for product in members:
+                changed = product.model_copy(update={"collection": ""})
+                db.execute("UPDATE products SET data = ? WHERE id = ?", (changed.model_dump_json(), product.id))
+
     def _connect(self) -> sqlite3.Connection:
         db = sqlite3.connect(self._path)
         db.execute(
             "CREATE TABLE IF NOT EXISTS products ("
             "id TEXT PRIMARY KEY, created_at TEXT NOT NULL, data TEXT NOT NULL)"
         )
+        db.execute("CREATE TABLE IF NOT EXISTS collections (name TEXT PRIMARY KEY)")
         return db

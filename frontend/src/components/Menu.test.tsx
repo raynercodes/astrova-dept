@@ -18,6 +18,7 @@ describe("Menu", () => {
     openMenu();
     expect(screen.getByRole("searchbox", { name: "Search products" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Search" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
     for (const text of ["Men", "Women", "Collections", "Site settings"]) {
       expect(screen.getByText(text)).toBeInTheDocument();
     }

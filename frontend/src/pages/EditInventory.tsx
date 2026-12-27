@@ -1,4 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
+import ColorField from "../components/ColorField";
+import CollectionsEditor from "./CollectionsEditor";
 import { fetchProducts, stockOf, updateProduct, type Product } from "../api/products";
 
 const splitList = (value: string): string[] => [...new Set(value.split(",").map((v) => v.trim()).filter(Boolean))];
@@ -61,7 +63,7 @@ function ProductEditor({ product, password, onChange }: EditorProps) {
         <label>Name<input value={name} required maxLength={120} onChange={(e) => setName(e.target.value)} /></label>
         <label>Price (USD)<input type="number" value={price} required min="0.01" max="100000" step="0.01" onChange={(e) => setPrice(e.target.value)} /></label>
         <label>Sizes (comma separated)<input value={sizeText} onChange={(e) => setSizeText(e.target.value)} /></label>
-        <label>Colors (comma separated)<input value={colorText} onChange={(e) => setColorText(e.target.value)} /></label>
+        <ColorField value={colorText} onChange={setColorText} />
 
         <div className="inventory__scroll">
           <table>
@@ -119,7 +121,9 @@ export default function EditInventory({ password, version, onChange, query = "",
   return (
     <section className="admin__section">
       <h2 className="admin__heading">Edit Catalog and Inventory</h2>
+      <CollectionsEditor password={password} version={version} products={products} onChange={onChange} />
       <div className="inventory">
+        <h3>Products</h3>
         {error && <p role="alert">{error}</p>}
         {!error && products.length === 0 && <p>Add a product under Manage Catalog first.</p>}
         {query && (

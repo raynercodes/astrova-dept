@@ -15,7 +15,7 @@ const product = {
 
 describe("EditInventory", () => {
   it("saves new sizes, colors and counts", async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => [product] });
+    const fetchMock = vi.fn(async (url: string, _options?: RequestInit) => ({ ok: true, json: async () => (url === "/api/collections" ? [] : [product]) }));
     vi.stubGlobal("fetch", fetchMock);
     const onChange = vi.fn();
     render(<EditInventory password="secret" version={0} onChange={onChange} />);
@@ -24,10 +24,10 @@ describe("EditInventory", () => {
     fireEvent.change(screen.getByLabelText("Stock for L Black"), { target: { value: "7" } });
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
     await waitFor(() => expect(onChange).toHaveBeenCalled());
-    const [url, options] = fetchMock.mock.calls[1]!;
+    const [url, options] = fetchMock.mock.calls.find(([, o]) => o?.method === "PATCH")!;
     expect(url).toBe("/api/admin/products/abc");
-    expect(options.method).toBe("PATCH");
-    expect(JSON.parse(options.body).inventory).toEqual([
+    expect(options!.method).toBe("PATCH");
+    expect(JSON.parse(String(options!.body)).inventory).toEqual([
       { size: "M", color: "Black", quantity: 0 },
       { size: "L", color: "Black", quantity: 7 },
     ]);

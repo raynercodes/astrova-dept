@@ -1,11 +1,14 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { createProduct, deleteProduct, fetchProducts, formatPrice, imageUrl, type Product } from "../api/products";
+import { createCollection, createProduct, deleteProduct, fetchCollections, fetchProducts, formatPrice, imageUrl, type Product } from "../api/products";
+import ColorField from "../components/ColorField";
+import PhotoPicker from "../components/PhotoPicker";
+import ProductPreview from "../components/ProductPreview";
+import { usePhotos } from "../components/usePhotos";
 import { CATEGORIES } from "../navigation";
 
 const SIZES = ["XS", "S", "M", "L", "XL", "XXL", "3XL"];
 const WAIST_SIZES = ["28", "30", "32", "34", "36", "38"];
-const MAX_PHOTOS = 6;
-const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+const NEW_COLLECTION = "__new__"; // the "create one" choice in the list
 
 /** "Black, Washed grey" -> ["Black", "Washed grey"] */
 const splitList = (value: string): string[] => value.split(",").map((v) => v.trim()).filter(Boolean);
@@ -23,9 +26,24 @@ export default function ManageCatalog({ password, version, onChange }: Props) {
   const [busy, setBusy] = useState(false);
   const [category, setCategory] = useState("t-shirts");
   const usesWaist = category === "pants" || category === "shorts";
+  const [colorText, setColorText] = useState("");
+  const [collections, setCollections] = useState<string[]>([]);
+  const [collection, setCollection] = useState("");
+  const [draft, setDraft] = useState({ name: "", price: "", sizes: [] as string[] }); // for the preview
+  const { photos, add, remove: removePhoto, makeMain, clear } = usePhotos();
+
+  function readDraft(form: HTMLFormElement) {
+    const data = new FormData(form);
+    setDraft({
+      name: String(data.get("name") ?? ""),
+      price: String(data.get("price") ?? ""),
+      sizes: [...data.getAll("sizes").map(String), ...splitList(String(data.get("other_sizes") ?? ""))],
+    });
+  }
 
   useEffect(() => {
     fetchProducts().then(setProducts, (e: Error) => setError(e.message));
+    fetchCollections().then(setCollections, () => setCollections([]));
   }, [version]);
 
   async function run(task: () => Promise<string>) {
@@ -50,23 +68,44 @@ export default function ManageCatalog({ password, version, onChange }: Props) {
     // Quick checks here for a friendly message; the server checks everything again
     const sizes = [...form.getAll("sizes").map(String), ...splitList(String(form.get("other_sizes")))];
     const colors = splitList(String(form.get("colors")));
-    const photos = form.getAll("images").filter((f): f is File => f instanceof File && f.size > 0);
     if (!sizes.length) return setError("Pick at least one size.");
     if (!colors.length) return setError("Add at least one color.");
-    if (photos.length > MAX_PHOTOS) return setError(`Up to ${MAX_PHOTOS} photos per product.`);
-    if (photos.some((f) => f.size > MAX_PHOTO_BYTES)) return setError("Each photo must be 5 MB or smaller.");
+    if (!photos.length) return setError("Add at least one photo.");
 
     form.delete("other_sizes");
     form.delete("sizes");
     form.delete("colors");
+    if (collection === NEW_COLLECTION) {
+      const name = String(form.get("new_collection") ?? "").trim();
+      if (!name) return setError("Name the new collection, or pick another option.");
+      form.set("collection", name);
+    }
+    form.delete("new_collection");
     sizes.forEach((s) => form.append("sizes", s));
     colors.forEach((c) => form.append("colors", c));
+    photos.forEach((p) => form.append("images", p.file));
 
     void run(async () => {
       const saved = await createProduct(password, form);
       element.reset();
       setCategory("t-shirts");
+      setColorText("");
+      setDraft({ name: "", price: "", sizes: [] });
+      clear();
+      setCollection("");
       return `Added ${saved.name}.`;
+    });
+  }
+
+  function addCollection(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const name = String(new FormData(element).get("name") ?? "").trim();
+    if (!name) return setError("Give the collection a name.");
+    void run(async () => {
+      await createCollection(password, name);
+      element.reset();
+      return `Created the collection ${name}.`;
     });
   }
 
@@ -82,7 +121,18 @@ export default function ManageCatalog({ password, version, onChange }: Props) {
     <section className="admin__section">
       <h2 className="admin__heading">Manage Catalog</h2>
 
-      <form className="catalog-form" onSubmit={handleSubmit}>
+      <form className="collection-create" aria-label="Create a collection" onSubmit={addCollection}>
+        <h3>Create a collection</h3>
+        <div className="inline-field">
+          <input name="name" aria-label="New collection name" maxLength={80} placeholder="Collection name" required />
+          <button type="submit" disabled={busy}>Create</button>
+        </div>
+        {collections.length > 0 && <p className="collection-create__list">Your collections: {collections.join(", ")}</p>}
+      </form>
+
+      <form className="catalog-form product-form" aria-label="Add a product" onSubmit={handleSubmit} onChange={(e) => readDraft(e.currentTarget)}>
+        <div className="product-form__fields">
+        <h3>Add a product</h3>
         <label>Product name<input name="name" required maxLength={120} /></label>
         <label>
           For
@@ -108,15 +158,26 @@ export default function ManageCatalog({ password, version, onChange }: Props) {
         </fieldset>
         <label>Starting stock for each size and color<input name="stock" type="number" required min="0" max="100000" step="1" inputMode="numeric" /></label>
         <label>Other sizes (comma separated)<input name="other_sizes" /></label>
-        <label>Colors (comma separated)<input name="colors" required placeholder="Washed black, Charcoal" /></label>
-        <label>Collection (optional)<input name="collection" maxLength={80} /></label>
+        <ColorField name="colors" required value={colorText} onChange={setColorText} />
         <label>
-          Mockup photos (up to {MAX_PHOTOS}; the first is the main one)
-          <input name="images" type="file" accept="image/png,image/jpeg,image/webp" multiple required />
+          Collection (optional)
+          <select name="collection" value={collection} onChange={(e) => setCollection(e.target.value)}>
+            <option value="">No collection</option>
+            {collections.map((c) => <option key={c} value={c}>{c}</option>)}
+            <option value={NEW_COLLECTION}>+ Create a new collection…</option>
+          </select>
         </label>
-        <button type="submit" disabled={busy}>{busy ? "Saving…" : "Add product"}</button>
-        {error && <p role="alert">{error}</p>}
-        {message && <p role="status">{message}</p>}
+        {collection === NEW_COLLECTION && (
+          <label>Name for the new collection<input name="new_collection" maxLength={80} autoFocus /></label>
+        )}
+        <PhotoPicker photos={photos} onAdd={(files) => setError(add(files))} onRemove={removePhoto} onMakeMain={makeMain} />
+        </div>
+        <ProductPreview name={draft.name} price={draft.price} sizes={draft.sizes} colors={splitList(colorText)} photos={photos} />
+        <div className="product-form__submit">
+          <button type="submit" disabled={busy}>{busy ? "Saving…" : "Add product"}</button>
+          {error && <p role="alert">{error}</p>}
+          {message && <p role="status">{message}</p>}
+        </div>
       </form>
 
       <ul className="catalog-list">

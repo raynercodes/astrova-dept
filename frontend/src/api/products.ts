@@ -98,3 +98,32 @@ export async function updateProduct(password: string, id: string, changes: Produ
   if (!response.ok) throw await failure(response, "Couldn't save the changes.");
   return (await response.json()) as Product;
 }
+
+export async function fetchCollections(): Promise<string[]> {
+  const response = await fetch(`${API_URL}/collections`);
+  const body: unknown = response.ok ? await response.json() : null;
+  if (!Array.isArray(body) || !body.every((n) => typeof n === "string")) throw new Error("Couldn't load collections.");
+  return body;
+}
+
+async function adminJson(password: string, path: string, method: string, body?: unknown): Promise<void> {
+  const response = await fetch(`${API_URL}/admin/${path}`, {
+    method,
+    headers: { ...adminHeaders(password), ...(body ? { "Content-Type": "application/json" } : {}) },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  });
+  if (!response.ok) throw await failure(response, "Couldn't update the collection.");
+}
+
+export const createCollection = (password: string, name: string) =>
+  adminJson(password, "collections", "POST", { name });
+
+export const renameCollection = (password: string, name: string, newName: string) =>
+  adminJson(password, "collections", "PATCH", { name, new_name: newName });
+
+export const deleteCollection = (password: string, name: string) =>
+  adminJson(password, `collections?${new URLSearchParams({ name })}`, "DELETE");
+
+/** An empty collection name takes the product out. */
+export const setProductCollection = (password: string, id: string, collection: string) =>
+  adminJson(password, `products/${encodeURIComponent(id)}/collection`, "PUT", { collection });

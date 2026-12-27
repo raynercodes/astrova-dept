@@ -54,6 +54,7 @@ export default function Menu() {
             <SearchForm />
 
             <nav aria-label="Menu">
+              <a className="drawer__link" href="/" aria-current={window.location.pathname === "/" ? "page" : undefined}>Home</a>
               {DEPARTMENTS.map((department) => (
                 <details key={department.slug}>
                   <summary>{department.label}</summary>

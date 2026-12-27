@@ -2,6 +2,7 @@
 import { siInstagram, siPinterest, siTiktok } from "simple-icons";
 import { NAV_LINKS } from "../navigation";
 import SignupForm from "./SignupForm";
+import { useReveal } from "./useReveal";
 
 const SOCIALS = [
   { label: "Instagram", href: "https://www.instagram.com/astrovadept/", icon: siInstagram },
@@ -14,9 +15,10 @@ const SUPPORT_EMAIL = "support@astrovadept.com";
 export default function Footer() {
   // Read at render time, so it rolls over on January 1 with no code change
   const year = new Date().getFullYear();
+  const { ref, shown } = useReveal<HTMLElement>(); // fades in when scrolled to
 
   return (
-    <footer className="footer">
+    <footer ref={ref} className={shown ? "footer" : "footer footer--waiting"}>
       <div className="footer__grid">
         <div className="footer__about">
           <p className="footer__brand">ASTROVA DEPT.</p>

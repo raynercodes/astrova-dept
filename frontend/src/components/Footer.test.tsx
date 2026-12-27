@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Footer from "./Footer";
 
@@ -63,6 +63,22 @@ describe("Footer", () => {
     signUp("fan@example.com");
     expect(await screen.findByText("That didn't go through. Please try again.")).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Email address" })).toHaveValue("fan@example.com");
+  });
+
+  it("stays hidden until scrolled into view", () => {
+    let scrollIntoView = () => {};
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
+        scrollIntoView = () => callback([{ isIntersecting: true }]);
+      }
+      observe() {}
+      disconnect() {}
+    });
+    render(<Footer />);
+    const footer = screen.getByRole("contentinfo");
+    expect(footer).toHaveClass("footer--waiting");
+    act(() => scrollIntoView());
+    expect(footer).not.toHaveClass("footer--waiting");
   });
 
   it("has a contact email", () => {

@@ -12,6 +12,9 @@ from app.errors import InvalidInputError, NotFoundError, ServiceUnavailableError
 from app.images import MAX_BYTES, MAX_IMAGES, ImageStore, process_image
 from app.products import (
     Category,
+    CollectionChoice,
+    CollectionName,
+    CollectionRename,
     Department,
     Product,
     ProductInput,
@@ -91,6 +94,14 @@ def catalog_router(
         # Check every photo before saving any, so a bad one leaves nothing behind
         clean = [await run_in_threadpool(process_image, item) for item in raw]
         names = [photos.save(item) for item in clean]
+        try:
+            if data.collection:  # reuse the existing spelling, or start the collection
+                name = await run_in_threadpool(store.add_collection, data.collection)
+                data = data.model_copy(update={"collection": name})
+        except Exception:
+            for name in names:
+                photos.delete(name)
+            raise
         product = new_product(data, names)
         try:
             await run_in_threadpool(store.add, product)
@@ -110,6 +121,54 @@ def catalog_router(
         saved = updated_product(product, changes)
         store.replace(saved)
         logger.info("product updated: %s", product_id)
+        return saved
+
+    def existing_collection(store: ProductStore, name: str) -> str:
+        found = next((n for n in store.collections() if n.casefold() == name.casefold()), None)
+        if found is None:
+            raise NotFoundError("That collection doesn't exist.")
+        return found
+
+    @router.get("/collections")
+    def list_collections() -> list[str]:
+        return stores()[0].collections()
+
+    @router.post("/admin/collections", status_code=201, dependencies=[Depends(require_admin)])
+    def create_collection(body: CollectionName) -> CollectionName:
+        store = stores()[0]
+        if any(n.casefold() == body.name.casefold() for n in store.collections()):
+            raise InvalidInputError("You already have a collection with that name.")
+        store.add_collection(body.name)
+        logger.info("collection created")
+        return body
+
+    # Names travel in the body or query, not the path, so a "/" in a name can't break the address
+    @router.patch("/admin/collections", dependencies=[Depends(require_admin)])
+    def rename_collection(body: CollectionRename) -> CollectionName:
+        store = stores()[0]
+        old = existing_collection(store, body.name)
+        taken = any(n.casefold() == body.new_name.casefold() and n != old for n in store.collections())
+        if taken:
+            raise InvalidInputError("You already have a collection with that name.")
+        store.rename_collection(old, body.new_name)
+        logger.info("collection renamed")
+        return CollectionName(name=body.new_name)
+
+    @router.delete("/admin/collections", status_code=204, dependencies=[Depends(require_admin)])
+    def delete_collection(name: str) -> None:
+        store = stores()[0]
+        store.delete_collection(existing_collection(store, name))
+        logger.info("collection deleted")
+
+    @router.put("/admin/products/{product_id}/collection", dependencies=[Depends(require_admin)])
+    def set_collection(product_id: str, body: CollectionChoice) -> Product:
+        store = stores()[0]
+        product = next((p for p in store.all() if p.id == product_id), None)
+        if product is None:
+            raise NotFoundError("That product is already gone.")
+        name = existing_collection(store, body.collection) if body.collection else ""
+        saved = product.model_copy(update={"collection": name})
+        store.replace(saved)
         return saved
 
     @router.delete("/admin/products/{product_id}", status_code=204, dependencies=[Depends(require_admin)])
