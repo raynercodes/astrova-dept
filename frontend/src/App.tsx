@@ -5,6 +5,7 @@ import Hero from "./components/Hero";
 import Admin from "./pages/Admin";
 import Cart from "./pages/Cart";
 import CheckoutSuccess from "./pages/CheckoutSuccess";
+import ProductPage from "./pages/ProductPage";
 import Shop from "./pages/Shop";
 import { useAnimations } from "./preferences";
 
@@ -20,6 +21,7 @@ export default function App() {
   if (path.startsWith("/admin")) return <Admin />;
   const page = path.startsWith("/checkout/success") ? <CheckoutSuccess />
     : path.startsWith("/cart") ? <Cart />
+    : path.startsWith("/product/") ? <ProductPage />
     : /^\/(shop|collections)(\/|$)/.test(path) ? <Shop />
     : <Hero />;
 

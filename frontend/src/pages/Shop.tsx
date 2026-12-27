@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchProducts, formatPrice, imageUrl, startCheckout, stockOf, type Product } from "../api/products";
-import { addToBag } from "../cart";
+import { fetchProducts, formatPrice, imageUrl, type Product } from "../api/products";
 import { CATEGORIES, DEPARTMENTS } from "../navigation";
 
 /** Work out what to show from the address, e.g. /shop/men/pants or /shop?q=hoodie */
@@ -24,69 +23,27 @@ export function readShopAddress(path: string, search: string) {
   return { title, filters, collections };
 }
 
+/** The whole card is one link. It lists the colors; sizes and buying are on the product's own page. */
 function ProductCard({ product }: { product: Product }) {
-  // Start on a size and color that can actually be bought
-  const first = product.inventory?.find((v) => v.quantity > 0);
-  const [size, setSize] = useState(first?.size ?? product.sizes[0] ?? "");
-  const [pickedColor, setColor] = useState(first?.color ?? "");
-  const [message, setMessage] = useState("");
-  const [busy, setBusy] = useState(false);
-  // Only what's left in this size. Keep the shopper's color if this size has it.
-  const available = product.colors.filter((c) => stockOf(product, size, c) > 0);
-  const color = available.includes(pickedColor) ? pickedColor : (available[0] ?? "");
-  const soldOut = color === "";
-  const sizeSoldOut = (s: string) => product.colors.every((c) => stockOf(product, s, c) === 0);
-
-  async function buyNow() {
-    setBusy(true);
-    setMessage("");
-    try {
-      window.location.assign(await startCheckout([{ productId: product.id, size, color, quantity: 1 }]));
-    } catch (e) {
-      setMessage(e instanceof Error ? e.message : "Something went wrong.");
-      setBusy(false);
-    }
-  }
+  const soldOut = !product.inventory?.some((v) => v.quantity > 0);
 
   return (
     <li className="product">
-      {/* The second photo (usually the back) shows on hover */}
-      <div className="product__photos">
-        {product.images.slice(0, 2).map((name, i) => (
-          <img key={name} src={imageUrl(name)} alt={i === 0 ? product.name : ""} loading="lazy" />
-        ))}
-      </div>
-      <h3 className="product__name">{product.name}</h3>
-      <p className="product__price">{formatPrice(product.price_cents)}</p>
-      <p className="product__label">Size</p>
-      <div className="chips" role="group" aria-label={`Size for ${product.name}`}>
-        {product.sizes.map((v) => (
-          <button key={v} type="button" className={sizeSoldOut(v) ? "chip chip--out" : "chip"} aria-pressed={size === v}
-            aria-label={sizeSoldOut(v) ? `${v}, sold out` : v} onClick={() => { setSize(v); setMessage(""); }}>
-            {v}
-          </button>
-        ))}
-      </div>
-      <p className="product__label">Color</p>
-      {/* key: a new size fades its own colors in */}
-      <div key={size} className="chips chips--fade" role="group" aria-label={`Color for ${product.name}`}>
-        {available.map((v) => (
-          <button key={v} type="button" className="chip" aria-pressed={color === v} onClick={() => { setColor(v); setMessage(""); }}>
-            {v}
-          </button>
-        ))}
-        {soldOut && <span className="product__detail">Sold out in {size}</span>}
-      </div>
-      {!soldOut && <p className="product__detail product__stock">{stockOf(product, size, color)} in stock</p>}
-      <button type="button" className="button-dark" disabled={soldOut || busy} onClick={() => void buyNow()}>
-        {soldOut ? "Sold Out" : "Buy Now"}
-      </button>
-      {!soldOut && (
-        <button type="button" className="button-light" onClick={() => { addToBag({ productId: product.id, size, color }); setMessage("Added to your bag."); }}>
-          Add to bag
-        </button>
-      )}
-      <p className="product__detail" role="status">{message}</p>
+      <a className="product__link" href={`/product/${encodeURIComponent(product.id)}`}>
+        {/* The second photo (usually the back) shows on hover */}
+        <div className="product__photos">
+          {product.images.slice(0, 2).map((name, i) => (
+            <img key={name} src={imageUrl(name)} alt="" loading="lazy" />
+          ))}
+        </div>
+        <h3 className="product__name">{product.name}</h3>
+        <p className="product__price">{formatPrice(product.price_cents)}</p>
+        {/* For looking only: nothing here is picked until the product page */}
+        <ul className="product__colors" aria-label={`Colors of ${product.name}`}>
+          {product.colors.map((color) => <li key={color}>{color}</li>)}
+        </ul>
+        {soldOut && <p className="product__detail">Sold Out</p>}
+      </a>
     </li>
   );
 }

@@ -10,7 +10,7 @@ interface Props {
   photos: Photo[];
 }
 
-/** How the product card will look in the shop, updating as the form is filled in. */
+/** How the product page will look, updating as the form is filled in. */
 export default function ProductPreview({ name, price, sizes, colors, photos }: Props) {
   const [index, setIndex] = useState(0);
   const shown = photos.length ? Math.min(index, photos.length - 1) : 0; // a removed photo can't leave a gap

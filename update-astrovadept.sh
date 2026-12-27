@@ -37,7 +37,7 @@ check "backend/tests/test_checkout.py" - 568781597f06762302f125cd0a312b0b3073081
 check "backend/tests/test_subscribe.py" - de31447827cb94fd47e805c2cd8e36d71c276837
 check "frontend/package.json" d954fab712ede8786872b99167a378791d02fc42 124c20a32062302493e13c384093eee5e1bb507b
 check "frontend/src/App.test.tsx" bf5fd0b45a624370dd8f1ae71943825f53a7c6e4 a5847570c20dabd0bbeda3701ec7987395286268 9d271f0236870e49c324ea670eb8f81af31ce69c
-check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9 0bb9d7b9958d3b153b2d8bc0f562052adfde9395
+check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9 0bb9d7b9958d3b153b2d8bc0f562052adfde9395 aab1322d4ab6ae98124a8baf8b844eb905b6f3e2
 check "frontend/src/api/admin.ts" - 058764c737ea89209239d0885882b820dca60aed a1fab86168ead0d1350087631ebb921f1c3438c9
 check "frontend/src/api/checkout.test.ts" - 4dda5f4e22c41cccf73d536d1f1019d7e5bdf515
 check "frontend/src/api/products.ts" - 8361a98fbd2700c6397310dea5afb45240b28ef5 867b5a76ce74840a47b607d27fd6ba3d373be2d1 e4db4179e0ba79050a971f07c171f10a01c47042
@@ -64,7 +64,7 @@ check "frontend/src/components/Hero.tsx" - 5a919e4c6f7f4488a3b0cc99790c32a920057
 check "frontend/src/components/Menu.test.tsx" - b027a41922590a41ceb51bd18116650d16dd0cd7 f7a1e593541e74a5900b662d4152abd28d44c992 9eeb77dc3cbbf98fe47139b309b1b429b2fcb6e6
 check "frontend/src/components/Menu.tsx" - 310121a4bf62e16279f91db82998b0da1c96727f 60bce27685ec5224d71fb5b8c353cef0d1ce70d1 6c61f16aac19a7f3d51f24b86580aefc6f7f1b07
 check "frontend/src/components/PhotoPicker.tsx" - 444f68f7e79c5b1ddd0da7b718055e8a4ff88a1b
-check "frontend/src/components/ProductPreview.tsx" - fee82cfc30862510acb818f7951cd0dee8ce9d61
+check "frontend/src/components/ProductPreview.tsx" - fee82cfc30862510acb818f7951cd0dee8ce9d61 63dbc7a46d7228ae4e285f5bfe38533dfb6f5e43
 check "frontend/src/components/SearchForm.tsx" - c41af8ce89448b2d0761d74ba46a38863033860f
 check "frontend/src/components/Showcase.test.tsx" - eae184de5fb2bb167e6a44d0fe8eab2b2e9aa4eb
 check "frontend/src/components/Showcase.tsx" - b645d5936381918447530f60b84e74b2fe7a2fd4 80b725b02cfc4435370ee79fa0b787c369003195
@@ -84,11 +84,13 @@ check "frontend/src/pages/EditInventory.test.tsx" - fb4347dbe4f0bbf85521b2bf81c1
 check "frontend/src/pages/EditInventory.tsx" - c92ba47e88940dad145a8c01fadd716e2eb0bf4f 984a95fec788fe69d23765c356f9d04e14b862c9
 check "frontend/src/pages/ManageCatalog.test.tsx" - 7180e335a7594b366b2b7593d780f070b2cdadc4 430e33cc8a8ff0664f2e27324404b412669f7c24 e649b495a697ea0dee00c41d430f627106ca5c3f
 check "frontend/src/pages/ManageCatalog.tsx" - 7d400fc1fccca4533dd76bb974b82d1832d53440 9597544acdfd41a8d750488c46ce6564e852039b d2d6b4635912be075ec60b215de7714b46d49636
-check "frontend/src/pages/Shop.test.tsx" - 74c61ec5c93a281ec4176bac6e9af2dba321fb3d 928455da214d5af92b8f879d72bd971cfe355cac 76cbc1a067194c50d8f4f294330e19cc31055f67
-check "frontend/src/pages/Shop.tsx" - d70118d645098a4ecf8d221ca63c2a501f5d3c07 fb327c4b0d37d413489e54af18fd3d1c7df9c9e2 23d7f28cf358f8061cda569aefdcad9dedd8819e
+check "frontend/src/pages/ProductPage.test.tsx" - 6e475e51d438b4a54bbfaf18d9dfe11c0d81d9d3
+check "frontend/src/pages/ProductPage.tsx" - ddeb6566aae96f85abf07113f235c9526a24d742
+check "frontend/src/pages/Shop.test.tsx" - 74c61ec5c93a281ec4176bac6e9af2dba321fb3d 928455da214d5af92b8f879d72bd971cfe355cac 76cbc1a067194c50d8f4f294330e19cc31055f67 4e4551ff91fc16fc8ba42ffc055193edc39a28f9
+check "frontend/src/pages/Shop.tsx" - d70118d645098a4ecf8d221ca63c2a501f5d3c07 fb327c4b0d37d413489e54af18fd3d1c7df9c9e2 23d7f28cf358f8061cda569aefdcad9dedd8819e dddb3506d48724beb600194e202c1d8b404e5ea0
 check "frontend/src/pages/adminViews.ts" - ae067ae420719342cda7c292c970babec37fca00
 check "frontend/src/preferences.ts" - 1e7cbb3bf01ad20aeac81d40be983e64fc2dd8f9
-check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8
+check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2
 check "frontend/vite.config.ts" 48cdfc7240e96a2273065e4d13ffe38f1a759abf a0f195aae042a34c122bd284272bc8f7cfa8a62a
 
 echo '==> Writing files'
@@ -1599,6 +1601,7 @@ import Hero from "./components/Hero";
 import Admin from "./pages/Admin";
 import Cart from "./pages/Cart";
 import CheckoutSuccess from "./pages/CheckoutSuccess";
+import ProductPage from "./pages/ProductPage";
 import Shop from "./pages/Shop";
 import { useAnimations } from "./preferences";
 
@@ -1614,6 +1617,7 @@ export default function App() {
   if (path.startsWith("/admin")) return <Admin />;
   const page = path.startsWith("/checkout/success") ? <CheckoutSuccess />
     : path.startsWith("/cart") ? <Cart />
+    : path.startsWith("/product/") ? <ProductPage />
     : /^\/(shop|collections)(\/|$)/.test(path) ? <Shop />
     : <Hero />;
 
@@ -11713,7 +11717,7 @@ interface Props {
   photos: Photo[];
 }
 
-/** How the product card will look in the shop, updating as the form is filled in. */
+/** How the product page will look, updating as the form is filled in. */
 export default function ProductPreview({ name, price, sizes, colors, photos }: Props) {
   const [index, setIndex] = useState(0);
   const shown = photos.length ? Math.min(index, photos.length - 1) : 0; // a removed photo can't leave a gap
@@ -13051,8 +13055,181 @@ export default function ManageCatalog({ password, version, onChange }: Props) {
 }
 ASTROVA_EOF
 
-cat > frontend/src/pages/Shop.test.tsx <<'ASTROVA_EOF'
+cat > frontend/src/pages/ProductPage.test.tsx <<'ASTROVA_EOF'
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import ProductPage from "./ProductPage";
+
+const product = {
+  id: "1", name: "Cosmic Soul Tee", department: "unisex", category: "t-shirts", price_cents: 4850,
+  sizes: ["S", "M", "L"], colors: ["Black", "Cream"], collection: "", images: ["a.webp", "b.webp"],
+  inventory: [
+    { size: "S", color: "Black", quantity: 3 },
+    { size: "M", color: "Cream", quantity: 1 },
+  ],
+};
+
+const serve = (body: unknown) => vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => body }));
+
+beforeEach(() => window.history.replaceState(null, "", "/product/1"));
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  localStorage.clear();
+  window.history.replaceState(null, "", "/");
+});
+
+describe("ProductPage", () => {
+  it("shows only the colors left in the chosen size, then adds to the bag", async () => {
+    serve([product]);
+    render(<ProductPage />);
+    expect(await screen.findByRole("button", { name: "Black" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("3 in stock")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Cream" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "M" }));
+    expect(screen.getByRole("button", { name: "Cream" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Buy Now" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Add to bag" }));
+    expect(screen.getByText("Added to your bag.")).toBeInTheDocument();
+  });
+
+  it("says Sold Out for a size with nothing left", async () => {
+    serve([product]);
+    render(<ProductPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "L, sold out" }));
+    expect(screen.getByRole("button", { name: "Sold Out" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Add to bag" })).not.toBeInTheDocument();
+  });
+
+  it("switches photos", async () => {
+    serve([product]);
+    render(<ProductPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Show photo 2" }));
+    expect(screen.getByRole("img", { name: "Cosmic Soul Tee, photo 2" })).toBeInTheDocument();
+  });
+
+  it("says when a product is gone", async () => {
+    serve([]);
+    render(<ProductPage />);
+    expect(await screen.findByText("That product isn't here anymore.")).toBeInTheDocument();
+  });
+});
+ASTROVA_EOF
+
+cat > frontend/src/pages/ProductPage.tsx <<'ASTROVA_EOF'
+import { useEffect, useState } from "react";
+import { fetchProducts, formatPrice, imageUrl, startCheckout, stockOf, type Product } from "../api/products";
+import { addToBag } from "../cart";
+
+/** "/product/abc" -> "abc" */
+export const productIdFrom = (path: string): string => path.split("/").filter(Boolean)[1] ?? "";
+
+function Details({ product }: { product: Product }) {
+  // Start on a size that can actually be bought
+  const first = product.inventory?.find((v) => v.quantity > 0);
+  const [photo, setPhoto] = useState(0);
+  const [size, setSize] = useState(first?.size ?? product.sizes[0] ?? "");
+  const [pickedColor, setColor] = useState(first?.color ?? "");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  // Only what's left in this size. Keep the shopper's color if this size has it.
+  const available = product.colors.filter((c) => stockOf(product, size, c) > 0);
+  const color = available.includes(pickedColor) ? pickedColor : (available[0] ?? "");
+  const soldOut = color === "";
+  const sizeSoldOut = (s: string) => product.colors.every((c) => stockOf(product, s, c) === 0);
+  const shown = product.images[photo];
+
+  async function buyNow() {
+    setBusy(true);
+    setMessage("");
+    try {
+      window.location.assign(await startCheckout([{ productId: product.id, size, color, quantity: 1 }]));
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : "Something went wrong.");
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="detail">
+      <div>
+        <div className="product__photos">
+          {shown && <img key={shown} className="detail__photo" src={imageUrl(shown)} alt={`${product.name}, photo ${photo + 1}`} />}
+        </div>
+        {product.images.length > 1 && (
+          <div className="detail__thumbs" role="group" aria-label="Photos">
+            {product.images.map((name, i) => (
+              <button key={name} type="button" aria-label={`Show photo ${i + 1}`} aria-pressed={photo === i} onClick={() => setPhoto(i)}>
+                <img src={imageUrl(name)} alt="" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="product detail__info">
+        <h1 className="shop__title">{product.name}</h1>
+        <p className="product__price">{formatPrice(product.price_cents)}</p>
+        <p className="product__label">Size</p>
+        <div className="chips" role="group" aria-label="Size">
+          {product.sizes.map((v) => (
+            <button key={v} type="button" className={sizeSoldOut(v) ? "chip chip--out" : "chip"} aria-pressed={size === v}
+              aria-label={sizeSoldOut(v) ? `${v}, sold out` : v} onClick={() => { setSize(v); setMessage(""); }}>
+              {v}
+            </button>
+          ))}
+        </div>
+        <p className="product__label">Color</p>
+        {/* key: a new size fades its own colors in */}
+        <div key={size} className="chips chips--fade" role="group" aria-label="Color">
+          {available.map((v) => (
+            <button key={v} type="button" className="chip" aria-pressed={color === v} onClick={() => { setColor(v); setMessage(""); }}>
+              {v}
+            </button>
+          ))}
+          {soldOut && <span className="product__detail">Sold out in {size}</span>}
+        </div>
+        {!soldOut && <p className="product__detail product__stock">{stockOf(product, size, color)} in stock</p>}
+        <button type="button" className="button-dark" disabled={soldOut || busy} onClick={() => void buyNow()}>
+          {soldOut ? "Sold Out" : "Buy Now"}
+        </button>
+        {!soldOut && (
+          <button type="button" className="button-light" onClick={() => { addToBag({ productId: product.id, size, color }); setMessage("Added to your bag."); }}>
+            Add to bag
+          </button>
+        )}
+        <p className="product__detail" role="status">{message}</p>
+      </div>
+    </div>
+  );
+}
+
+export default function ProductPage() {
+  const [id] = useState(() => productIdFrom(window.location.pathname));
+  const [product, setProduct] = useState<Product | null | undefined>(undefined); // undefined: loading
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetchProducts().then(
+      (all) => setProduct(all.find((p) => p.id === id) ?? null),
+      () => setError("The shop isn't available right now."),
+    );
+  }, [id]);
+
+  return (
+    <main className="shop">
+      <a className="detail__back" href="/shop">← Back to shop</a>
+      {error && <p role="alert">{error}</p>}
+      {!error && product === undefined && <p>Loading…</p>}
+      {product === null && <p className="shop__empty">That product isn't here anymore.</p>}
+      {product && <Details product={product} />}
+    </main>
+  );
+}
+ASTROVA_EOF
+
+cat > frontend/src/pages/Shop.test.tsx <<'ASTROVA_EOF'
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Shop, { readShopAddress } from "./Shop";
 
@@ -13083,44 +13260,21 @@ describe("Shop", () => {
     expect(readShopAddress("/shop", "?q=%20tee%20").filters).toEqual({ q: "tee" });
   });
 
-  it("lists matching products with price, sizes and colors", async () => {
+  it("lists matching products as links, with no buying buttons", async () => {
     window.history.replaceState(null, "", "/shop/men/t-shirts");
     const fetchMock = serve([product]);
     render(<Shop />);
-    expect(await screen.findByText("Cosmic Soul Tee")).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: /Cosmic Soul Tee/ })).toHaveAttribute("href", "/product/1");
     expect(screen.getByText("$48.50")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "S" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("button", { name: "Washed black" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByText("2 in stock")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Add to bag" })).toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument(); // no sizes or buying here
+    expect(screen.getByRole("list", { name: "Colors of Cosmic Soul Tee" })).toHaveTextContent("Washed black");
     expect(fetchMock).toHaveBeenCalledWith("/api/products?department=men&category=t-shirts");
   });
 
-  it("says Sold Out on the Buy Now button when that size has none left", async () => {
-    serve([product]);
+  it("marks a product with nothing left as Sold Out", async () => {
+    serve([{ ...product, inventory: [] }]);
     render(<Shop />);
-    expect(await screen.findByRole("button", { name: "Buy Now" })).toBeEnabled();
-    fireEvent.click(screen.getByRole("button", { name: "M, sold out" }));
-    expect(screen.queryByText(/in stock/)).not.toBeInTheDocument();
-    expect(screen.getByText("Sold out in M")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Sold Out" })).toBeDisabled();
-    expect(screen.queryByRole("button", { name: "Add to bag" })).not.toBeInTheDocument();
-  });
-
-  it("shows only the colors left in the chosen size, with their counts", async () => {
-    const inventory = [
-      { size: "S", color: "Black", quantity: 3 }, { size: "S", color: "Cream", quantity: 0 },
-      { size: "M", color: "Black", quantity: 0 }, { size: "M", color: "Cream", quantity: 1 },
-    ];
-    serve([{ ...product, colors: ["Black", "Cream"], inventory }]);
-    render(<Shop />);
-    expect(await screen.findByRole("button", { name: "Black" })).toBeInTheDocument();
-    expect(screen.getByText("3 in stock")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /^Cream/ })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "M" }));
-    expect(screen.getByRole("button", { name: "Cream" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByText("1 in stock")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /^Black/ })).not.toBeInTheDocument();
+    expect(await screen.findByText("Sold Out")).toBeInTheDocument();
   });
 
   it("groups the collections page and says when a page is empty", async () => {
@@ -13144,8 +13298,7 @@ ASTROVA_EOF
 
 cat > frontend/src/pages/Shop.tsx <<'ASTROVA_EOF'
 import { useEffect, useState } from "react";
-import { fetchProducts, formatPrice, imageUrl, startCheckout, stockOf, type Product } from "../api/products";
-import { addToBag } from "../cart";
+import { fetchProducts, formatPrice, imageUrl, type Product } from "../api/products";
 import { CATEGORIES, DEPARTMENTS } from "../navigation";
 
 /** Work out what to show from the address, e.g. /shop/men/pants or /shop?q=hoodie */
@@ -13169,69 +13322,27 @@ export function readShopAddress(path: string, search: string) {
   return { title, filters, collections };
 }
 
+/** The whole card is one link. It lists the colors; sizes and buying are on the product's own page. */
 function ProductCard({ product }: { product: Product }) {
-  // Start on a size and color that can actually be bought
-  const first = product.inventory?.find((v) => v.quantity > 0);
-  const [size, setSize] = useState(first?.size ?? product.sizes[0] ?? "");
-  const [pickedColor, setColor] = useState(first?.color ?? "");
-  const [message, setMessage] = useState("");
-  const [busy, setBusy] = useState(false);
-  // Only what's left in this size. Keep the shopper's color if this size has it.
-  const available = product.colors.filter((c) => stockOf(product, size, c) > 0);
-  const color = available.includes(pickedColor) ? pickedColor : (available[0] ?? "");
-  const soldOut = color === "";
-  const sizeSoldOut = (s: string) => product.colors.every((c) => stockOf(product, s, c) === 0);
-
-  async function buyNow() {
-    setBusy(true);
-    setMessage("");
-    try {
-      window.location.assign(await startCheckout([{ productId: product.id, size, color, quantity: 1 }]));
-    } catch (e) {
-      setMessage(e instanceof Error ? e.message : "Something went wrong.");
-      setBusy(false);
-    }
-  }
+  const soldOut = !product.inventory?.some((v) => v.quantity > 0);
 
   return (
     <li className="product">
-      {/* The second photo (usually the back) shows on hover */}
-      <div className="product__photos">
-        {product.images.slice(0, 2).map((name, i) => (
-          <img key={name} src={imageUrl(name)} alt={i === 0 ? product.name : ""} loading="lazy" />
-        ))}
-      </div>
-      <h3 className="product__name">{product.name}</h3>
-      <p className="product__price">{formatPrice(product.price_cents)}</p>
-      <p className="product__label">Size</p>
-      <div className="chips" role="group" aria-label={`Size for ${product.name}`}>
-        {product.sizes.map((v) => (
-          <button key={v} type="button" className={sizeSoldOut(v) ? "chip chip--out" : "chip"} aria-pressed={size === v}
-            aria-label={sizeSoldOut(v) ? `${v}, sold out` : v} onClick={() => { setSize(v); setMessage(""); }}>
-            {v}
-          </button>
-        ))}
-      </div>
-      <p className="product__label">Color</p>
-      {/* key: a new size fades its own colors in */}
-      <div key={size} className="chips chips--fade" role="group" aria-label={`Color for ${product.name}`}>
-        {available.map((v) => (
-          <button key={v} type="button" className="chip" aria-pressed={color === v} onClick={() => { setColor(v); setMessage(""); }}>
-            {v}
-          </button>
-        ))}
-        {soldOut && <span className="product__detail">Sold out in {size}</span>}
-      </div>
-      {!soldOut && <p className="product__detail product__stock">{stockOf(product, size, color)} in stock</p>}
-      <button type="button" className="button-dark" disabled={soldOut || busy} onClick={() => void buyNow()}>
-        {soldOut ? "Sold Out" : "Buy Now"}
-      </button>
-      {!soldOut && (
-        <button type="button" className="button-light" onClick={() => { addToBag({ productId: product.id, size, color }); setMessage("Added to your bag."); }}>
-          Add to bag
-        </button>
-      )}
-      <p className="product__detail" role="status">{message}</p>
+      <a className="product__link" href={`/product/${encodeURIComponent(product.id)}`}>
+        {/* The second photo (usually the back) shows on hover */}
+        <div className="product__photos">
+          {product.images.slice(0, 2).map((name, i) => (
+            <img key={name} src={imageUrl(name)} alt="" loading="lazy" />
+          ))}
+        </div>
+        <h3 className="product__name">{product.name}</h3>
+        <p className="product__price">{formatPrice(product.price_cents)}</p>
+        {/* For looking only: nothing here is picked until the product page */}
+        <ul className="product__colors" aria-label={`Colors of ${product.name}`}>
+          {product.colors.map((color) => <li key={color}>{color}</li>)}
+        </ul>
+        {soldOut && <p className="product__detail">Sold Out</p>}
+      </a>
     </li>
   );
 }
@@ -13700,6 +13811,26 @@ h1 { width: 100%; }
 .photos__add:hover, .photos__add:focus-within { background: #f4f4f5; }
 .photos__add span { font-size: 24px; }
 .catalog-form .photos__add input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+/* ---------- Product links and product page ---------- */
+.product__colors { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; list-style: none; }
+.product__colors li { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--muted); }
+.product__link { display: block; transition: opacity 0.2s, transform 0.2s; }
+.product__link:hover { transform: translateY(-3px); }
+.product__link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 16px; animation: rise 0.25s ease both; }
+@media (min-width: 800px) {
+  .detail { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: start; }
+  .detail .product__photos { aspect-ratio: auto; height: min(66svh, 720px); } /* thumbnails stay on screen */
+}
+.detail__photo { animation: rise 0.25s ease both; }
+.detail__thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+.detail__thumbs button { width: 64px; height: 80px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: #f4f4f5; cursor: pointer; transition: border-color 0.2s; }
+.detail__thumbs button[aria-pressed="true"] { border-color: var(--ink); }
+.detail__thumbs img { width: 100%; height: 100%; object-fit: contain; }
+.detail__info { min-width: 0; overflow-wrap: anywhere; }
+.detail__info .shop__title { margin-bottom: 4px; }
+.detail__back { display: inline-block; padding: 8px 0; font-size: 14px; }
 
 /* ---------- Footer reveal on scroll ---------- */
 .footer { transition: opacity 0.7s ease, transform 0.7s ease; }
