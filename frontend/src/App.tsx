@@ -1,37 +1,25 @@
-import mark from "./assets/mark.svg";
-import wordmark from "./assets/wordmark.webp";
-
-// Data-driven nav: add a link here and it appears in the header
-const NAV_LINKS = ["Shop", "Collections", "About", "Vision"] as const;
+import Footer from "./components/Footer";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import Admin from "./pages/Admin";
+import Cart from "./pages/Cart";
+import CheckoutSuccess from "./pages/CheckoutSuccess";
+import Shop from "./pages/Shop";
 
 export default function App() {
+  // Every link is a normal page load, so reading the address once is enough for now
+  const path = window.location.pathname;
+  if (path.startsWith("/admin")) return <Admin />;
+  const page = path.startsWith("/checkout/success") ? <CheckoutSuccess />
+    : path.startsWith("/cart") ? <Cart />
+    : /^\/(shop|collections)(\/|$)/.test(path) ? <Shop />
+    : <Hero />;
+
   return (
     <>
-      <header className="header">
-        <a href="/" className="header__mark" aria-label="ASTROVA DEPT. home">
-          <img src={mark} alt="" width="56" height="56" />
-        </a>
-        <nav aria-label="Main">
-          <ul className="nav">
-            {NAV_LINKS.map((label) => (
-              <li key={label}>
-                <a href={`#${label.toLowerCase()}`}>{label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </header>
-
-      <main className="hero">
-        <h1>
-          <img className="hero__wordmark" src={wordmark} alt="ASTROVA DEPT." width="1640" height="667" />
-        </h1>
-        <p className="hero__tagline">See beyond reality.</p>
-        {/* The collection page doesn't exist yet, so we say so instead of linking nowhere */}
-        <p className="hero__note">The first collection is coming.</p>
-      </main>
-
-      <footer className="footer">Est. 2026</footer>
+      <Header />
+      {page}
+      <Footer />
     </>
   );
 }

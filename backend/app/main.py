@@ -1,21 +1,49 @@
 """API entry point. `app` runs locally with uvicorn; `handler` runs on AWS Lambda."""
 import logging
+from datetime import datetime, timezone
+from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from mangum import Mangum
 
+from app.catalog import catalog_router
+from app.checkout import checkout_router
 from app.config import Settings, load_settings
-from app.errors import AstrovaError
+from app.errors import AstrovaError, ServiceUnavailableError
+from app.images import ImageStore, LocalImageStore
+from app.metrics import Metrics, build_metrics
+from app.payments import PaymentGateway, StripeGateway
+from app.products import ProductStore, SqliteProductStore
+from app.schemas import SubscribeRequest
+from app.security import admin_guard
+from app.subscribers import SqliteSubscriberStore, SubscriberStore
 
 logger = logging.getLogger("astrova")
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
-    """App factory: tests can pass their own settings."""
+def create_app(
+    settings: Settings | None = None,
+    store: SubscriberStore | None = None,
+    products: ProductStore | None = None,
+    images: ImageStore | None = None,
+    gateway: PaymentGateway | None = None,
+) -> FastAPI:
+    """App factory: tests can pass their own settings and stores."""
     settings = settings or load_settings()
     logger.setLevel(settings.log_level)
+    if store is None and settings.subscribers_db:
+        store = SqliteSubscriberStore(Path(settings.subscribers_db))
+
+    if products is None and settings.catalog_db:
+        products = SqliteProductStore(Path(settings.catalog_db))
+    if images is None and settings.uploads_dir:
+        images = LocalImageStore(Path(settings.uploads_dir))
+
+    if gateway is None and settings.stripe_secret_key:
+        gateway = StripeGateway(settings.stripe_secret_key)
 
     # Interactive docs are handy in dev and unnecessary surface area in prod
     is_prod = settings.environment == "prod"
@@ -30,7 +58,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=list(settings.allowed_origins),
-        allow_methods=["GET", "POST"],
+        allow_methods=["GET", "POST", "DELETE"],
         allow_headers=["Content-Type", "Authorization"],
     )
 
@@ -41,6 +69,37 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             status_code=exc.status_code,
             content={"error": {"code": exc.code, "message": exc.message}},
         )
+
+    @app.exception_handler(RequestValidationError)
+    async def handle_invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
+        # Same shape as our own errors, without echoing the input back
+        return JSONResponse(
+            status_code=422,
+            content={"error": {"code": "invalid_request", "message": "Check what you entered."}},
+        )
+
+    @app.post("/subscribe")
+    def subscribe(body: SubscribeRequest) -> dict[str, str]:
+        reply = {"message": "You're on the list."}
+        if body.website:  # a bot: answer normally, save nothing
+            return reply
+        if store is None:
+            raise ServiceUnavailableError("Signups aren't open yet.")
+        if store.add(body.email.lower()):
+            logger.info("new subscriber")  # never log the address itself
+        # Same answer for a repeat signup, so nobody can test who is on the list
+        return reply
+
+    @app.get("/admin/metrics", dependencies=[Depends(admin_guard(settings.admin_token))])
+    def admin_metrics(response: Response) -> Metrics:
+        if store is None:
+            raise ServiceUnavailableError("There is no signup database yet.")
+        response.headers["Cache-Control"] = "no-store"  # private numbers: don't cache
+        return build_metrics(store.counts_by_day(), datetime.now(timezone.utc).date())
+
+    app.include_router(catalog_router(products, images, admin_guard(settings.admin_token)))
+
+    app.include_router(checkout_router(products, gateway, settings.site_url))
 
     @app.get("/health")
     def health() -> dict[str, str]:

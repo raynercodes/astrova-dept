@@ -1,0 +1,104 @@
+from io import BytesIO
+from pathlib import Path
+from typing import Any
+
+from fastapi.testclient import TestClient
+from PIL import Image
+
+from app.config import Settings
+from app.main import create_app
+
+TOKEN = "t" * 40
+AUTH = {"Authorization": f"Bearer {TOKEN}"}
+
+
+def make_client(tmp_path: Path) -> TestClient:
+    settings = Settings("dev", (), "INFO", "", TOKEN, str(tmp_path / "c.db"), str(tmp_path / "up"))
+    return TestClient(create_app(settings))
+
+
+def photo(fmt: str = "PNG") -> bytes:
+    out = BytesIO()
+    Image.new("RGB", (2000, 1000), "black").save(out, fmt)
+    return out.getvalue()
+
+
+def add(client: TestClient, files: list[bytes] | None = None, headers: dict[str, str] = AUTH, **changes: Any):
+    data: dict[str, Any] = {
+        "name": "Cosmic Soul Tee", "department": "unisex", "category": "t-shirts",
+        "price": "48.50", "sizes": ["S", "M", "M"], "colors": ["Washed black"], "collection": "Orbit",
+    }
+    data.update(changes)
+    uploads = [("images", (f"{i}.png", raw, "image/png")) for i, raw in enumerate(files if files is not None else [photo()])]
+    return client.post("/admin/products", data=data, files=uploads, headers=headers)
+
+
+def saved_files(tmp_path: Path) -> list[Path]:
+    return list((tmp_path / "up").glob("*"))
+
+
+def test_admin_adds_a_product_and_shoppers_see_it(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    created = add(client)
+    assert created.status_code == 201
+    assert created.json()["price_cents"] == 4850
+    assert created.json()["sizes"] == ["S", "M"]
+    listed = client.get("/products").json()
+    assert [p["name"] for p in listed] == ["Cosmic Soul Tee"]
+    image = client.get(f"/products/images/{listed[0]['images'][0]}")
+    assert image.headers["content-type"] == "image/webp"
+    assert Image.open(BytesIO(image.content)).size == (1600, 800)
+
+
+def test_filters_and_search(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    add(client)  # unisex tee
+    add(client, name="Orbit Pants", department="men", category="pants", collection="")
+
+    def names(query: str) -> set[str]:
+        return {p["name"] for p in client.get(f"/products?{query}").json()}
+
+    assert names("department=women") == {"Cosmic Soul Tee"}
+    assert names("department=men") == {"Cosmic Soul Tee", "Orbit Pants"}
+    assert names("category=pants") == {"Orbit Pants"}
+    assert names("q=SOUL") == {"Cosmic Soul Tee"}
+    assert names("q=nothing") == set()
+
+
+def test_only_the_admin_can_add_or_delete(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    assert add(client, headers={}).status_code == 401
+    assert client.delete("/admin/products/abc").status_code == 401
+    assert saved_files(tmp_path) == []
+
+
+def test_bad_input_and_fake_photos_are_rejected(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    for changes in ({"price": "-1"}, {"price": "1.999"}, {"category": "socks"}, {"sizes": [""]}, {"name": " "}):
+        assert add(client, **changes).status_code == 422, changes
+    assert add(client, files=[]).status_code == 422
+    assert add(client, files=[photo(), b"<script>alert(1)</script>"]).status_code == 422
+    assert add(client, files=[photo("GIF")]).status_code == 422
+    assert add(client, files=[b"0" * (5 * 1024 * 1024 + 1)]).status_code == 422
+    assert saved_files(tmp_path) == []  # nothing half-saved
+    assert client.get("/products").json() == []
+
+
+def test_deleting_a_product_removes_its_photos(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    product_id = add(client).json()["id"]
+    assert client.delete(f"/admin/products/{product_id}", headers=AUTH).status_code == 204
+    assert client.get("/products").json() == []
+    assert saved_files(tmp_path) == []
+    assert client.delete(f"/admin/products/{product_id}", headers=AUTH).status_code == 404
+
+
+def test_image_route_only_serves_our_files(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    for name in ("..%2Fc.db", "c.db", "a" * 32 + ".webp"):
+        assert client.get(f"/products/images/{name}").status_code == 404
+
+
+def test_catalog_is_off_without_storage(tmp_path: Path) -> None:
+    client = TestClient(create_app(Settings("prod", (), "INFO")))
+    assert client.get("/products").status_code == 503

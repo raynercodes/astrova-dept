@@ -12,3 +12,10 @@ dist/
 *.tsbuildinfo
 # OS
 .DS_Store
+# Local signup database: holds real email addresses, never commit it
+*.db
+# Delivery scripts are run once, not part of the project
+setup-*.sh
+update-*.sh
+# Product photos uploaded through the admin panel (local development only)
+uploads/

@@ -15,3 +15,18 @@ class AstrovaError(Exception):
 class NotFoundError(AstrovaError):
     status_code = 404
     code = "not_found"
+
+
+class UnauthorizedError(AstrovaError):
+    status_code = 401
+    code = "unauthorized"
+
+
+class InvalidInputError(AstrovaError):
+    status_code = 422
+    code = "invalid_request"
+
+
+class ServiceUnavailableError(AstrovaError):
+    status_code = 503
+    code = "unavailable"
