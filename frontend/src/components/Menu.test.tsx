@@ -44,4 +44,34 @@ describe("Menu", () => {
     fireEvent.click(screen.getByText("Animations: On"));
     expect(screen.getByText("Animations: Off")).toBeInTheDocument();
   });
+
+  it("clears the search box with one tap", () => {
+    openMenu();
+    const box = screen.getByRole("searchbox", { name: "Search products" });
+    fireEvent.change(box, { target: { value: "tee" } });
+    fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
+    expect(box).toHaveValue("");
+  });
+
+  it("closes on a swipe to the left, but not while scrolling", async () => {
+    openMenu();
+    const panel = screen.getByRole("dialog");
+    const swipe = (x: number, y: number) => {
+      fireEvent.touchStart(panel, { touches: [{ clientX: 300, clientY: 300 }] });
+      fireEvent.touchEnd(panel, { changedTouches: [{ clientX: x, clientY: y }] });
+    };
+    swipe(220, 80); // mostly up the page: scrolling
+    expect(document.querySelector(".drawer--closing")).toBeNull();
+    swipe(180, 310);
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
+
+  it("reopens if the button is tapped while it is still closing", async () => {
+    openMenu();
+    fireEvent.click(screen.getByRole("button", { name: "Close menu" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    await new Promise((done) => setTimeout(done, 200));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(document.querySelector(".drawer--closing")).toBeNull();
+  });
 });

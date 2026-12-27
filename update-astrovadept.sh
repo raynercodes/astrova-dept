@@ -64,11 +64,11 @@ check "frontend/src/components/Header.test.tsx" - 3f447a5133fa0483ce938aaa35f921
 check "frontend/src/components/Header.tsx" - 3aaad1c0a6d414566fa39a9121fd16ec69005c65 633d4a8b0441060bde4bc9cb9a4526f0408e0b9c
 check "frontend/src/components/HeaderSearch.tsx" - 06727182e55e5f7e8040a3c10efb2273d5fd744e 21644b1e03ebba08d45fb6905d298d37ae56f39f
 check "frontend/src/components/Hero.tsx" - 5a919e4c6f7f4488a3b0cc99790c32a920057b50 2cea39a785f39d796a1466cbe4e945c504f1facb 56014f123aa67a8edb2bd00a63f393d05a9c370b ff1ea9166eb1c8e5449caec9b3f54e36d026fa15
-check "frontend/src/components/Menu.test.tsx" - b027a41922590a41ceb51bd18116650d16dd0cd7 f7a1e593541e74a5900b662d4152abd28d44c992 9eeb77dc3cbbf98fe47139b309b1b429b2fcb6e6
-check "frontend/src/components/Menu.tsx" - 310121a4bf62e16279f91db82998b0da1c96727f 60bce27685ec5224d71fb5b8c353cef0d1ce70d1 6c61f16aac19a7f3d51f24b86580aefc6f7f1b07
+check "frontend/src/components/Menu.test.tsx" - b027a41922590a41ceb51bd18116650d16dd0cd7 f7a1e593541e74a5900b662d4152abd28d44c992 9eeb77dc3cbbf98fe47139b309b1b429b2fcb6e6 ff4d602bf8fe76869c97d17c345bec0ac95088c4
+check "frontend/src/components/Menu.tsx" - 310121a4bf62e16279f91db82998b0da1c96727f 60bce27685ec5224d71fb5b8c353cef0d1ce70d1 6c61f16aac19a7f3d51f24b86580aefc6f7f1b07 3ea33697e770ace1f219e5e33f729b1bf6b6091c
 check "frontend/src/components/PhotoPicker.tsx" - 444f68f7e79c5b1ddd0da7b718055e8a4ff88a1b 34e1b934ae09b1fa7f7223c0c3a51276a6f2349a
 check "frontend/src/components/ProductPreview.tsx" - fee82cfc30862510acb818f7951cd0dee8ce9d61 63dbc7a46d7228ae4e285f5bfe38533dfb6f5e43 845f06c8be44d40701c6f1d16bc976d4cba5b55b
-check "frontend/src/components/SearchForm.tsx" - c41af8ce89448b2d0761d74ba46a38863033860f
+check "frontend/src/components/SearchForm.tsx" - c41af8ce89448b2d0761d74ba46a38863033860f 6e36bc4ca9593f3b84543ca79559b925bc786322
 check "frontend/src/components/Showcase.test.tsx" - eae184de5fb2bb167e6a44d0fe8eab2b2e9aa4eb
 check "frontend/src/components/Showcase.tsx" - b645d5936381918447530f60b84e74b2fe7a2fd4 80b725b02cfc4435370ee79fa0b787c369003195
 check "frontend/src/components/SignupForm.tsx" - 0f6b7671a04ecd60894f3f50c275b37a8bf4a1e6 68288f3beb95bd5472ed2d92be1452696beb6ab0 24b23d04550d63882001d8d7ca2d392b9178255a
@@ -95,7 +95,7 @@ check "frontend/src/pages/Shop.test.tsx" - 74c61ec5c93a281ec4176bac6e9af2dba321f
 check "frontend/src/pages/Shop.tsx" - d70118d645098a4ecf8d221ca63c2a501f5d3c07 fb327c4b0d37d413489e54af18fd3d1c7df9c9e2 23d7f28cf358f8061cda569aefdcad9dedd8819e dddb3506d48724beb600194e202c1d8b404e5ea0 acbda9e0e1c60bd8cb1e36c8dbaea7d42c3473ba 89dd69e1cce45708bdc546940f65b8cadf8de81a
 check "frontend/src/pages/adminViews.ts" - ae067ae420719342cda7c292c970babec37fca00
 check "frontend/src/preferences.ts" - 1e7cbb3bf01ad20aeac81d40be983e64fc2dd8f9
-check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3 aaa56b19d7a4b70a2fb36ad06240073f2e9a5b9c
+check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3 aaa56b19d7a4b70a2fb36ad06240073f2e9a5b9c e9cf6c311eab51202e4abc3c47b448386972a17e
 check "frontend/vite.config.ts" 48cdfc7240e96a2273065e4d13ffe38f1a759abf a0f195aae042a34c122bd284272bc8f7cfa8a62a
 
 echo '==> Writing files'
@@ -11898,16 +11898,47 @@ describe("Menu", () => {
     fireEvent.click(screen.getByText("Animations: On"));
     expect(screen.getByText("Animations: Off")).toBeInTheDocument();
   });
+
+  it("clears the search box with one tap", () => {
+    openMenu();
+    const box = screen.getByRole("searchbox", { name: "Search products" });
+    fireEvent.change(box, { target: { value: "tee" } });
+    fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
+    expect(box).toHaveValue("");
+  });
+
+  it("closes on a swipe to the left, but not while scrolling", async () => {
+    openMenu();
+    const panel = screen.getByRole("dialog");
+    const swipe = (x: number, y: number) => {
+      fireEvent.touchStart(panel, { touches: [{ clientX: 300, clientY: 300 }] });
+      fireEvent.touchEnd(panel, { changedTouches: [{ clientX: x, clientY: y }] });
+    };
+    swipe(220, 80); // mostly up the page: scrolling
+    expect(document.querySelector(".drawer--closing")).toBeNull();
+    swipe(180, 310);
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
+
+  it("reopens if the button is tapped while it is still closing", async () => {
+    openMenu();
+    fireEvent.click(screen.getByRole("button", { name: "Close menu" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    await new Promise((done) => setTimeout(done, 200));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(document.querySelector(".drawer--closing")).toBeNull();
+  });
 });
 ASTROVA_EOF
 
 cat > frontend/src/components/Menu.tsx <<'ASTROVA_EOF'
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type TouchEvent } from "react";
 import { CATEGORIES, DEPARTMENTS } from "../navigation";
 import { deviceAsksForLessMotion, setAnimations, useAnimations } from "../preferences";
 import SearchForm from "./SearchForm";
 
-const CLOSE_MS = 220; // matches the slide-out in styles.css
+const CLOSE_MS = 120; // matches the slide-out in styles.css
+const SWIPE_PX = 60; // how far left a finger travels to close the menu
 
 export default function Menu() {
   const [open, setOpen] = useState(false);
@@ -11915,6 +11946,13 @@ export default function Menu() {
   const opener = useRef<HTMLButtonElement>(null);
   const closer = useRef<HTMLButtonElement>(null);
   const animations = useAnimations();
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  // Tapping the three lines while the menu is still sliding away brings it straight back
+  const show = () => {
+    setClosing(false);
+    setOpen(true);
+  };
 
   const finishClosing = () => {
     setOpen(false);
@@ -11924,6 +11962,20 @@ export default function Menu() {
 
   // Let the slide-out play before removing the drawer
   const close = () => (animations ? setClosing(true) : finishClosing());
+
+  const onTouchStart = (event: TouchEvent) => {
+    const finger = event.touches[0];
+    touchStart.current = { x: finger.clientX, y: finger.clientY };
+  };
+
+  const onTouchEnd = (event: TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.x;
+    const dy = event.changedTouches[0].clientY - start.y;
+    if (dx < -SWIPE_PX && Math.abs(dx) > Math.abs(dy)) close(); // sideways, not scrolling
+  };
 
   useEffect(() => {
     if (!closing) return;
@@ -11945,17 +11997,17 @@ export default function Menu() {
 
   return (
     <>
-      <button ref={opener} type="button" className="menu-button" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
+      <button ref={opener} type="button" className="menu-button" aria-label="Open menu" aria-expanded={open} onClick={show}>
         <span /><span /><span />
       </button>
 
       {open && (
-        <div className={closing ? "drawer drawer--closing" : "drawer"}>
+        <div className={closing ? "drawer drawer--closing" : "drawer"} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           <div className="drawer__backdrop" onClick={close} />
           <div className="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
             <button ref={closer} type="button" className="drawer__close" aria-label="Close menu" onClick={close}>×</button>
 
-            <SearchForm />
+            <SearchForm variant="menu" />
 
             <nav aria-label="Menu">
               <a className="drawer__link" href="/" aria-current={window.location.pathname === "/" ? "page" : undefined}>Home</a>
@@ -12115,14 +12167,31 @@ import type { FormEvent } from "react";
 interface Props {
   /** Handle the search here instead of opening the shop (the admin panel does this). */
   onSearch?: (query: string) => void;
+  /** "menu" is the rounded search inside the store's 3-line menu. */
+  variant?: "plain" | "menu";
 }
 
 /** Without `onSearch` it is a plain GET form that opens /shop?q=... */
-export default function SearchForm({ onSearch }: Props) {
+export default function SearchForm({ onSearch, variant = "plain" }: Props) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     if (!onSearch) return;
     event.preventDefault();
     onSearch(String(new FormData(event.currentTarget).get("q") ?? "").trim());
+  }
+
+  if (variant === "menu") {
+    return (
+      <form className="menu-search" role="search" action="/shop">
+        <svg className="menu-search__lens" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="M15.7 15.7 21 21" /></svg>
+        {/* enterKeyHint puts "Search" on the phone keyboard's return key */}
+        <input type="search" name="q" aria-label="Search products" placeholder="Search the store" enterKeyHint="search" maxLength={100} required />
+        {/* A reset button empties the box with no extra code; CSS hides it while the box is empty */}
+        <button type="reset" className="menu-search__clear" aria-label="Clear search">×</button>
+        <button type="submit" className="menu-search__go" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </button>
+      </form>
+    );
   }
 
   return (
@@ -14294,15 +14363,16 @@ h1 { width: 100%; }
 .inventory__zero { color: #a3261b; font-size: 12px; display: block; }
 
 /* ---------- Menu and search motion ---------- */
-.drawer__backdrop { animation: fade-in 0.25s ease both; }
-.drawer__panel { animation: slide-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.drawer__panel .drawer__search, .drawer__panel nav > * { animation: rise 0.35s ease both; }
-.drawer__panel nav > :nth-child(1) { animation-delay: 0.08s; }
-.drawer__panel nav > :nth-child(2) { animation-delay: 0.12s; }
-.drawer__panel nav > :nth-child(3) { animation-delay: 0.16s; }
-.drawer__panel nav > :nth-child(4) { animation-delay: 0.2s; }
-.drawer--closing .drawer__panel { animation: slide-out 0.22s ease-in both; }
-.drawer--closing .drawer__backdrop { animation: fade-out 0.22s ease both; }
+.drawer__backdrop { animation: fade-in 0.14s ease both; }
+.drawer__panel { animation: slide-in 0.16s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.drawer__panel .menu-search, .drawer__panel nav > * { animation: rise 0.16s ease both; }
+.drawer__panel nav > :nth-child(1) { animation-delay: 0.02s; }
+.drawer__panel nav > :nth-child(2) { animation-delay: 0.035s; }
+.drawer__panel nav > :nth-child(3) { animation-delay: 0.05s; }
+.drawer__panel nav > :nth-child(4) { animation-delay: 0.065s; }
+.drawer--closing .drawer__panel { animation: slide-out 0.12s ease-in both; }
+.drawer--closing .drawer__backdrop { animation: fade-out 0.12s ease both; }
+.drawer--closing { pointer-events: none; } /* the page is tappable again at once */
 .drawer__close { transition: transform 0.25s ease; }
 .drawer__close:hover { transform: rotate(90deg); }
 .drawer details[open] > ul, .admin details[open] > :not(summary), .admin__section:not([hidden]) { animation: rise 0.25s ease both; }
@@ -14318,7 +14388,7 @@ h1 { width: 100%; }
 .admin-menu[open] summary span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
 .admin-menu[open] summary span:nth-child(2) { opacity: 0; }
 .admin-menu[open] summary span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-.admin-menu[open] .admin-menu__panel { animation: drop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.admin-menu[open] .admin-menu__panel { animation: drop 0.14s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .admin-menu__panel .drawer__search { margin-top: 8px; }
 
 @keyframes fade-in { from { opacity: 0; } }
@@ -14424,6 +14494,20 @@ label.photos__add { position: relative; display: grid; place-content: center; ju
 .header-search__panel .drawer__search button:hover { color: var(--white); letter-spacing: 0.32em; }
 .header-search__panel input::-webkit-search-cancel-button { -webkit-appearance: none; }
 
+/* ---------- Search inside the 3-line menu ---------- */
+.menu-search { display: flex; align-items: center; gap: 8px; margin: 12px 0 18px; padding: 0 5px 0 16px; height: 54px; background: #0e0e11; border: 1px solid #3a3a40; border-radius: 999px; transition: border-color 0.15s, box-shadow 0.15s; }
+.menu-search:focus-within { border-color: var(--silver); box-shadow: 0 0 16px rgb(217 217 220 / 0.3); }
+.menu-search svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+/* 16px or more stops iPhones zooming in when the box is tapped */
+.menu-search input { flex: 1; min-width: 0; height: 100%; padding: 0; background: none; border: 0; outline: none; color: var(--white); font-family: var(--serif); font-size: 19px; }
+.menu-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.menu-search button { flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; }
+.menu-search__clear { width: 30px; height: 30px; background: none; color: #8d8d95; font-size: 20px; }
+.menu-search input:placeholder-shown ~ .menu-search__clear { display: none; }
+.menu-search__go { width: 42px; height: 42px; background: var(--silver); color: var(--black); transition: transform 0.12s; }
+.menu-search__go:active { transform: scale(0.9); }
+.menu-search button:focus-visible { outline: 2px solid var(--white); outline-offset: 1px; }
+
 /* ---------- Footer reveal on scroll ---------- */
 .footer { transition: opacity 0.7s ease, transform 0.7s ease; }
 .footer--waiting { opacity: 0; transform: translateY(48px); }
@@ -14477,6 +14561,6 @@ cat <<'ASTROVA_EOF'
   git rm --cached --ignore-unmatch update-astrovadept.sh   # scripts don't belong in the repo
   git add -A
   git status        # check: no .db, .env or .sh files being added
-  git commit -m "Add product photos for each color and a new animated desktop search"
+  git commit -m "Add a custom search to the mobile menu and make the menu open and close faster"
   git push origin dev
 ASTROVA_EOF
