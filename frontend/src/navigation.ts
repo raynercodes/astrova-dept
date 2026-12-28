@@ -13,10 +13,9 @@ export const CATEGORIES = [
 
 export type CategorySlug = (typeof CATEGORIES)[number]["slug"];
 
-// Header and footer links. Vision doesn't have a page yet.
+// The footer's Explore links.
 export const NAV_LINKS = [
   { label: "Shop", href: "/shop" },
   { label: "Collections", href: "/collections" },
   { label: "About", href: "/about" },
-  { label: "Vision", href: "/#vision" },
 ] as const;

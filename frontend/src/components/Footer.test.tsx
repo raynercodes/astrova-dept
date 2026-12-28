@@ -81,11 +81,17 @@ describe("Footer", () => {
     expect(footer).not.toHaveClass("footer--waiting");
   });
 
-  it("has a contact email", () => {
+  it("shows the icon mark, and keeps the email address on the Contact Us page", () => {
     render(<Footer />);
-    expect(screen.getAllByRole("link", { name: "support@astrovadept.com" })[0]).toHaveAttribute(
-      "href",
-      "mailto:support@astrovadept.com",
-    );
+    expect(screen.getByRole("img", { name: "ASTROVA DEPT." })).toBeInTheDocument();
+    expect(screen.queryByText("ASTROVA DEPT.")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "support@astrovadept.com" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Contact Us" })).toHaveAttribute("href", "/contact");
+  });
+
+  it("lists Shop, Collections and About under Explore", () => {
+    render(<Footer />);
+    const explore = screen.getByRole("navigation", { name: "Footer" });
+    expect([...explore.querySelectorAll("a")].map((a) => a.textContent)).toEqual(["Shop", "Collections", "About"]);
   });
 });

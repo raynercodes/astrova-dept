@@ -20,6 +20,7 @@ class Settings:
     outbox_dir: str = "outbox"
     mailing_address: str = ""  # US law requires a postal address in marketing email
     public_api_url: str = "http://localhost:5173/api"  # used in unsubscribe links
+    accounts_db: str = ""  # empty = customer accounts are switched off
 
 
 def load_settings() -> Settings:
@@ -66,4 +67,5 @@ def load_settings() -> Settings:
         outbox_dir=os.getenv("ASTROVA_OUTBOX_DIR", "outbox"),
         mailing_address=mailing_address,
         public_api_url=public_api_url,
+        accounts_db=os.getenv("ASTROVA_ACCOUNTS_DB", "accounts.db" if environment == "dev" else ""),
     )

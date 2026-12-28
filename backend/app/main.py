@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from mangum import Mangum
 
+from app.accounts import AccountStore, SqliteAccountStore, account_router
 from app.catalog import catalog_router
 from app.checkout import checkout_router
 from app.config import Settings, load_settings
@@ -35,6 +36,7 @@ def create_app(
     gateway: PaymentGateway | None = None,
     sender: EmailSender | None = None,
     hero: HeroStore | None = None,
+    accounts: AccountStore | None = None,
 ) -> FastAPI:
     """App factory: tests can pass their own settings and stores."""
     settings = settings or load_settings()
@@ -56,6 +58,9 @@ def create_app(
         sender = SesSender(settings.email_from)
     if sender is None and settings.email_provider == "outbox":
         sender = OutboxSender(Path(settings.outbox_dir), settings.email_from)
+
+    if accounts is None and settings.accounts_db:
+        accounts = SqliteAccountStore(Path(settings.accounts_db))
 
     # Interactive docs are handy in dev and unnecessary surface area in prod
     is_prod = settings.environment == "prod"
@@ -118,6 +123,9 @@ def create_app(
     )
 
     app.include_router(checkout_router(products, gateway, settings.site_url))
+
+    # Secure cookies need https, which local development doesn't have
+    app.include_router(account_router(accounts, secure_cookie=settings.environment != "dev"))
 
     @app.get("/health")
     def health() -> dict[str, str]:

@@ -1,5 +1,6 @@
 // Official icon outlines (only these three end up in the build)
 import { siInstagram, siPinterest, siTiktok } from "simple-icons";
+import mark from "../assets/mark.svg";
 import { NAV_LINKS } from "../navigation";
 import { deviceAsksForLessMotion, setAnimations, useAnimations } from "../preferences";
 import SignupForm from "./SignupForm";
@@ -11,8 +12,6 @@ const SOCIALS = [
   { label: "Pinterest", href: "https://www.pinterest.com/astrovadept", icon: siPinterest },
 ] as const;
 
-const SUPPORT_EMAIL = "support@astrovadept.com";
-
 export default function Footer() {
   // Read at render time, so it rolls over on January 1 with no code change
   const year = new Date().getFullYear();
@@ -23,11 +22,7 @@ export default function Footer() {
     <footer ref={ref} className={shown ? "footer" : "footer footer--waiting"}>
       <div className="footer__grid">
         <div className="footer__about">
-          <p className="footer__brand">ASTROVA DEPT.</p>
-          <h2 className="footer__title footer__contact">Contact</h2>
-          <p className="footer__links">
-            <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
-          </p>
+          <img className="footer__mark" src={mark} alt="ASTROVA DEPT." width="88" height="88" />
         </div>
 
         <nav aria-label="Footer">
@@ -46,6 +41,9 @@ export default function Footer() {
           <ul className="footer__links">
             <li>
               <a href="/returns">Return &amp; Refund Policy</a>
+            </li>
+            <li>
+              <a href="/contact">Contact Us</a>
             </li>
           </ul>
         </nav>

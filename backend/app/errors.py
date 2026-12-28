@@ -30,3 +30,13 @@ class InvalidInputError(AstrovaError):
 class ServiceUnavailableError(AstrovaError):
     status_code = 503
     code = "unavailable"
+
+
+class AccountExistsError(AstrovaError):
+    status_code = 409
+    code = "account_not_created"
+
+
+class TooManyAttemptsError(AstrovaError):
+    status_code = 429
+    code = "too_many_attempts"

@@ -48,3 +48,12 @@ Test card: 4242 4242 4242 4242, any future date, any CVC. Paid orders appear in 
 dashboard; the site does not keep its own order records yet (that needs a Stripe webhook).
 
 See app/config.py for the email settings; by default emails go to backend/outbox/ and nothing is sent.
+
+## Customer accounts
+
+Sign up and log in from the person icon next to the bag (`/account`). In development
+accounts are saved to `backend/accounts.db` (not committed). Passwords are stored only as
+scrypt hashes, need 15+ characters, and five tries on one address lock it for 15 minutes.
+
+Not built yet: password reset and email verification (both need real email sending), and
+a production database. Accounts stay switched off in production until there is one.

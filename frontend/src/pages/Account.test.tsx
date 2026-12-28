@@ -1,0 +1,72 @@
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import App from "../App";
+import Account from "./Account";
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  window.history.pushState({}, "", "/");
+});
+
+const reply = (body: object, ok = true) => ({ ok, status: ok ? 200 : 401, json: async () => body });
+const PHRASE = "quiet orbit silver river"; // made-up test passphrase
+
+function fill(password: string) {
+  fireEvent.change(screen.getByLabelText("Email"), { target: { value: "fan@example.com" } });
+  fireEvent.change(screen.getByLabelText("Password"), { target: { value: password } });
+}
+
+describe("Account", () => {
+  it("has a person icon in the top bar that goes to /account", () => {
+    render(<App />);
+    expect(screen.getByRole("link", { name: "Your account" })).toHaveAttribute("href", "/account");
+  });
+
+  it("asks you to log in or sign up", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(reply({ email: null })));
+    window.history.pushState({}, "", "/account");
+    render(<App />);
+    const tabs = within(await screen.findByRole("group", { name: "Choose log in or sign up" }));
+    expect(tabs.getByRole("button", { name: "Log In" })).toHaveAttribute("aria-pressed", "true");
+    expect(tabs.getByRole("button", { name: "Sign Up" })).toBeInTheDocument();
+  });
+
+  it("creates an account, then logs out", async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(reply({ email: null }))
+      .mockResolvedValueOnce(reply({ email: "fan@example.com" }))
+      .mockResolvedValueOnce(reply({}));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<Account />);
+    fireEvent.click(await screen.findByRole("button", { name: "Sign Up" }));
+    fill(PHRASE);
+    fireEvent.click(screen.getByRole("button", { name: "Create Account" }));
+    expect(await screen.findByText("fan@example.com")).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenLastCalledWith("/api/account/signup", expect.objectContaining({ method: "POST" }));
+    fireEvent.click(screen.getByRole("button", { name: "Log Out" }));
+    expect(await screen.findByLabelText("Email")).toBeInTheDocument();
+  });
+
+  it("stops a short password before sending it", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(reply({ email: null }));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<Account />);
+    fireEvent.click(await screen.findByRole("button", { name: "Sign Up" }));
+    fill("too short");
+    fireEvent.click(screen.getByRole("button", { name: "Create Account" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("at least 15 characters");
+    expect(fetchMock).toHaveBeenCalledTimes(1); // only the "who am I" check
+  });
+
+  it("shows the server's message when login fails", async () => {
+    vi.stubGlobal("fetch", vi.fn()
+      .mockResolvedValueOnce(reply({ email: null }))
+      .mockResolvedValueOnce(reply({ error: { message: "That email or password isn't right." } }, false)));
+    const { container } = render(<Account />);
+    await screen.findByLabelText("Email");
+    fill(PHRASE);
+    fireEvent.submit(container.querySelector("form")!);
+    expect(await screen.findByText("That email or password isn't right.")).toBeInTheDocument();
+  });
+});

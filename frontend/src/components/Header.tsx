@@ -1,4 +1,5 @@
 import mark from "../assets/mark.svg";
+import AccountLink from "./AccountLink";
 import BagLink from "./BagLink";
 import DesktopNav from "./DesktopNav";
 import HeaderSearch from "./HeaderSearch";
@@ -17,6 +18,7 @@ export default function Header() {
       <DesktopNav />
       <div className="header__right">
         <HeaderSearch />
+        <AccountLink />
         <BagLink />
       </div>
     </header>
