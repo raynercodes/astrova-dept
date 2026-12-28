@@ -40,8 +40,9 @@ export default function App() {
 
   return (
     <>
+      {/* Outside the wrapper below: a sticky bar only follows within its own parent */}
+      <Header />
       <div className={home ? "first-screen" : "page"}>
-        <Header />
         {page}
       </div>
       <Footer />

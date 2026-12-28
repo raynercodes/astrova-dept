@@ -45,8 +45,8 @@ check "backend/tests/test_newsletter.py" - 8d62fbda8e99934f8e6430dc23c12e0dd1656
 check "backend/tests/test_orders.py" - 1c6c6df15f5441e495fd8a0204ba1ba57c964636
 check "backend/tests/test_subscribe.py" - de31447827cb94fd47e805c2cd8e36d71c276837
 check "frontend/package.json" d954fab712ede8786872b99167a378791d02fc42 124c20a32062302493e13c384093eee5e1bb507b
-check "frontend/src/App.test.tsx" bf5fd0b45a624370dd8f1ae71943825f53a7c6e4 a5847570c20dabd0bbeda3701ec7987395286268 9d271f0236870e49c324ea670eb8f81af31ce69c 838d8c95c0d9b3a704f54feeab615af444b6522a
-check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9 0bb9d7b9958d3b153b2d8bc0f562052adfde9395 aab1322d4ab6ae98124a8baf8b844eb905b6f3e2 c2bb07ebfcb63fccdd78862838186e3d772da8fe 84434cb93ea24694a7a7bb8944839463c8862298 105d247d2aced8113bdd5f3ad9046340be047d00 96b1602c447b6c06214b5fe168fa7e9b42b75875 011f23fe9a34af33dbd73ea8878a32b45f40e9e2
+check "frontend/src/App.test.tsx" bf5fd0b45a624370dd8f1ae71943825f53a7c6e4 a5847570c20dabd0bbeda3701ec7987395286268 9d271f0236870e49c324ea670eb8f81af31ce69c 838d8c95c0d9b3a704f54feeab615af444b6522a 24154140e58bb6e9bb6dd257efb50e72ba4376f5
+check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9 0bb9d7b9958d3b153b2d8bc0f562052adfde9395 aab1322d4ab6ae98124a8baf8b844eb905b6f3e2 c2bb07ebfcb63fccdd78862838186e3d772da8fe 84434cb93ea24694a7a7bb8944839463c8862298 105d247d2aced8113bdd5f3ad9046340be047d00 96b1602c447b6c06214b5fe168fa7e9b42b75875 011f23fe9a34af33dbd73ea8878a32b45f40e9e2 181a4495a6e319e8ffb2e5ca63b980b16fe62a35
 check "frontend/src/api/account.ts" - d7bea4a72f42eb6667a6acbe7a0fbea5a8116f0e 84ca1c530308c8f62f25ffdda32a0f302b1a881c
 check "frontend/src/api/admin-email.ts" - 1a92cd3afd982e7f7db01ce88f09a97ec69f405a
 check "frontend/src/api/admin.ts" - 058764c737ea89209239d0885882b820dca60aed a1fab86168ead0d1350087631ebb921f1c3438c9
@@ -122,7 +122,7 @@ check "frontend/src/pages/Shop.test.tsx" - 74c61ec5c93a281ec4176bac6e9af2dba321f
 check "frontend/src/pages/Shop.tsx" - d70118d645098a4ecf8d221ca63c2a501f5d3c07 fb327c4b0d37d413489e54af18fd3d1c7df9c9e2 23d7f28cf358f8061cda569aefdcad9dedd8819e dddb3506d48724beb600194e202c1d8b404e5ea0 acbda9e0e1c60bd8cb1e36c8dbaea7d42c3473ba 89dd69e1cce45708bdc546940f65b8cadf8de81a
 check "frontend/src/pages/adminViews.ts" - ae067ae420719342cda7c292c970babec37fca00 4052b4b994de9cc8cf476089bdf34d717910dc44
 check "frontend/src/preferences.ts" - 1e7cbb3bf01ad20aeac81d40be983e64fc2dd8f9
-check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3 aaa56b19d7a4b70a2fb36ad06240073f2e9a5b9c e9cf6c311eab51202e4abc3c47b448386972a17e 570dc204e9151ff73fe76db7ab95963538056e8b 256d35bc66e772c420124db8f674760b01707496 7ccb4d3e7c2496b9d859b488d842c83c5ebc08f6 b1c25e806445a7ccb8bdd1fa27fdb8fe3471556a 9c867f4015cdba98eea09f9315582529b03f27ec 26b35adc4b61d775914e59e46939cd83bc9110e1 9340f9bfe77d45ba134832be510417b85d251323
+check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3 aaa56b19d7a4b70a2fb36ad06240073f2e9a5b9c e9cf6c311eab51202e4abc3c47b448386972a17e 570dc204e9151ff73fe76db7ab95963538056e8b 256d35bc66e772c420124db8f674760b01707496 7ccb4d3e7c2496b9d859b488d842c83c5ebc08f6 b1c25e806445a7ccb8bdd1fa27fdb8fe3471556a 9c867f4015cdba98eea09f9315582529b03f27ec 26b35adc4b61d775914e59e46939cd83bc9110e1 9340f9bfe77d45ba134832be510417b85d251323 7fd925423d4b11dff2b56d01bfc21cebd85f7120
 check "frontend/vite.config.ts" 48cdfc7240e96a2273065e4d13ffe38f1a759abf a0f195aae042a34c122bd284272bc8f7cfa8a62a
 
 echo '==> Writing files'
@@ -3084,6 +3084,14 @@ describe("App", () => {
     }
   });
 });
+
+describe("Top bar", () => {
+  it("sits outside the page wrapper, so it can follow the whole page", () => {
+    const { container } = render(<App />);
+    const header = container.querySelector("header.header")!;
+    expect(header.parentElement).toBe(container);
+  });
+});
 ASTROVA_EOF
 
 cat > frontend/src/App.tsx <<'ASTROVA_EOF'
@@ -3129,8 +3137,9 @@ export default function App() {
 
   return (
     <>
+      {/* Outside the wrapper below: a sticky bar only follows within its own parent */}
+      <Header />
       <div className={home ? "first-screen" : "page"}>
-        <Header />
         {page}
       </div>
       <Footer />
@@ -16503,6 +16512,7 @@ cat > frontend/src/styles.css <<'ASTROVA_EOF'
   --line: #e4e4e7;
   /* Rule: anything important (order numbers, amounts, emails, policy terms) uses --sans,
      the plain font. --serif is only for page titles and decoration. */
+  --header-height: 76px;
   --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
   --serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
 }
@@ -16522,19 +16532,22 @@ body {
 #root { display: flex; flex-direction: column; min-height: 100svh; background: var(--white); }
 /* Header plus page. The page stretches, so a short one still pushes the footer down. */
 .page, .first-screen { display: flex; flex-direction: column; flex: 1 0 auto; }
-.first-screen { min-height: 100svh; } /* desktop: the hero fills the whole screen */
+/* desktop: the top bar and hero together fill the whole screen */
+.first-screen { min-height: calc(100svh - var(--header-height)); }
+html { scroll-padding-top: var(--header-height); } /* jumps and focus land below the bar */
 
 a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 
 .header {
-  position: relative;
+  position: sticky; /* follows you down the page */
+  top: 0;
   z-index: 15; /* dropdowns sit above the page */
   display: grid;
   grid-template-columns: 1fr auto 1fr; /* the middle stays centred */
   grid-template-areas: "mark nav right";
   align-items: center;
-  min-height: 76px;
+  min-height: var(--header-height);
   padding: 0 32px;
   background: var(--black);
   color: var(--silver);
@@ -16630,7 +16643,7 @@ h1 { width: 100%; }
 
 /* Narrow screens: one column, logo on top and products at the bottom */
 @media (max-width: 900px) {
-  .first-screen { min-height: 90svh; } /* phones: most of the screen */
+  .first-screen { min-height: calc(90svh - var(--header-height)); } /* phones: most of the screen */
   .hero { grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 0; padding: 48px 16px 40px; gap: 8px; overflow: hidden; }
   .hero__galaxy { height: 72px; }
   .hero__galaxy img { top: 50%; width: 110%; height: 90px; transform: translate(-50%, -50%) rotate(-4deg); }
@@ -17168,6 +17181,6 @@ cat <<'ASTROVA_EOF'
   git rm --cached --ignore-unmatch update-astrovadept.sh   # scripts don't belong in the repo
   git add -A
   git status        # check: no .db, .env or .sh files being added
-  git commit -m "Add order history, move login to /signup and widen the footer signup"
+  git commit -m "Keep the top menu bar in view while scrolling"
   git push origin dev
 ASTROVA_EOF

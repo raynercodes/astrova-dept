@@ -19,3 +19,11 @@ describe("App", () => {
     }
   });
 });
+
+describe("Top bar", () => {
+  it("sits outside the page wrapper, so it can follow the whole page", () => {
+    const { container } = render(<App />);
+    const header = container.querySelector("header.header")!;
+    expect(header.parentElement).toBe(container);
+  });
+});
