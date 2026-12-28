@@ -90,6 +90,7 @@ export default function Menu() {
                 </details>
               ))}
               <a className="drawer__link" href="/collections">Collections</a>
+              <a className="drawer__link" href="/about">About</a>
               <details>
                 <summary>Site settings</summary>
                 <ul>

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import About from "./pages/About";
 import Admin from "./pages/Admin";
 import Cart from "./pages/Cart";
 import CheckoutSuccess from "./pages/CheckoutSuccess";
@@ -21,6 +22,7 @@ export default function App() {
   if (path.startsWith("/admin")) return <Admin />;
   const page = path.startsWith("/checkout/success") ? <CheckoutSuccess />
     : path.startsWith("/cart") ? <Cart />
+    : path === "/about" || path === "/about/" ? <About />
     : path.startsWith("/product/") ? <ProductPage />
     : /^\/(shop|collections)(\/|$)/.test(path) ? <Shop />
     : <Hero />;

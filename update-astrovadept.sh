@@ -37,7 +37,7 @@ check "backend/tests/test_checkout.py" - 568781597f06762302f125cd0a312b0b3073081
 check "backend/tests/test_subscribe.py" - de31447827cb94fd47e805c2cd8e36d71c276837
 check "frontend/package.json" d954fab712ede8786872b99167a378791d02fc42 124c20a32062302493e13c384093eee5e1bb507b
 check "frontend/src/App.test.tsx" bf5fd0b45a624370dd8f1ae71943825f53a7c6e4 a5847570c20dabd0bbeda3701ec7987395286268 9d271f0236870e49c324ea670eb8f81af31ce69c 838d8c95c0d9b3a704f54feeab615af444b6522a
-check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9 0bb9d7b9958d3b153b2d8bc0f562052adfde9395 aab1322d4ab6ae98124a8baf8b844eb905b6f3e2
+check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9 0bb9d7b9958d3b153b2d8bc0f562052adfde9395 aab1322d4ab6ae98124a8baf8b844eb905b6f3e2 c2bb07ebfcb63fccdd78862838186e3d772da8fe
 check "frontend/src/api/admin.ts" - 058764c737ea89209239d0885882b820dca60aed a1fab86168ead0d1350087631ebb921f1c3438c9
 check "frontend/src/api/checkout.test.ts" - 4dda5f4e22c41cccf73d536d1f1019d7e5bdf515
 check "frontend/src/api/products.ts" - 8361a98fbd2700c6397310dea5afb45240b28ef5 867b5a76ce74840a47b607d27fd6ba3d373be2d1 e4db4179e0ba79050a971f07c171f10a01c47042 0c0e79e6cea20fff8e52b11a0f5407caa80e7cfd
@@ -65,7 +65,7 @@ check "frontend/src/components/Header.tsx" - 3aaad1c0a6d414566fa39a9121fd16ec690
 check "frontend/src/components/HeaderSearch.tsx" - 06727182e55e5f7e8040a3c10efb2273d5fd744e 21644b1e03ebba08d45fb6905d298d37ae56f39f
 check "frontend/src/components/Hero.tsx" - 5a919e4c6f7f4488a3b0cc99790c32a920057b50 2cea39a785f39d796a1466cbe4e945c504f1facb 56014f123aa67a8edb2bd00a63f393d05a9c370b ff1ea9166eb1c8e5449caec9b3f54e36d026fa15
 check "frontend/src/components/Menu.test.tsx" - b027a41922590a41ceb51bd18116650d16dd0cd7 f7a1e593541e74a5900b662d4152abd28d44c992 9eeb77dc3cbbf98fe47139b309b1b429b2fcb6e6 ff4d602bf8fe76869c97d17c345bec0ac95088c4
-check "frontend/src/components/Menu.tsx" - 310121a4bf62e16279f91db82998b0da1c96727f 60bce27685ec5224d71fb5b8c353cef0d1ce70d1 6c61f16aac19a7f3d51f24b86580aefc6f7f1b07 3ea33697e770ace1f219e5e33f729b1bf6b6091c
+check "frontend/src/components/Menu.tsx" - 310121a4bf62e16279f91db82998b0da1c96727f 60bce27685ec5224d71fb5b8c353cef0d1ce70d1 6c61f16aac19a7f3d51f24b86580aefc6f7f1b07 3ea33697e770ace1f219e5e33f729b1bf6b6091c 4bfa624dc5006c02f13fca77ca04f60f48a4f60c
 check "frontend/src/components/PhotoPicker.tsx" - 444f68f7e79c5b1ddd0da7b718055e8a4ff88a1b 34e1b934ae09b1fa7f7223c0c3a51276a6f2349a
 check "frontend/src/components/ProductPreview.tsx" - fee82cfc30862510acb818f7951cd0dee8ce9d61 63dbc7a46d7228ae4e285f5bfe38533dfb6f5e43 845f06c8be44d40701c6f1d16bc976d4cba5b55b
 check "frontend/src/components/SearchForm.tsx" - c41af8ce89448b2d0761d74ba46a38863033860f 6e36bc4ca9593f3b84543ca79559b925bc786322
@@ -75,7 +75,9 @@ check "frontend/src/components/SignupForm.tsx" - 0f6b7671a04ecd60894f3f50c275b37
 check "frontend/src/components/usePhotos.ts" - 941a05680d56e1b5505a2887f213f9f671983c9e 3340b0b908b91bcc842bf98e613d4cde4b1bce28
 check "frontend/src/components/useReveal.ts" - 5c37c9aa80d23edcdf347b40e9004c979c1ae6fa
 check "frontend/src/main.tsx" 6ec251fa6dc856480c31d4a8950c462083bef13d 6ad207861911c5a7d2ca6024adce1f4525ff81ee
-check "frontend/src/navigation.ts" - eaba515f0c70e4ec0cd82cb274a97cef08ac9aab 1c9e3a0e4070977e17eda50ab570d0acebb7ce15
+check "frontend/src/navigation.ts" - eaba515f0c70e4ec0cd82cb274a97cef08ac9aab 1c9e3a0e4070977e17eda50ab570d0acebb7ce15 6566e85c102a6eeed692351bc6e997201eec0e68
+check "frontend/src/pages/About.test.tsx" - d39e5fe62bb11709e6f80e3a94c2ab7992d74b78
+check "frontend/src/pages/About.tsx" - 6b84cde002cbdbb9e78cc894c58b4e1674ac6e9b
 check "frontend/src/pages/Admin.test.tsx" - 339c31fdf1ce6b46b19aa356d87e2d92fb92db91 237c244ec818ce9cb59ba48b08a44e3a8244a3a9 31bb4f23c47c1f7e408f54e3e93804fb12069d21
 check "frontend/src/pages/Admin.tsx" - 1dd8a02c05f9b91210e5c86ff8ad3922d194a105 93f000889974c2dabb61fec7ee2080711ba56174 a869448b0bbc96b02ceb1402bea5a74e866d09bf
 check "frontend/src/pages/Cart.test.tsx" - 0154660e9731e669212b67563ed252bd934dc418 76c07f387dbe1de5dac936edfd99e115cd79ff0b
@@ -95,7 +97,7 @@ check "frontend/src/pages/Shop.test.tsx" - 74c61ec5c93a281ec4176bac6e9af2dba321f
 check "frontend/src/pages/Shop.tsx" - d70118d645098a4ecf8d221ca63c2a501f5d3c07 fb327c4b0d37d413489e54af18fd3d1c7df9c9e2 23d7f28cf358f8061cda569aefdcad9dedd8819e dddb3506d48724beb600194e202c1d8b404e5ea0 acbda9e0e1c60bd8cb1e36c8dbaea7d42c3473ba 89dd69e1cce45708bdc546940f65b8cadf8de81a
 check "frontend/src/pages/adminViews.ts" - ae067ae420719342cda7c292c970babec37fca00
 check "frontend/src/preferences.ts" - 1e7cbb3bf01ad20aeac81d40be983e64fc2dd8f9
-check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3 aaa56b19d7a4b70a2fb36ad06240073f2e9a5b9c e9cf6c311eab51202e4abc3c47b448386972a17e
+check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3 aaa56b19d7a4b70a2fb36ad06240073f2e9a5b9c e9cf6c311eab51202e4abc3c47b448386972a17e 570dc204e9151ff73fe76db7ab95963538056e8b
 check "frontend/vite.config.ts" 48cdfc7240e96a2273065e4d13ffe38f1a759abf a0f195aae042a34c122bd284272bc8f7cfa8a62a
 
 echo '==> Writing files'
@@ -1734,6 +1736,7 @@ import { useEffect } from "react";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import About from "./pages/About";
 import Admin from "./pages/Admin";
 import Cart from "./pages/Cart";
 import CheckoutSuccess from "./pages/CheckoutSuccess";
@@ -1753,6 +1756,7 @@ export default function App() {
   if (path.startsWith("/admin")) return <Admin />;
   const page = path.startsWith("/checkout/success") ? <CheckoutSuccess />
     : path.startsWith("/cart") ? <Cart />
+    : path === "/about" || path === "/about/" ? <About />
     : path.startsWith("/product/") ? <ProductPage />
     : /^\/(shop|collections)(\/|$)/.test(path) ? <Shop />
     : <Hero />;
@@ -12024,6 +12028,7 @@ export default function Menu() {
                 </details>
               ))}
               <a className="drawer__link" href="/collections">Collections</a>
+              <a className="drawer__link" href="/about">About</a>
               <details>
                 <summary>Site settings</summary>
                 <ul>
@@ -12479,13 +12484,63 @@ export const CATEGORIES = [
 
 export type CategorySlug = (typeof CATEGORIES)[number]["slug"];
 
-// Header and footer links. About and Vision don't have pages yet.
+// Header and footer links. Vision doesn't have a page yet.
 export const NAV_LINKS = [
   { label: "Shop", href: "/shop" },
   { label: "Collections", href: "/collections" },
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/about" },
   { label: "Vision", href: "/#vision" },
 ] as const;
+ASTROVA_EOF
+
+cat > frontend/src/pages/About.test.tsx <<'ASTROVA_EOF'
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import App from "../App";
+
+afterEach(() => {
+  cleanup();
+  window.history.pushState({}, "", "/");
+});
+
+describe("About page", () => {
+  it("opens at /about with the story and the tagline", () => {
+    window.history.pushState({}, "", "/about");
+    render(<App />);
+    expect(screen.getByRole("heading", { name: "About ASTROVA" })).toBeInTheDocument();
+    expect(screen.getByText(/near-death experiences \(NDEs\)/)).toBeInTheDocument();
+    expect(screen.getByText("See beyond reality.")).toBeInTheDocument();
+  });
+
+  it("is linked from the footer, not the desktop top bar", () => {
+    render(<App />);
+    expect(screen.getByRole("link", { name: "About" })).toHaveAttribute("href", "/about");
+    expect(within(screen.getByRole("navigation", { name: "Main" })).queryByText("About")).not.toBeInTheDocument();
+  });
+});
+ASTROVA_EOF
+
+cat > frontend/src/pages/About.tsx <<'ASTROVA_EOF'
+/** The brand story. It's plain text on purpose: edit the sentences here to change the page. */
+export default function About() {
+  return (
+    <main className="about">
+      <h1 className="about__title">About ASTROVA</h1>
+      <p>
+        ASTROVA is the artistic expression of near-death experiences (NDEs) and the ideas surrounding them. What began as
+        a fascination with these experiences grew into something more, a way to explore consciousness, the soul,
+        existence, and what may lie beyond what we know.
+      </p>
+      <p>
+        The artwork behind ASTROVA is shaped by these experiences and the different perspectives they bring to our
+        understanding of reality. Through art and fashion, the goal is to bring these ideas to life and give people
+        something they can see, feel, and interpret in their own way.
+      </p>
+      <p className="about__wish">We hope every day you're able to feel GOD's LOVE and see what we see.</p>
+      <p className="about__tagline">See beyond reality.</p>
+    </main>
+  );
+}
 ASTROVA_EOF
 
 cat > frontend/src/pages/Admin.test.tsx <<'ASTROVA_EOF'
@@ -14370,6 +14425,8 @@ h1 { width: 100%; }
 .drawer__panel nav > :nth-child(2) { animation-delay: 0.035s; }
 .drawer__panel nav > :nth-child(3) { animation-delay: 0.05s; }
 .drawer__panel nav > :nth-child(4) { animation-delay: 0.065s; }
+.drawer__panel nav > :nth-child(5) { animation-delay: 0.08s; }
+.drawer__panel nav > :nth-child(6) { animation-delay: 0.095s; }
 .drawer--closing .drawer__panel { animation: slide-out 0.12s ease-in both; }
 .drawer--closing .drawer__backdrop { animation: fade-out 0.12s ease both; }
 .drawer--closing { pointer-events: none; } /* the page is tappable again at once */
@@ -14508,6 +14565,14 @@ label.photos__add { position: relative; display: grid; place-content: center; ju
 .menu-search__go:active { transform: scale(0.9); }
 .menu-search button:focus-visible { outline: 2px solid var(--white); outline-offset: 1px; }
 
+/* ---------- About page ---------- */
+.about { flex: 1; width: min(680px, 100%); margin: 0 auto; padding: 72px 24px 88px; text-align: center; }
+.about__title { margin-bottom: 40px; font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 4vw, 40px); letter-spacing: 0.14em; text-transform: uppercase; }
+.about p { margin-bottom: 24px; font-size: 17px; line-height: 1.9; }
+.about .about__wish { text-wrap: balance; margin-top: 48px; font-family: var(--serif); font-size: 23px; line-height: 1.6; }
+.about .about__tagline { margin: 40px 0 0; font-family: var(--serif); font-size: clamp(15px, 1.8vw, 20px); letter-spacing: 0.35em; text-transform: uppercase; }
+@media (max-width: 800px) { .about { padding: 48px 22px 64px; } .about p { font-size: 16px; } }
+
 /* ---------- Footer reveal on scroll ---------- */
 .footer { transition: opacity 0.7s ease, transform 0.7s ease; }
 .footer--waiting { opacity: 0; transform: translateY(48px); }
@@ -14561,6 +14626,6 @@ cat <<'ASTROVA_EOF'
   git rm --cached --ignore-unmatch update-astrovadept.sh   # scripts don't belong in the repo
   git add -A
   git status        # check: no .db, .env or .sh files being added
-  git commit -m "Add a custom search to the mobile menu and make the menu open and close faster"
+  git commit -m "Add an About page"
   git push origin dev
 ASTROVA_EOF

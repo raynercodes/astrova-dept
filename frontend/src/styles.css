@@ -313,6 +313,8 @@ h1 { width: 100%; }
 .drawer__panel nav > :nth-child(2) { animation-delay: 0.035s; }
 .drawer__panel nav > :nth-child(3) { animation-delay: 0.05s; }
 .drawer__panel nav > :nth-child(4) { animation-delay: 0.065s; }
+.drawer__panel nav > :nth-child(5) { animation-delay: 0.08s; }
+.drawer__panel nav > :nth-child(6) { animation-delay: 0.095s; }
 .drawer--closing .drawer__panel { animation: slide-out 0.12s ease-in both; }
 .drawer--closing .drawer__backdrop { animation: fade-out 0.12s ease both; }
 .drawer--closing { pointer-events: none; } /* the page is tappable again at once */
@@ -450,6 +452,14 @@ label.photos__add { position: relative; display: grid; place-content: center; ju
 .menu-search__go { width: 42px; height: 42px; background: var(--silver); color: var(--black); transition: transform 0.12s; }
 .menu-search__go:active { transform: scale(0.9); }
 .menu-search button:focus-visible { outline: 2px solid var(--white); outline-offset: 1px; }
+
+/* ---------- About page ---------- */
+.about { flex: 1; width: min(680px, 100%); margin: 0 auto; padding: 72px 24px 88px; text-align: center; }
+.about__title { margin-bottom: 40px; font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 4vw, 40px); letter-spacing: 0.14em; text-transform: uppercase; }
+.about p { margin-bottom: 24px; font-size: 17px; line-height: 1.9; }
+.about .about__wish { text-wrap: balance; margin-top: 48px; font-family: var(--serif); font-size: 23px; line-height: 1.6; }
+.about .about__tagline { margin: 40px 0 0; font-family: var(--serif); font-size: clamp(15px, 1.8vw, 20px); letter-spacing: 0.35em; text-transform: uppercase; }
+@media (max-width: 800px) { .about { padding: 48px 22px 64px; } .about p { font-size: 16px; } }
 
 /* ---------- Footer reveal on scroll ---------- */
 .footer { transition: opacity 0.7s ease, transform 0.7s ease; }
