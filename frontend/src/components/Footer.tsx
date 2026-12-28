@@ -41,6 +41,15 @@ export default function Footer() {
           </ul>
         </nav>
 
+        <nav aria-label="Customer Services">
+          <h2 className="footer__title footer__title--services">Customer Services</h2>
+          <ul className="footer__links">
+            <li>
+              <a href="/returns">Return &amp; Refund Policy</a>
+            </li>
+          </ul>
+        </nav>
+
         <div>
           <h2 className="footer__title">ASTROVA's Socials</h2>
           <ul className="footer__links">

@@ -7,6 +7,7 @@ import Admin from "./pages/Admin";
 import Cart from "./pages/Cart";
 import CheckoutSuccess from "./pages/CheckoutSuccess";
 import ProductPage from "./pages/ProductPage";
+import Returns from "./pages/Returns";
 import Shop from "./pages/Shop";
 import { useAnimations } from "./preferences";
 
@@ -23,6 +24,7 @@ export default function App() {
   const page = path.startsWith("/checkout/success") ? <CheckoutSuccess />
     : path.startsWith("/cart") ? <Cart />
     : path === "/about" || path === "/about/" ? <About />
+    : path === "/returns" || path === "/returns/" ? <Returns />
     : path.startsWith("/product/") ? <ProductPage />
     : /^\/(shop|collections)(\/|$)/.test(path) ? <Shop />
     : <Hero />;

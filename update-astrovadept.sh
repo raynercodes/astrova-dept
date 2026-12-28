@@ -42,7 +42,7 @@ check "backend/tests/test_newsletter.py" - 8d62fbda8e99934f8e6430dc23c12e0dd1656
 check "backend/tests/test_subscribe.py" - de31447827cb94fd47e805c2cd8e36d71c276837
 check "frontend/package.json" d954fab712ede8786872b99167a378791d02fc42 124c20a32062302493e13c384093eee5e1bb507b
 check "frontend/src/App.test.tsx" bf5fd0b45a624370dd8f1ae71943825f53a7c6e4 a5847570c20dabd0bbeda3701ec7987395286268 9d271f0236870e49c324ea670eb8f81af31ce69c 838d8c95c0d9b3a704f54feeab615af444b6522a
-check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9 0bb9d7b9958d3b153b2d8bc0f562052adfde9395 aab1322d4ab6ae98124a8baf8b844eb905b6f3e2 c2bb07ebfcb63fccdd78862838186e3d772da8fe
+check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9 0bb9d7b9958d3b153b2d8bc0f562052adfde9395 aab1322d4ab6ae98124a8baf8b844eb905b6f3e2 c2bb07ebfcb63fccdd78862838186e3d772da8fe 84434cb93ea24694a7a7bb8944839463c8862298
 check "frontend/src/api/admin-email.ts" - 1a92cd3afd982e7f7db01ce88f09a97ec69f405a
 check "frontend/src/api/admin.ts" - 058764c737ea89209239d0885882b820dca60aed a1fab86168ead0d1350087631ebb921f1c3438c9
 check "frontend/src/api/checkout.test.ts" - 4dda5f4e22c41cccf73d536d1f1019d7e5bdf515
@@ -66,7 +66,7 @@ check "frontend/src/components/BagLink.tsx" - 94d08e278218e5b42cc3761c9cbf1c964f
 check "frontend/src/components/ColorField.tsx" - 25c255802b894df213bfb2f12c7c2cc7bafb578d
 check "frontend/src/components/DesktopNav.tsx" - ad3201e3ba9f8c4ac90ca332268e1e5d39fa8bab
 check "frontend/src/components/Footer.test.tsx" - 58b0a65fd5ff9edf37021b8fe440c634f818a350 7d763de4fad1959b8cc13c5be2c9fb5e90b7a4ba c6a3daf7b66ceb5788c6e892fa92a923574b84a5 532a11d0bdeb6a85f7d1c1b7f344c2860b315712 ec06ca8de8eaaee9398b667105be05e0c0be4d63
-check "frontend/src/components/Footer.tsx" - 759d675c8b52086498ce7d4307d3d76d24e2fb4e 2d9a8fbb285602307017045a75cceb3b3c4270bc 8f6c8ff92b3a131631b4f19cc96e2fe189079578 31c1a5084ace7d8f978585a7c04b230eae94f054 9ee2b81729e394ac1bac1860ebe3c8b105eca1d0 023cdf9827e334b719f42b7bdd5843d1167ce62f 0e75f5ba4436f36d70a671e3a882195aa769df43
+check "frontend/src/components/Footer.tsx" - 759d675c8b52086498ce7d4307d3d76d24e2fb4e 2d9a8fbb285602307017045a75cceb3b3c4270bc 8f6c8ff92b3a131631b4f19cc96e2fe189079578 31c1a5084ace7d8f978585a7c04b230eae94f054 9ee2b81729e394ac1bac1860ebe3c8b105eca1d0 023cdf9827e334b719f42b7bdd5843d1167ce62f 0e75f5ba4436f36d70a671e3a882195aa769df43 d825ac41e570d5a8a27e31ab6f4a37ae739bf488
 check "frontend/src/components/Header.test.tsx" - 3f447a5133fa0483ce938aaa35f92118bc93623d
 check "frontend/src/components/Header.tsx" - 3aaad1c0a6d414566fa39a9121fd16ec69005c65 633d4a8b0441060bde4bc9cb9a4526f0408e0b9c
 check "frontend/src/components/HeaderSearch.tsx" - 06727182e55e5f7e8040a3c10efb2273d5fd744e 21644b1e03ebba08d45fb6905d298d37ae56f39f
@@ -102,13 +102,15 @@ check "frontend/src/pages/ManageCatalog.test.tsx" - 7180e335a7594b366b2b7593d780
 check "frontend/src/pages/ManageCatalog.tsx" - 7d400fc1fccca4533dd76bb974b82d1832d53440 9597544acdfd41a8d750488c46ce6564e852039b d2d6b4635912be075ec60b215de7714b46d49636 0f6c1003e9ca1fde8ba6d4863975400e742084d3
 check "frontend/src/pages/ProductPage.test.tsx" - 6e475e51d438b4a54bbfaf18d9dfe11c0d81d9d3 942c9ed23bfc50a0012db38b3aee75ca9fceb8ef
 check "frontend/src/pages/ProductPage.tsx" - ddeb6566aae96f85abf07113f235c9526a24d742 123c32c0b5b1f4e6e6cd022bf95ef9ab7e8b1d77
+check "frontend/src/pages/Returns.test.tsx" - 0f44c648904cb3787d64fff18e4e8630d6fcc932
+check "frontend/src/pages/Returns.tsx" - 8175506503bdd552c6b044ed03f2e800b9330369
 check "frontend/src/pages/SavedPhotos.test.tsx" - 2e96d86d78a2c9cacdf5eb1780f87f32c5bcfff5
 check "frontend/src/pages/SavedPhotos.tsx" - edb88f09a3949bc63ca7ecd0005a901745a945de
 check "frontend/src/pages/Shop.test.tsx" - 74c61ec5c93a281ec4176bac6e9af2dba321fb3d 928455da214d5af92b8f879d72bd971cfe355cac 76cbc1a067194c50d8f4f294330e19cc31055f67 4e4551ff91fc16fc8ba42ffc055193edc39a28f9 239519d0c312adf6a1a5fb2b59343c2da37a630b 8ea97ce777a7063d8a90b5d6bccea3a68237e312
 check "frontend/src/pages/Shop.tsx" - d70118d645098a4ecf8d221ca63c2a501f5d3c07 fb327c4b0d37d413489e54af18fd3d1c7df9c9e2 23d7f28cf358f8061cda569aefdcad9dedd8819e dddb3506d48724beb600194e202c1d8b404e5ea0 acbda9e0e1c60bd8cb1e36c8dbaea7d42c3473ba 89dd69e1cce45708bdc546940f65b8cadf8de81a
 check "frontend/src/pages/adminViews.ts" - ae067ae420719342cda7c292c970babec37fca00 4052b4b994de9cc8cf476089bdf34d717910dc44
 check "frontend/src/preferences.ts" - 1e7cbb3bf01ad20aeac81d40be983e64fc2dd8f9
-check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3 aaa56b19d7a4b70a2fb36ad06240073f2e9a5b9c e9cf6c311eab51202e4abc3c47b448386972a17e 570dc204e9151ff73fe76db7ab95963538056e8b 256d35bc66e772c420124db8f674760b01707496
+check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3 aaa56b19d7a4b70a2fb36ad06240073f2e9a5b9c e9cf6c311eab51202e4abc3c47b448386972a17e 570dc204e9151ff73fe76db7ab95963538056e8b 256d35bc66e772c420124db8f674760b01707496 7ccb4d3e7c2496b9d859b488d842c83c5ebc08f6
 check "frontend/vite.config.ts" 48cdfc7240e96a2273065e4d13ffe38f1a759abf a0f195aae042a34c122bd284272bc8f7cfa8a62a
 
 echo '==> Writing files'
@@ -2397,6 +2399,7 @@ import Admin from "./pages/Admin";
 import Cart from "./pages/Cart";
 import CheckoutSuccess from "./pages/CheckoutSuccess";
 import ProductPage from "./pages/ProductPage";
+import Returns from "./pages/Returns";
 import Shop from "./pages/Shop";
 import { useAnimations } from "./preferences";
 
@@ -2413,6 +2416,7 @@ export default function App() {
   const page = path.startsWith("/checkout/success") ? <CheckoutSuccess />
     : path.startsWith("/cart") ? <Cart />
     : path === "/about" || path === "/about/" ? <About />
+    : path === "/returns" || path === "/returns/" ? <Returns />
     : path.startsWith("/product/") ? <ProductPage />
     : /^\/(shop|collections)(\/|$)/.test(path) ? <Shop />
     : <Hero />;
@@ -12437,6 +12441,15 @@ export default function Footer() {
           </ul>
         </nav>
 
+        <nav aria-label="Customer Services">
+          <h2 className="footer__title footer__title--services">Customer Services</h2>
+          <ul className="footer__links">
+            <li>
+              <a href="/returns">Return &amp; Refund Policy</a>
+            </li>
+          </ul>
+        </nav>
+
         <div>
           <h2 className="footer__title">ASTROVA's Socials</h2>
           <ul className="footer__links">
@@ -14872,6 +14885,126 @@ export default function ProductPage() {
 }
 ASTROVA_EOF
 
+cat > frontend/src/pages/Returns.test.tsx <<'ASTROVA_EOF'
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import App from "../App";
+
+afterEach(() => {
+  cleanup();
+  window.history.pushState({}, "", "/");
+});
+
+describe("Return & Refund Policy", () => {
+  it("is linked in the footer under Customer Services", () => {
+    render(<App />);
+    expect(screen.getByRole("heading", { name: "Customer Services" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Return & Refund Policy" })).toHaveAttribute("href", "/returns");
+  });
+
+  it("opens at /returns with every term and a real email address", () => {
+    window.history.pushState({}, "", "/returns");
+    render(<App />);
+    const page = screen.getByRole("main").textContent!;
+    for (const term of ["14 days of delivery", "7 days of delivery", "5–10 business days", "non-refundable",
+      "Unauthorized returns may not be accepted", "subject to product availability"]) {
+      expect(page).toContain(term);
+    }
+    expect(page).not.toContain("[");
+    expect(page).not.toContain("Final Sale");
+    for (const link of screen.getAllByRole("link", { name: "support@astrovadept.com" })) {
+      expect(link).toHaveAttribute("href", "mailto:support@astrovadept.com");
+    }
+  });
+});
+ASTROVA_EOF
+
+cat > frontend/src/pages/Returns.tsx <<'ASTROVA_EOF'
+/** The return and refund policy. The terms live here: edit the sentences to change them. */
+const SUPPORT_EMAIL = "support@astrovadept.com";
+
+const Email = () => <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>;
+
+// The deadlines people look for first. They repeat what the sections below say.
+const IN_SHORT = [
+  "You have 14 days from delivery to request a return.",
+  "You have 7 days from delivery to report a damaged or wrong item.",
+  "Approved refunds are issued within 5–10 business days.",
+];
+
+export default function Returns() {
+  return (
+    <main className="policy">
+      <h1 className="policy__title">Return &amp; Refund Policy</h1>
+      <p className="policy__lead">
+        At ASTROVA, we want you to be satisfied with your purchase. If something isn't right, we're here to help.
+      </p>
+
+      <ul className="policy__short">
+        {IN_SHORT.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+
+      <ol className="policy__sections">
+        <li>
+          <h2>Return Eligibility</h2>
+          <p>We accept return requests within <strong>14 days of delivery</strong>. To qualify, items must:</p>
+          <ul>
+            <li>Be unworn, unwashed, and unused</li>
+            <li>Be in their original condition</li>
+            <li>Have all original tags and labels attached</li>
+            <li>Be free of stains, odors, damage, or signs of wear</li>
+          </ul>
+          <p>Items that do not meet these requirements may be refused.</p>
+        </li>
+        <li>
+          <h2>Starting a Return</h2>
+          <p>Email <Email /> with your order number and the reason for your return.</p>
+          <p>
+            Please wait for approval before shipping anything back. Unauthorized returns may not be accepted.
+          </p>
+        </li>
+        <li>
+          <h2>Refunds</h2>
+          <p>
+            Once we've received and inspected your return, we'll email you to say whether your refund is approved.
+          </p>
+          <p>
+            Approved refunds are issued to your original payment method within <strong>5–10 business days</strong>.
+            Processing times may vary depending on your financial institution.
+          </p>
+          <p>Original shipping charges are non-refundable unless the return is due to an error on our part.</p>
+        </li>
+        <li>
+          <h2>Damaged or Incorrect Items</h2>
+          <p>
+            If your order arrives damaged, defective, or incorrect, contact us within <strong>7 days of delivery</strong>.
+            Include your order number and clear photographs of the issue. We'll review your request and arrange an
+            appropriate replacement or refund.
+          </p>
+          <p>ASTROVA covers applicable return shipping costs for verified damaged, defective, or incorrectly shipped items.</p>
+        </li>
+        <li>
+          <h2>Exchanges</h2>
+          <p>Exchanges are subject to product availability.</p>
+          <p>
+            Need a different size? Contact us within the <strong>14-day return window</strong>. Items must meet the same
+            return eligibility requirements.
+          </p>
+        </li>
+      </ol>
+
+      <section className="policy__contact">
+        <h2>Contact Us</h2>
+        <p>For questions about returns or refunds:</p>
+        <p><Email /></p>
+      </section>
+    </main>
+  );
+}
+ASTROVA_EOF
+
 cat > frontend/src/pages/SavedPhotos.test.tsx <<'ASTROVA_EOF'
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -15400,7 +15533,7 @@ h1 { width: 100%; }
 .footer { border-top: 1px solid var(--line); padding: 64px 32px 28px; }
 .footer__grid {
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr 1fr 1.6fr;
+  grid-template-columns: 1.25fr 0.6fr 1fr 0.9fr 1.45fr;
   gap: 48px;
   max-width: 1200px;
   margin: 0 auto;
@@ -15443,7 +15576,7 @@ h1 { width: 100%; }
 .signup__status { min-height: 22px; margin-top: 10px; font-size: 14px; }
 .signup__fine { color: var(--muted); font-size: 13px; }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .footer__grid { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
   .footer__about, .signup { grid-column: 1 / -1; }
 }
@@ -15476,6 +15609,7 @@ h1 { width: 100%; }
 /* Very narrow phones: keep "ASTROVA's Socials" on one line */
 @media (max-width: 360px) {
   .footer h2 { font-size: 15px; letter-spacing: 0; white-space: nowrap; }
+  .footer h2.footer__title--services { white-space: normal; } /* too long for one line here */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -15738,6 +15872,27 @@ label.photos__add { position: relative; display: grid; place-content: center; ju
 @media (max-width: 800px) { .admin__body { padding: 0 14px 20px; } }
 .hero-choice__save { display: block; margin-top: 20px; }
 
+/* ---------- Return & Refund Policy ---------- */
+.policy { flex: 1; width: min(760px, 100%); margin: 0 auto; padding: 72px 24px 88px; }
+.policy h1, .policy h2 { font-family: var(--serif); font-weight: 400; text-transform: uppercase; }
+.policy__title { font-size: clamp(27px, 4vw, 40px); letter-spacing: 0.12em; text-align: center; text-wrap: balance; }
+.policy__lead { margin: 18px auto 40px; max-width: 520px; text-align: center; line-height: 1.8; color: var(--muted); }
+.policy a { text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.policy__short { margin: 0 0 40px; list-style: none; line-height: 1.9; text-align: center; }
+.policy__sections { list-style: none; counter-reset: section; }
+.policy__sections > li { counter-increment: section; padding: 32px 0; border-top: 1px solid var(--line); line-height: 1.85; }
+.policy__sections h2 { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; font-size: 21px; letter-spacing: 0.14em; }
+.policy__sections h2::before { content: counter(section, decimal-leading-zero); color: var(--muted); font-size: 15px; letter-spacing: 0.08em; }
+.policy__sections p + p, .policy__sections ul + p { margin-top: 12px; }
+.policy__sections ul { margin: 12px 0; list-style: none; }
+.policy__sections ul li { position: relative; padding-left: 26px; }
+.policy__sections ul li::before { content: "✦"; position: absolute; left: 2px; font-size: 12px; }
+.policy__contact { margin-top: 16px; padding: 32px 20px; border: 1px solid var(--line); border-radius: 12px; text-align: center; line-height: 1.9; }
+.policy__contact h2 { margin-bottom: 8px; font-size: 21px; letter-spacing: 0.14em; }
+@media (max-width: 800px) {
+  .policy { padding: 48px 20px 64px; }
+}
+
 /* ---------- Footer reveal on scroll ---------- */
 .footer { transition: opacity 0.7s ease, transform 0.7s ease; }
 .footer--waiting { opacity: 0; transform: translateY(48px); }
@@ -15848,6 +16003,6 @@ cat <<'ASTROVA_EOF'
   git rm --cached --ignore-unmatch update-astrovadept.sh   # scripts don't belong in the repo
   git add -A
   git status        # check: no .db, .env or .sh files being added
-  git commit -m "Add email list and hero editor, brand the admin panel, and update About and mobile top"
+  git commit -m "Add a Return and Refund Policy page under Customer Services in the footer"
   git push origin dev
 ASTROVA_EOF
