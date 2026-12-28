@@ -3,6 +3,8 @@ export const ADMIN_VIEWS = [
   { id: "metrics", label: "Metrics" },
   { id: "catalog", label: "Manage Catalog" },
   { id: "inventory", label: "Edit Catalog and Inventory" },
+  { id: "hero", label: "Hero" },
+  { id: "emails", label: "Email List" },
 ] as const;
 
 export type AdminView = (typeof ADMIN_VIEWS)[number]["id"];

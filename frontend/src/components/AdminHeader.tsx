@@ -22,7 +22,7 @@ export default function AdminHeader({ signedIn, view, onSearch }: Props) {
             <span /><span /><span />
           </summary>
           <div className="admin-menu__panel">
-            <SearchForm onSearch={(query) => { close(); onSearch(query); }} />
+            <SearchForm variant="menu" onSearch={(query) => { close(); onSearch(query); }} />
             <nav aria-label="Admin">
               <ul>
                 {ADMIN_VIEWS.map(({ id, label }) => (

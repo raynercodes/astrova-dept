@@ -16,30 +16,37 @@ check() { # path, then each acceptable version ("-" means the file doesn't exist
   for ok in "$@"; do [ "$now" = "$ok" ] && return 0; done
   fail "$path has changes I haven't seen. Send it to Claude; nothing was modified."
 }
-check ".gitignore" e4998174a0ed4ec200a30370fc079fd28da47011 13c7e4c80404058149dda6eff0bad9258fc9cbc1 cf0868811727f5414f75c7506ae1b41208f08ba0
-check "backend/README.md" ce5770cef55d281f7c8cb7a5e75a1946924140b8 12fdea94f60b455f6275035f1226b0becb5df7ba 6005e0e1236e2442435edf35e2a8bdc18ecb6df1 0324a3ac09c6c57399ffc1a489966c0e766056d0 ab0e8614614651a5bcb810efde0936ce1b3c7114 4d0c39e16a66b5f7698bb32cdbbdc4dcbca895a7 5dd73f358189c90c713558325d411cb7bf7b015c
+check ".gitignore" e4998174a0ed4ec200a30370fc079fd28da47011 13c7e4c80404058149dda6eff0bad9258fc9cbc1 cf0868811727f5414f75c7506ae1b41208f08ba0 b9204b5fee95566730ca6193ea5070b758e97af7
+check "backend/README.md" ce5770cef55d281f7c8cb7a5e75a1946924140b8 12fdea94f60b455f6275035f1226b0becb5df7ba 6005e0e1236e2442435edf35e2a8bdc18ecb6df1 0324a3ac09c6c57399ffc1a489966c0e766056d0 ab0e8614614651a5bcb810efde0936ce1b3c7114 4d0c39e16a66b5f7698bb32cdbbdc4dcbca895a7 5dd73f358189c90c713558325d411cb7bf7b015c 7d12956b1c0fbd0bd16cdcd2787cea708c2d2585
 check "backend/app/catalog.py" - 79d5c9381b4e6fe3a24aad91f691661a8cf8ad54 37958ae1771ac3f1a72b9f86ea309ebdf08d6336 12264a9403db6639e001b0b664f0e8dd9e7c660a aa5f2535f82bfa6858a2836974a4d8e7d4fae2d9
 check "backend/app/checkout.py" - fa24dcd23f2dc1a415471ea4acf7772affeceebc 12f63149c0627a80446c9d007f948e1ef67e5d89
-check "backend/app/config.py" 1ab57551e479092745083bf3634ab0a67d40e560 ca2d462606b13e21dae183c5edf949475f614886 e3bd7256efd065be2976dc512f847db94bd7ec58 3ad26c87c80ee47ade4ec2b610aa7c1c7d8fba1f c8ad62f3ff556b436cf0a52614c5d3c37a2a477d
+check "backend/app/config.py" 1ab57551e479092745083bf3634ab0a67d40e560 ca2d462606b13e21dae183c5edf949475f614886 e3bd7256efd065be2976dc512f847db94bd7ec58 3ad26c87c80ee47ade4ec2b610aa7c1c7d8fba1f c8ad62f3ff556b436cf0a52614c5d3c37a2a477d 2b359ac4679186c3409a2a7534cc749173c4f01b
 check "backend/app/errors.py" 41c17efa09e2c72ba76c67f52b97c84c9b059e5f 9a41bcedf7d0e65e1db5f02253264e592c5d4a8d 82294b612ec302f2ca900122dfe56c1a4420e488 70e5e3522c8065b7ff9d1b56799cfdbf212553db
+check "backend/app/hero.py" - 9f4c4c7d5d7cf6242ba314313a919ee866b46bf0
 check "backend/app/images.py" - b0b52e02a521e3ec38e14b4d0176e9d27176db8c 8de2bf101d4143a5f0c5211b404b1b32d09b8872
-check "backend/app/main.py" 052eaf90c361dfc36b17430aaa02c87f4f231c79 6f5b5cb39a384f1fff5fbd9a08108ceeadace3e9 4a9dbe3d637c29c3ee96a468bc068013ac88840a 26b63431d999dc3173ca98f317bcbdffbc1d5482 8ccb5ee4c66809c92138e0cb813fa7869c7dcebb e1543fb1291217403c667fb8c5ccf4f791781e18
+check "backend/app/mailer.py" - e322a3a8d0b9da4e195fd83f158c7707a3843f9e
+check "backend/app/main.py" 052eaf90c361dfc36b17430aaa02c87f4f231c79 6f5b5cb39a384f1fff5fbd9a08108ceeadace3e9 4a9dbe3d637c29c3ee96a468bc068013ac88840a 26b63431d999dc3173ca98f317bcbdffbc1d5482 8ccb5ee4c66809c92138e0cb813fa7869c7dcebb e1543fb1291217403c667fb8c5ccf4f791781e18 9bac6d0807bd1cd53c3de231a500844fb503a32a
 check "backend/app/metrics.py" - 860404e4d027151d20a7018b892e22097c54420c
+check "backend/app/newsletter.py" - 5dd38191966489936079276c0ced9819606ec578
 check "backend/app/payments.py" - d4f18bc35daf674cd66a6513018a6467f339f14a
 check "backend/app/products.py" - 42539e6da0e20fee893d47f624241f44c5d36f3e fcd3f972928ed2976a6a7b393e1130b8f2993842 7310966b87ffafb9e7e0eaf4179c1e14f1a71d8e aaf805143c6c39c93859fe053e6cfc0447973734
 check "backend/app/schemas.py" - 50c7cd759d303e329f37f1ceee7e0a31e1e9b495
 check "backend/app/security.py" - 8a4f851f123ee5687867582497409fac5d93755b 850eafb796ef93e71c8a3842288ba842164ba1ad
-check "backend/app/subscribers.py" - 792abe8ad853e9f726ceec9531fce6826ac6a063 c0cb4b4b2f5c3f1de82d752226b073705509d756
-check "backend/requirements.txt" 5c9abf0023c03e62036cfedba6ebf85275537531 2e91c2968491a4a5e5a39dff8a2b0e284d593032 bbf88c2b937af4b687f4d3be67809d97a478e14d
+check "backend/app/subscribers.py" - 792abe8ad853e9f726ceec9531fce6826ac6a063 c0cb4b4b2f5c3f1de82d752226b073705509d756 1ae31ccda8a2c637e87c1f4a4a8afbd2dff28e15
+check "backend/requirements.txt" 5c9abf0023c03e62036cfedba6ebf85275537531 2e91c2968491a4a5e5a39dff8a2b0e284d593032 bbf88c2b937af4b687f4d3be67809d97a478e14d 5b33f596f7b40582b718a142f59228a857f8cd30
 check "backend/tests/test_admin.py" - 81df6f56eb981ed31ddd02b7bbffa61c4376190a 396ea3f26b5479bb00340bac4ecb715162634916
 check "backend/tests/test_catalog.py" - 39fa4cca78ef030fda32b40b0cdb5e4b95d85d62 0f033f20b930755c6f502ebd6e84264dcaae1342 6c0e223dfe6b54a4b736e6529218dd7a675eeca2 1b4415a2881144b170d3f0519871fda4acc30587
 check "backend/tests/test_checkout.py" - 568781597f06762302f125cd0a312b0b30730814 c098eeee2aa206abaf7b0df471d26816404e72a2
+check "backend/tests/test_hero.py" - 0253b9b5ab4edfd76c22452863190a4bd61e683a
+check "backend/tests/test_newsletter.py" - 8d62fbda8e99934f8e6430dc23c12e0dd16566a4
 check "backend/tests/test_subscribe.py" - de31447827cb94fd47e805c2cd8e36d71c276837
 check "frontend/package.json" d954fab712ede8786872b99167a378791d02fc42 124c20a32062302493e13c384093eee5e1bb507b
 check "frontend/src/App.test.tsx" bf5fd0b45a624370dd8f1ae71943825f53a7c6e4 a5847570c20dabd0bbeda3701ec7987395286268 9d271f0236870e49c324ea670eb8f81af31ce69c 838d8c95c0d9b3a704f54feeab615af444b6522a
 check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9 0bb9d7b9958d3b153b2d8bc0f562052adfde9395 aab1322d4ab6ae98124a8baf8b844eb905b6f3e2 c2bb07ebfcb63fccdd78862838186e3d772da8fe
+check "frontend/src/api/admin-email.ts" - 1a92cd3afd982e7f7db01ce88f09a97ec69f405a
 check "frontend/src/api/admin.ts" - 058764c737ea89209239d0885882b820dca60aed a1fab86168ead0d1350087631ebb921f1c3438c9
 check "frontend/src/api/checkout.test.ts" - 4dda5f4e22c41cccf73d536d1f1019d7e5bdf515
+check "frontend/src/api/hero.ts" - d488277fcfa68a400784e8963712cdb05ccf4def
 check "frontend/src/api/products.ts" - 8361a98fbd2700c6397310dea5afb45240b28ef5 867b5a76ce74840a47b607d27fd6ba3d373be2d1 e4db4179e0ba79050a971f07c171f10a01c47042 0c0e79e6cea20fff8e52b11a0f5407caa80e7cfd
 check "frontend/src/api/subscribe.ts" - 93b44523002e03b00a5cc75bb285393e9eb6d7b4
 check "frontend/src/assets/galaxy-horizontal-still.svg" - feaa413987674aea6e0b687126930a3cffd8b9d7
@@ -54,7 +61,7 @@ check "frontend/src/assets/shirt-front-back.webp" - be6342fac5ec31d05981d404af7e
 check "frontend/src/assets/wordmark.svg" - a277c25f6cc8978cf1d21516073fd53aece173b3
 check "frontend/src/assets/wordmark.webp" 492b2f074f705e7670a330cc67da3a3fc2af2104 -
 check "frontend/src/cart.ts" - d659aa52cb39c1e6d9c5d7265384c064099abc8b
-check "frontend/src/components/AdminHeader.tsx" - 3c3f6b2fd83c440be9cd0278028aa88d00368210 b432d5fb84aa3be1b04de278a07ccb576704ba7c
+check "frontend/src/components/AdminHeader.tsx" - 3c3f6b2fd83c440be9cd0278028aa88d00368210 b432d5fb84aa3be1b04de278a07ccb576704ba7c 778f0c0fea6d4d14ae355a7ea2207d8c9ca8d7b5
 check "frontend/src/components/BagLink.tsx" - 94d08e278218e5b42cc3761c9cbf1c964fb47c97
 check "frontend/src/components/ColorField.tsx" - 25c255802b894df213bfb2f12c7c2cc7bafb578d
 check "frontend/src/components/DesktopNav.tsx" - ad3201e3ba9f8c4ac90ca332268e1e5d39fa8bab
@@ -68,18 +75,18 @@ check "frontend/src/components/Menu.test.tsx" - b027a41922590a41ceb51bd18116650d
 check "frontend/src/components/Menu.tsx" - 310121a4bf62e16279f91db82998b0da1c96727f 60bce27685ec5224d71fb5b8c353cef0d1ce70d1 6c61f16aac19a7f3d51f24b86580aefc6f7f1b07 3ea33697e770ace1f219e5e33f729b1bf6b6091c 4bfa624dc5006c02f13fca77ca04f60f48a4f60c
 check "frontend/src/components/PhotoPicker.tsx" - 444f68f7e79c5b1ddd0da7b718055e8a4ff88a1b 34e1b934ae09b1fa7f7223c0c3a51276a6f2349a
 check "frontend/src/components/ProductPreview.tsx" - fee82cfc30862510acb818f7951cd0dee8ce9d61 63dbc7a46d7228ae4e285f5bfe38533dfb6f5e43 845f06c8be44d40701c6f1d16bc976d4cba5b55b
-check "frontend/src/components/SearchForm.tsx" - c41af8ce89448b2d0761d74ba46a38863033860f 6e36bc4ca9593f3b84543ca79559b925bc786322
-check "frontend/src/components/Showcase.test.tsx" - eae184de5fb2bb167e6a44d0fe8eab2b2e9aa4eb
-check "frontend/src/components/Showcase.tsx" - b645d5936381918447530f60b84e74b2fe7a2fd4 80b725b02cfc4435370ee79fa0b787c369003195
+check "frontend/src/components/SearchForm.tsx" - c41af8ce89448b2d0761d74ba46a38863033860f 6e36bc4ca9593f3b84543ca79559b925bc786322 316e58c0ba572b6cad18b26ba4ea3d01836f2c3a
+check "frontend/src/components/Showcase.test.tsx" - eae184de5fb2bb167e6a44d0fe8eab2b2e9aa4eb 192cf714d02ce2edff402b76873c768ce3bb0f1c
+check "frontend/src/components/Showcase.tsx" - b645d5936381918447530f60b84e74b2fe7a2fd4 80b725b02cfc4435370ee79fa0b787c369003195 96060513244151daba100da796dec483ba38d92e
 check "frontend/src/components/SignupForm.tsx" - 0f6b7671a04ecd60894f3f50c275b37a8bf4a1e6 68288f3beb95bd5472ed2d92be1452696beb6ab0 24b23d04550d63882001d8d7ca2d392b9178255a
 check "frontend/src/components/usePhotos.ts" - 941a05680d56e1b5505a2887f213f9f671983c9e 3340b0b908b91bcc842bf98e613d4cde4b1bce28
 check "frontend/src/components/useReveal.ts" - 5c37c9aa80d23edcdf347b40e9004c979c1ae6fa
 check "frontend/src/main.tsx" 6ec251fa6dc856480c31d4a8950c462083bef13d 6ad207861911c5a7d2ca6024adce1f4525ff81ee
 check "frontend/src/navigation.ts" - eaba515f0c70e4ec0cd82cb274a97cef08ac9aab 1c9e3a0e4070977e17eda50ab570d0acebb7ce15 6566e85c102a6eeed692351bc6e997201eec0e68
 check "frontend/src/pages/About.test.tsx" - d39e5fe62bb11709e6f80e3a94c2ab7992d74b78
-check "frontend/src/pages/About.tsx" - 6b84cde002cbdbb9e78cc894c58b4e1674ac6e9b
-check "frontend/src/pages/Admin.test.tsx" - 339c31fdf1ce6b46b19aa356d87e2d92fb92db91 237c244ec818ce9cb59ba48b08a44e3a8244a3a9 31bb4f23c47c1f7e408f54e3e93804fb12069d21
-check "frontend/src/pages/Admin.tsx" - 1dd8a02c05f9b91210e5c86ff8ad3922d194a105 93f000889974c2dabb61fec7ee2080711ba56174 a869448b0bbc96b02ceb1402bea5a74e866d09bf
+check "frontend/src/pages/About.tsx" - 6b84cde002cbdbb9e78cc894c58b4e1674ac6e9b 94b2920503eb726bb50f7a559ac545c627be0f68
+check "frontend/src/pages/Admin.test.tsx" - 339c31fdf1ce6b46b19aa356d87e2d92fb92db91 237c244ec818ce9cb59ba48b08a44e3a8244a3a9 31bb4f23c47c1f7e408f54e3e93804fb12069d21 4aed3d79b8d5507cf8c83061ed897d77101158ec
+check "frontend/src/pages/Admin.tsx" - 1dd8a02c05f9b91210e5c86ff8ad3922d194a105 93f000889974c2dabb61fec7ee2080711ba56174 a869448b0bbc96b02ceb1402bea5a74e866d09bf c8add07e0b81b313ccd6acd1241d9687956a0d6a
 check "frontend/src/pages/Cart.test.tsx" - 0154660e9731e669212b67563ed252bd934dc418 76c07f387dbe1de5dac936edfd99e115cd79ff0b
 check "frontend/src/pages/Cart.tsx" - 7743528ee0f84873e8280a00ef250ba89e52aafc 344a00e964644db3cd1ec86175e1bdcbb73c65bb 858bdc79601e7568379fead072a97df58c2d0813
 check "frontend/src/pages/CheckoutSuccess.tsx" - ad91a31e441d796cda49ac4c76d55b9c07d715ae
@@ -87,6 +94,10 @@ check "frontend/src/pages/CollectionsEditor.test.tsx" - c81a439cf0859bfcbf74a077
 check "frontend/src/pages/CollectionsEditor.tsx" - c97a4260dd4a271c24797fafaf5032c633d83137
 check "frontend/src/pages/EditInventory.test.tsx" - fb4347dbe4f0bbf85521b2bf81c1b73a3f3cddab b33625ee7cfca2b25d99c814ec03fb36e42e21d5
 check "frontend/src/pages/EditInventory.tsx" - c92ba47e88940dad145a8c01fadd716e2eb0bf4f 984a95fec788fe69d23765c356f9d04e14b862c9 cecce36a651837ca7cade86954894a983b6afdc9
+check "frontend/src/pages/EmailList.test.tsx" - 80565ffe0893e363d652e385e3be950c6c348116
+check "frontend/src/pages/EmailList.tsx" - 573f7c7ff67d5605c168b9f32acce49d07d17586
+check "frontend/src/pages/HeroEditor.test.tsx" - 21616e5723bbce56841f8ed4cdf0fc8c2a872cbd
+check "frontend/src/pages/HeroEditor.tsx" - ead9359be83a97119c64961f6db77c71a133888f
 check "frontend/src/pages/ManageCatalog.test.tsx" - 7180e335a7594b366b2b7593d780f070b2cdadc4 430e33cc8a8ff0664f2e27324404b412669f7c24 e649b495a697ea0dee00c41d430f627106ca5c3f e00e059cda26cc4873c3e9773d76405c0fcbec80
 check "frontend/src/pages/ManageCatalog.tsx" - 7d400fc1fccca4533dd76bb974b82d1832d53440 9597544acdfd41a8d750488c46ce6564e852039b d2d6b4635912be075ec60b215de7714b46d49636 0f6c1003e9ca1fde8ba6d4863975400e742084d3
 check "frontend/src/pages/ProductPage.test.tsx" - 6e475e51d438b4a54bbfaf18d9dfe11c0d81d9d3 942c9ed23bfc50a0012db38b3aee75ca9fceb8ef
@@ -95,9 +106,9 @@ check "frontend/src/pages/SavedPhotos.test.tsx" - 2e96d86d78a2c9cacdf5eb1780f87f
 check "frontend/src/pages/SavedPhotos.tsx" - edb88f09a3949bc63ca7ecd0005a901745a945de
 check "frontend/src/pages/Shop.test.tsx" - 74c61ec5c93a281ec4176bac6e9af2dba321fb3d 928455da214d5af92b8f879d72bd971cfe355cac 76cbc1a067194c50d8f4f294330e19cc31055f67 4e4551ff91fc16fc8ba42ffc055193edc39a28f9 239519d0c312adf6a1a5fb2b59343c2da37a630b 8ea97ce777a7063d8a90b5d6bccea3a68237e312
 check "frontend/src/pages/Shop.tsx" - d70118d645098a4ecf8d221ca63c2a501f5d3c07 fb327c4b0d37d413489e54af18fd3d1c7df9c9e2 23d7f28cf358f8061cda569aefdcad9dedd8819e dddb3506d48724beb600194e202c1d8b404e5ea0 acbda9e0e1c60bd8cb1e36c8dbaea7d42c3473ba 89dd69e1cce45708bdc546940f65b8cadf8de81a
-check "frontend/src/pages/adminViews.ts" - ae067ae420719342cda7c292c970babec37fca00
+check "frontend/src/pages/adminViews.ts" - ae067ae420719342cda7c292c970babec37fca00 4052b4b994de9cc8cf476089bdf34d717910dc44
 check "frontend/src/preferences.ts" - 1e7cbb3bf01ad20aeac81d40be983e64fc2dd8f9
-check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3 aaa56b19d7a4b70a2fb36ad06240073f2e9a5b9c e9cf6c311eab51202e4abc3c47b448386972a17e 570dc204e9151ff73fe76db7ab95963538056e8b
+check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3 aaa56b19d7a4b70a2fb36ad06240073f2e9a5b9c e9cf6c311eab51202e4abc3c47b448386972a17e 570dc204e9151ff73fe76db7ab95963538056e8b 256d35bc66e772c420124db8f674760b01707496
 check "frontend/vite.config.ts" 48cdfc7240e96a2273065e4d13ffe38f1a759abf a0f195aae042a34c122bd284272bc8f7cfa8a62a
 
 echo '==> Writing files'
@@ -125,6 +136,8 @@ setup-*.sh
 update-*.sh
 # Product photos uploaded through the admin panel (local development only)
 uploads/
+# Test emails written on your computer: they contain real addresses
+outbox/
 ASTROVA_EOF
 
 cat > backend/README.md <<'ASTROVA_EOF'
@@ -176,6 +189,8 @@ export STRIPE_SECRET_KEY=sk_test_...   # never commit it
 
 Test card: 4242 4242 4242 4242, any future date, any CVC. Paid orders appear in the Stripe
 dashboard; the site does not keep its own order records yet (that needs a Stripe webhook).
+
+See app/config.py for the email settings; by default emails go to backend/outbox/ and nothing is sent.
 ASTROVA_EOF
 
 cat > backend/app/catalog.py <<'ASTROVA_EOF'
@@ -514,6 +529,11 @@ class Settings:
     stripe_secret_key: str = field(default="", repr=False)  # empty = checkout is off
     site_url: str = "http://localhost:5173"  # where Stripe sends shoppers back to
     admin_open: bool = False  # True = any password is accepted (local development only)
+    email_provider: str = ""  # "ses" sends for real, "outbox" writes files, "" is off
+    email_from: str = "ASTROVA DEPT. <hello@astrovadept.com>"
+    outbox_dir: str = "outbox"
+    mailing_address: str = ""  # US law requires a postal address in marketing email
+    public_api_url: str = "http://localhost:5173/api"  # used in unsubscribe links
 
 
 def load_settings() -> Settings:
@@ -527,6 +547,20 @@ def load_settings() -> Settings:
         raise ValueError("Use a Stripe TEST key (sk_test_...) in development.")
     password = os.getenv("ASTROVA_ADMIN_PASSWORD", "")
     default_db = "subscribers.db" if environment == "dev" else ""
+    site_url = os.getenv("ASTROVA_SITE_URL", "http://localhost:5173").rstrip("/")
+    provider = os.getenv("ASTROVA_EMAIL_PROVIDER", "outbox" if environment == "dev" else "")
+    mailing_address = os.getenv("ASTROVA_MAILING_ADDRESS", "").strip()
+    public_api_url = os.getenv("ASTROVA_PUBLIC_API_URL", f"{site_url}/api").rstrip("/")
+    if provider not in ("", "outbox", "ses"):
+        raise ValueError("ASTROVA_EMAIL_PROVIDER must be ses, outbox or empty.")
+    if provider == "ses":
+        # Stop at startup rather than send something that shouldn't go out
+        if len(password) < 16:
+            raise ValueError("Set ASTROVA_ADMIN_PASSWORD (16+ characters) before sending real email.")
+        if not mailing_address:
+            raise ValueError("Set ASTROVA_MAILING_ADDRESS before sending real email.")
+        if not public_api_url.startswith("https://"):
+            raise ValueError("Real email needs an https address for unsubscribe links (ASTROVA_PUBLIC_API_URL).")
     return Settings(
         environment=environment,
         # Comma-separated list -> tuple, ignoring blanks
@@ -540,7 +574,12 @@ def load_settings() -> Settings:
         catalog_db=os.getenv("ASTROVA_CATALOG_DB", "catalog.db" if environment == "dev" else ""),
         uploads_dir=os.getenv("ASTROVA_UPLOADS_DIR", "uploads" if environment == "dev" else ""),
         stripe_secret_key=stripe_key,
-        site_url=os.getenv("ASTROVA_SITE_URL", "http://localhost:5173").rstrip("/"),
+        site_url=site_url,
+        email_provider=provider,
+        email_from=os.getenv("ASTROVA_EMAIL_FROM", "ASTROVA DEPT. <hello@astrovadept.com>"),
+        outbox_dir=os.getenv("ASTROVA_OUTBOX_DIR", "outbox"),
+        mailing_address=mailing_address,
+        public_api_url=public_api_url,
     )
 ASTROVA_EOF
 
@@ -577,6 +616,171 @@ class InvalidInputError(AstrovaError):
 class ServiceUnavailableError(AstrovaError):
     status_code = 503
     code = "unavailable"
+ASTROVA_EOF
+
+cat > backend/app/hero.py <<'ASTROVA_EOF'
+"""What rotates on the right side of the home page."""
+import json
+import logging
+import sqlite3
+from collections.abc import Callable
+from contextlib import closing
+from pathlib import Path
+from typing import Literal, Protocol
+
+from fastapi import APIRouter, Depends, Request, Response
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, ConfigDict, Field
+from starlette.concurrency import run_in_threadpool
+from starlette.datastructures import UploadFile
+
+from app.errors import InvalidInputError, NotFoundError, ServiceUnavailableError
+from app.images import MAX_BYTES, ImageStore, process_image
+from app.products import ProductStore
+
+logger = logging.getLogger("astrova")
+MAX_HERO_IMAGES = 8
+MAX_REQUEST = MAX_HERO_IMAGES * MAX_BYTES + 64 * 1024
+Source = Literal["default", "collection", "custom"]
+
+
+class HeroChoice(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+    source: Source
+    collection: str = Field(default="", max_length=80)
+
+
+class HeroSettings(HeroChoice):
+    images: list[str] = []  # custom uploads, kept even while another source is showing
+
+
+class Slide(BaseModel):
+    name: str  # image file name
+    alt: str
+
+
+class HeroStore(Protocol):
+    def get(self) -> HeroSettings: ...
+
+    def save(self, settings: HeroSettings) -> None: ...
+
+
+class SqliteHeroStore:
+    def __init__(self, path: Path) -> None:
+        self._path = path
+
+    def get(self) -> HeroSettings:
+        with closing(self._connect()) as db:
+            row = db.execute("SELECT data FROM hero WHERE id = 1").fetchone()
+        return HeroSettings(**json.loads(row[0])) if row else HeroSettings(source="default")
+
+    def save(self, settings: HeroSettings) -> None:
+        with closing(self._connect()) as db, db:
+            db.execute("INSERT OR REPLACE INTO hero (id, data) VALUES (1, ?)", (settings.model_dump_json(),))
+
+    def _connect(self) -> sqlite3.Connection:
+        db = sqlite3.connect(self._path)
+        db.execute("CREATE TABLE IF NOT EXISTS hero (id INTEGER PRIMARY KEY, data TEXT NOT NULL)")
+        return db
+
+
+def hero_router(
+    hero: HeroStore | None,
+    products: ProductStore | None,
+    images: ImageStore | None,
+    require_admin: Callable[..., None],
+) -> APIRouter:
+    router = APIRouter()
+
+    def stores() -> tuple[HeroStore, ProductStore, ImageStore]:
+        if hero is None or products is None or images is None:
+            raise ServiceUnavailableError("The catalog isn't open yet.")
+        return hero, products, images
+
+    @router.get("/hero")
+    def slides() -> list[Slide]:
+        """An empty list tells the site to show its built-in mock ups."""
+        store, catalog, _ = stores()
+        settings = store.get()
+        if settings.source == "custom":
+            return [Slide(name=n, alt=f"ASTROVA featured design {i}") for i, n in enumerate(settings.images, 1)]
+        if settings.source == "collection":
+            # The first photo of each product in it, newest first
+            return [
+                Slide(name=p.images[0], alt=p.name)
+                for p in catalog.all() if p.collection == settings.collection and p.images
+            ][:MAX_HERO_IMAGES]
+        return []
+
+    # Hero photos have their own address, so only files on the hero list are served here
+    @router.get("/hero/images/{name}")
+    def hero_image(name: str) -> FileResponse:
+        store, _, files = stores()
+        file = files.path(name) if name in store.get().images else None
+        if file is None:
+            raise NotFoundError("No such image.")
+        return FileResponse(file, media_type="image/webp", headers={"X-Content-Type-Options": "nosniff"})
+
+    @router.get("/admin/hero", dependencies=[Depends(require_admin)])
+    def get_settings(response: Response) -> HeroSettings:
+        response.headers["Cache-Control"] = "no-store"
+        return stores()[0].get()
+
+    @router.put("/admin/hero", dependencies=[Depends(require_admin)])
+    def choose(choice: HeroChoice) -> HeroSettings:
+        store, catalog, _ = stores()
+        settings = store.get()
+        if choice.source == "collection" and choice.collection not in catalog.collections():
+            raise InvalidInputError("Pick one of your collections.")
+        if choice.source == "custom" and not settings.images:
+            raise InvalidInputError("Upload a mock up first.")
+        saved = settings.model_copy(update=choice.model_dump())
+        store.save(saved)
+        logger.info("hero source: %s", saved.source)
+        return saved
+
+    @router.post("/admin/hero/images", status_code=201, dependencies=[Depends(require_admin)])
+    async def upload(request: Request) -> HeroSettings:
+        store, _, files = stores()
+        length = request.headers.get("content-length", "")
+        if not length.isdigit() or int(length) > MAX_REQUEST:
+            raise InvalidInputError("That upload is too large.")
+        async with request.form(max_files=MAX_HERO_IMAGES, max_fields=2) as form:
+            uploads = [f for f in form.getlist("images") if isinstance(f, UploadFile)]
+            raw = [await f.read(MAX_BYTES + 1) for f in uploads]
+        if not raw:
+            raise InvalidInputError("Add at least one photo.")
+        settings = await run_in_threadpool(store.get)
+        if len(settings.images) + len(raw) > MAX_HERO_IMAGES:
+            raise InvalidInputError(f"Up to {MAX_HERO_IMAGES} mock ups.")
+        clean = [await run_in_threadpool(process_image, item) for item in raw]
+        names = [files.save(item) for item in clean]
+        saved = settings.model_copy(update={"images": [*settings.images, *names]})
+        try:
+            await run_in_threadpool(store.save, saved)
+        except Exception:
+            for name in names:
+                files.delete(name)
+            raise
+        return saved
+
+    @router.delete("/admin/hero/images/{name}", dependencies=[Depends(require_admin)])
+    def remove(name: str) -> HeroSettings:
+        store, _, files = stores()
+        settings = store.get()
+        if name not in settings.images:
+            raise NotFoundError("No such image.")
+        remaining = [n for n in settings.images if n != name]
+        update: dict[str, object] = {"images": remaining}
+        if not remaining and settings.source == "custom":
+            update["source"] = "default"  # never leave the home page with nothing to show
+        saved = settings.model_copy(update=update)
+        store.save(saved)
+        files.delete(name)
+        return saved
+
+    return router
 ASTROVA_EOF
 
 cat > backend/app/images.py <<'ASTROVA_EOF'
@@ -654,6 +858,103 @@ class LocalImageStore:
             file.unlink(missing_ok=True)
 ASTROVA_EOF
 
+cat > backend/app/mailer.py <<'ASTROVA_EOF'
+"""Sending email. Two senders share one shape, so the rest of the app can't tell them apart.
+
+`OutboxSender` writes .eml files to a folder, for your computer: nothing leaves it.
+`SesSender` sends for real through Amazon SES.
+"""
+import uuid
+from dataclasses import dataclass
+from email.message import EmailMessage
+from pathlib import Path
+from typing import Any, Protocol
+
+from app.errors import AstrovaError
+
+
+class EmailSendError(AstrovaError):
+    status_code = 502
+    code = "email_failed"
+
+
+@dataclass(frozen=True)
+class Email:
+    to: str
+    subject: str
+    text: str
+    html: str
+    unsubscribe_url: str
+
+    def headers(self) -> dict[str, str]:
+        """Gmail and others use these to show their own Unsubscribe button."""
+        return {
+            "List-Unsubscribe": f"<{self.unsubscribe_url}>",
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        }
+
+
+class EmailSender(Protocol):
+    live: bool  # False means nothing really leaves the computer
+
+    def send(self, email: Email) -> None:
+        """Send one email, or raise EmailSendError."""
+        ...
+
+
+class OutboxSender:
+    live = False
+
+    def __init__(self, folder: Path, sender: str) -> None:
+        self._folder = folder
+        self._sender = sender
+
+    def send(self, email: Email) -> None:
+        message = EmailMessage()
+        message["From"] = self._sender
+        message["To"] = email.to
+        message["Subject"] = email.subject
+        for name, value in email.headers().items():
+            message[name] = value
+        message.set_content(email.text)
+        message.add_alternative(email.html, subtype="html")
+        try:
+            self._folder.mkdir(parents=True, exist_ok=True)
+            (self._folder / f"{uuid.uuid4().hex}.eml").write_bytes(bytes(message))
+        except OSError as exc:
+            raise EmailSendError("Couldn't write the email to the outbox folder.") from exc
+
+
+class SesSender:
+    live = True
+
+    def __init__(self, sender: str, client: Any = None) -> None:
+        if client is None:
+            import boto3  # only needed when really sending
+
+            client = boto3.client("sesv2")  # region and keys come from your AWS setup
+        self._client = client
+        self._sender = sender
+
+    def send(self, email: Email) -> None:
+        utf8 = lambda data: {"Data": data, "Charset": "UTF-8"}
+        try:
+            self._client.send_email(
+                FromEmailAddress=self._sender,
+                Destination={"ToAddresses": [email.to]},  # one per person: nobody sees the others
+                Content={
+                    "Simple": {
+                        "Subject": utf8(email.subject),
+                        "Body": {"Text": utf8(email.text), "Html": utf8(email.html)},
+                        "Headers": [{"Name": n, "Value": v} for n, v in email.headers().items()],
+                    }
+                },
+            )
+        except Exception as exc:  # boto3 raises many types; the caller only needs "it failed"
+            # The type only: AWS error messages can include the recipient's address
+            raise EmailSendError(f"Amazon SES refused the email ({type(exc).__name__}).") from exc
+ASTROVA_EOF
+
 cat > backend/app/main.py <<'ASTROVA_EOF'
 """API entry point. `app` runs locally with uvicorn; `handler` runs on AWS Lambda."""
 import logging
@@ -670,8 +971,11 @@ from app.catalog import catalog_router
 from app.checkout import checkout_router
 from app.config import Settings, load_settings
 from app.errors import AstrovaError, ServiceUnavailableError
+from app.hero import HeroStore, SqliteHeroStore, hero_router
 from app.images import ImageStore, LocalImageStore
+from app.mailer import EmailSender, OutboxSender, SesSender
 from app.metrics import Metrics, build_metrics
+from app.newsletter import newsletter_router
 from app.payments import PaymentGateway, StripeGateway
 from app.products import ProductStore, SqliteProductStore
 from app.schemas import SubscribeRequest
@@ -687,6 +991,8 @@ def create_app(
     products: ProductStore | None = None,
     images: ImageStore | None = None,
     gateway: PaymentGateway | None = None,
+    sender: EmailSender | None = None,
+    hero: HeroStore | None = None,
 ) -> FastAPI:
     """App factory: tests can pass their own settings and stores."""
     settings = settings or load_settings()
@@ -701,6 +1007,13 @@ def create_app(
 
     if gateway is None and settings.stripe_secret_key:
         gateway = StripeGateway(settings.stripe_secret_key)
+
+    if hero is None and settings.catalog_db:
+        hero = SqliteHeroStore(Path(settings.catalog_db))
+    if sender is None and settings.email_provider == "ses":
+        sender = SesSender(settings.email_from)
+    if sender is None and settings.email_provider == "outbox":
+        sender = OutboxSender(Path(settings.outbox_dir), settings.email_from)
 
     # Interactive docs are handy in dev and unnecessary surface area in prod
     is_prod = settings.environment == "prod"
@@ -756,6 +1069,12 @@ def create_app(
 
     app.include_router(catalog_router(products, images, admin_guard(settings)))
 
+    app.include_router(hero_router(hero, products, images, admin_guard(settings)))
+
+    app.include_router(
+        newsletter_router(store, sender, admin_guard(settings), settings.public_api_url, settings.mailing_address)
+    )
+
     app.include_router(checkout_router(products, gateway, settings.site_url))
 
     @app.get("/health")
@@ -795,6 +1114,157 @@ def build_metrics(by_day: dict[str, int], today: date, days: int = 14) -> Metric
         "last_7_days": sum(day["count"] for day in daily[-7:]),
         "daily": daily,
     }
+ASTROVA_EOF
+
+cat > backend/app/newsletter.py <<'ASTROVA_EOF'
+"""The email list: the admin sees it and writes to it; anyone on it can leave."""
+import html
+import logging
+from collections.abc import Callable
+
+from email_validator import EmailNotValidError, validate_email
+from fastapi import APIRouter, Depends, Response
+from fastapi.responses import HTMLResponse
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from app.errors import InvalidInputError, ServiceUnavailableError
+from app.mailer import Email, EmailSender, EmailSendError
+from app.subscribers import Subscriber, SubscriberStore
+
+logger = logging.getLogger("astrova")
+
+
+class Message(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+    subject: str = Field(min_length=1, max_length=150)
+    body: str = Field(min_length=1, max_length=20_000)
+
+    @field_validator("subject")
+    @classmethod
+    def one_line(cls, value: str) -> str:
+        if "\n" in value or "\r" in value:  # a line break could smuggle in extra headers
+            raise ValueError("The subject must be one line.")
+        return value
+
+
+class TestMessage(Message):
+    to: str = Field(max_length=254)
+
+
+class Broadcast(Message):
+    # What the admin saw on screen. If the list changed, ask them to look again.
+    expected_count: int = Field(ge=1)
+
+
+class Address(BaseModel):
+    email: str = Field(max_length=254)
+
+
+def build_email(to: str, message: Message, unsubscribe_url: str, mailing_address: str) -> Email:
+    """The same words as plain text and as a simple branded page."""
+    footer = f"You're getting this because you joined the ASTROVA DEPT. list.\n{mailing_address}"
+    text = f"{message.body}\n\n--\n{footer}\nUnsubscribe: {unsubscribe_url}\n"
+    paragraphs = "".join(
+        f'<p style="margin:0 0 18px">{html.escape(part).replace(chr(10), "<br>")}</p>'
+        for part in message.body.replace("\r\n", "\n").split("\n\n") if part.strip()
+    )
+    page = (
+        '<div style="max-width:560px;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#0b0b0c">'
+        '<div style="background:#000;color:#d9d9dc;text-align:center;padding:22px;letter-spacing:6px">ASTROVA DEPT.</div>'
+        f'<div style="padding:28px 20px;font-size:16px;line-height:1.7">{paragraphs}</div>'
+        '<div style="border-top:1px solid #e4e4e7;padding:18px 20px;font-size:12px;color:#606066;text-align:center">'
+        f'{html.escape(footer).replace(chr(10), "<br>")}<br>'
+        f'<a href="{html.escape(unsubscribe_url)}" style="color:#606066">Unsubscribe</a></div></div>'
+    )
+    return Email(to=to, subject=message.subject, text=text, html=page, unsubscribe_url=unsubscribe_url)
+
+
+def _page(title: str, content: str) -> HTMLResponse:
+    body = (
+        '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<meta name="robots" content="noindex">'
+        f"<title>{title}</title>"
+        '<body style="font-family:Helvetica,Arial,sans-serif;text-align:center;padding:15vh 24px">'
+        f"<h1>{title}</h1>{content}"
+    )
+    return HTMLResponse(body, headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
+
+
+def newsletter_router(
+    store: SubscriberStore | None,
+    sender: EmailSender | None,
+    require_admin: Callable[..., None],
+    public_api_url: str,
+    mailing_address: str,
+) -> APIRouter:
+    router = APIRouter()
+
+    def ready() -> tuple[SubscriberStore, EmailSender]:
+        if store is None or sender is None:
+            raise ServiceUnavailableError("Email isn't set up on the server yet.")
+        return store, sender
+
+    def email_for(person: Subscriber, message: Message) -> Email:
+        url = f"{public_api_url}/unsubscribe/{person.token}"
+        return build_email(person.email, message, url, mailing_address or "(your mailing address goes here)")
+
+    @router.get("/admin/subscribers", dependencies=[Depends(require_admin)])
+    def list_subscribers(response: Response) -> dict[str, object]:
+        subscribers, mail = ready()
+        response.headers["Cache-Control"] = "no-store"  # private addresses
+        return {"emails": [s.email for s in subscribers.all()], "live": mail.live}
+
+    @router.post("/admin/subscribers/remove", status_code=204, dependencies=[Depends(require_admin)])
+    def remove_subscriber(body: Address) -> None:
+        ready()[0].remove(body.email.lower())
+
+    @router.post("/admin/newsletter/test", dependencies=[Depends(require_admin)])
+    def send_test(message: TestMessage) -> dict[str, bool]:
+        mail = ready()[1]
+        try:
+            to = validate_email(message.to, check_deliverability=False).normalized
+        except EmailNotValidError as exc:
+            raise InvalidInputError("That test address isn't valid.") from exc
+        # A test has a dead unsubscribe link, so it can't remove anybody
+        mail.send(email_for(Subscriber(email=to, token="test"), message))
+        return {"live": mail.live}
+
+    @router.post("/admin/newsletter/send", dependencies=[Depends(require_admin)])
+    def send_to_everyone(message: Broadcast) -> dict[str, object]:
+        subscribers, mail = ready()
+        people = subscribers.all()
+        if len(people) != message.expected_count:
+            raise InvalidInputError("The list changed. Refresh and check the number before sending.")
+        sent = failed = 0
+        for person in people:
+            try:
+                mail.send(email_for(person, message))
+                sent += 1
+            except EmailSendError as exc:  # one bad address mustn't stop the rest
+                failed += 1
+                logger.warning("newsletter: one email failed: %s", exc.message)
+        logger.info("newsletter sent=%d failed=%d live=%s", sent, failed, mail.live)
+        return {"sent": sent, "failed": failed, "live": mail.live}
+
+    # Opening the link only shows a button: mail scanners open links, and must not unsubscribe people
+    @router.get("/unsubscribe/{token}")
+    def unsubscribe_page(token: str) -> HTMLResponse:
+        return _page(
+            "Unsubscribe",
+            "<p>Stop getting ASTROVA DEPT. emails?</p>"
+            '<form method="post"><button style="padding:12px 28px">Unsubscribe me</button></form>',
+        )
+
+    @router.post("/unsubscribe/{token}")
+    def unsubscribe(token: str) -> HTMLResponse:
+        if store is None:
+            raise ServiceUnavailableError("Try again later.")
+        store.remove_token(token)
+        # Same answer for an unknown link, so nobody can test tokens
+        return _page("You're unsubscribed", "<p>You won't get any more emails from us.</p>")
+
+    return router
 ASTROVA_EOF
 
 cat > backend/app/payments.py <<'ASTROVA_EOF'
@@ -1166,10 +1636,18 @@ cat > backend/app/subscribers.py <<'ASTROVA_EOF'
 The route only knows the `SubscriberStore` shape, so moving from SQLite (local)
 to DynamoDB (AWS) later means writing one new class, not changing the route.
 """
+import secrets
 import sqlite3
 from contextlib import closing
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
+
+
+@dataclass(frozen=True)
+class Subscriber:
+    email: str
+    token: str  # goes in their unsubscribe link, so the address never appears in a URL
 
 
 class SubscriberStore(Protocol):
@@ -1180,6 +1658,14 @@ class SubscriberStore(Protocol):
     def counts_by_day(self) -> dict[str, int]:
         """Signups per UTC day, as {"YYYY-MM-DD": count}. No addresses."""
         ...
+
+    def all(self) -> list[Subscriber]:
+        """Everyone on the list, newest first."""
+        ...
+
+    def remove(self, email: str) -> None: ...
+
+    def remove_token(self, token: str) -> None: ...
 
 
 class SqliteSubscriberStore:
@@ -1200,6 +1686,22 @@ class SqliteSubscriberStore:
             rows = db.execute("SELECT date(created_at), COUNT(*) FROM subscribers GROUP BY 1")
             return dict(rows.fetchall())
 
+    def all(self) -> list[Subscriber]:
+        with closing(self._connect()) as db, db:
+            # People who signed up before tokens existed get one now
+            for (email,) in db.execute("SELECT email FROM subscribers WHERE token IS NULL").fetchall():
+                db.execute("UPDATE subscribers SET token = ? WHERE email = ?", (secrets.token_urlsafe(24), email))
+            rows = db.execute("SELECT email, token FROM subscribers ORDER BY created_at DESC, email")
+            return [Subscriber(email, token) for email, token in rows.fetchall()]
+
+    def remove(self, email: str) -> None:
+        with closing(self._connect()) as db, db:
+            db.execute("DELETE FROM subscribers WHERE email = ?", (email,))
+
+    def remove_token(self, token: str) -> None:
+        with closing(self._connect()) as db, db:
+            db.execute("DELETE FROM subscribers WHERE token = ?", (token,))
+
     def _connect(self) -> sqlite3.Connection:
         db = sqlite3.connect(self._path)
         db.execute(
@@ -1207,6 +1709,9 @@ class SqliteSubscriberStore:
             "email TEXT PRIMARY KEY, "
             "created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)"
         )
+        # Added later, so an existing database gets the column here
+        if "token" not in {row[1] for row in db.execute("PRAGMA table_info(subscribers)")}:
+            db.execute("ALTER TABLE subscribers ADD COLUMN token TEXT")
         return db
 ASTROVA_EOF
 
@@ -1217,6 +1722,7 @@ email-validator==2.4.0
 python-multipart==0.0.37
 pillow==13.0.0
 stripe==17.2.0
+boto3==1.45.8
 ASTROVA_EOF
 
 cat > backend/tests/test_admin.py <<'ASTROVA_EOF'
@@ -1614,6 +2120,156 @@ def test_cannot_buy_more_than_is_in_stock(tmp_path: Path) -> None:
     assert gateway.calls == []
 ASTROVA_EOF
 
+cat > backend/tests/test_hero.py <<'ASTROVA_EOF'
+from pathlib import Path
+
+from test_catalog import AUTH, add, make_client, photo, saved_files
+
+
+def upload(client, count: int = 1):
+    files = [("images", (f"{i}.png", photo(), "image/png")) for i in range(count)]
+    return client.post("/admin/hero/images", files=files, headers=AUTH)
+
+
+def test_the_home_page_starts_with_the_built_in_mockups(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    assert client.get("/hero").json() == []
+    assert client.put("/admin/hero", json={"source": "custom"}).status_code == 401
+    assert client.put("/admin/hero", json={"source": "custom"}, headers=AUTH).status_code == 422
+    assert client.put("/admin/hero", json={"source": "collection", "collection": "Nope"}, headers=AUTH).status_code == 422
+
+
+def test_a_collection_rotates_each_products_first_photo(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    product = add(client, files=[photo(), photo()]).json()
+    client.put("/admin/hero", json={"source": "collection", "collection": "Orbit"}, headers=AUTH)
+    assert client.get("/hero").json() == [{"name": product["images"][0], "alt": "Cosmic Soul Tee"}]
+
+
+def test_custom_mockups_upload_show_and_remove(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    names = upload(client, 2).json()["images"]
+    client.put("/admin/hero", json={"source": "custom"}, headers=AUTH)
+    assert [s["name"] for s in client.get("/hero").json()] == names
+    assert client.get(f"/hero/images/{names[0]}").headers["content-type"] == "image/webp"
+    assert upload(client, 7).status_code == 422  # eight at most
+    for name in names:
+        left = client.delete(f"/admin/hero/images/{name}", headers=AUTH).json()
+    assert left["source"] == "default" and saved_files(tmp_path) == []
+ASTROVA_EOF
+
+cat > backend/tests/test_newsletter.py <<'ASTROVA_EOF'
+import re
+from email import message_from_bytes
+from pathlib import Path
+
+import boto3
+import pytest
+from botocore.stub import ANY, Stubber
+from fastapi.testclient import TestClient
+
+from app.config import Settings, load_settings
+from app.mailer import Email, EmailSendError, SesSender
+from app.main import create_app
+
+TOKEN = "t" * 40
+AUTH = {"Authorization": f"Bearer {TOKEN}"}
+NOTE = {"subject": "New drop", "body": "It's <here>.\n\nSee beyond."}
+
+
+class FlakySender:
+    live = True
+
+    def __init__(self) -> None:
+        self.sent: list[Email] = []
+
+    def send(self, email: Email) -> None:
+        if email.to.startswith("bad"):
+            raise EmailSendError("nope")
+        self.sent.append(email)
+
+
+def settings(tmp_path: Path) -> Settings:
+    return Settings("dev", (), "INFO", str(tmp_path / "s.db"), TOKEN, email_provider="outbox",
+                    outbox_dir=str(tmp_path / "outbox"), mailing_address="PO Box 1, Atlanta, GA")
+
+
+def join(client: TestClient, *emails: str) -> None:
+    for email in emails:
+        assert client.post("/subscribe", json={"email": email}).status_code == 200
+
+
+def test_only_the_admin_sees_the_list_or_sends(tmp_path: Path) -> None:
+    client = TestClient(create_app(settings(tmp_path)))
+    assert client.get("/admin/subscribers").status_code == 401
+    assert client.post("/admin/newsletter/send", json={**NOTE, "expected_count": 1}).status_code == 401
+    assert client.post("/admin/newsletter/test", json={**NOTE, "to": "a@example.com"}).status_code == 401
+
+
+def test_each_person_gets_their_own_email_and_can_leave(tmp_path: Path) -> None:
+    client = TestClient(create_app(settings(tmp_path)))
+    join(client, "a@example.com", "b@example.com")
+    listed = client.get("/admin/subscribers", headers=AUTH).json()
+    assert sorted(listed["emails"]) == ["a@example.com", "b@example.com"] and listed["live"] is False
+
+    done = client.post("/admin/newsletter/send", json={**NOTE, "expected_count": 2}, headers=AUTH)
+    assert done.json() == {"sent": 2, "failed": 0, "live": False}
+    mails = [message_from_bytes(f.read_bytes()) for f in (tmp_path / "outbox").glob("*.eml")]
+    assert sorted(m["To"] for m in mails) == ["a@example.com", "b@example.com"]
+    mail = next(m for m in mails if m["To"] == "a@example.com")
+    assert mail["From"] == "ASTROVA DEPT. <hello@astrovadept.com>"
+    html = mail.get_payload(1).get_payload(decode=True).decode()
+    assert "&lt;here&gt;" in html and "PO Box 1" in html
+    path = re.search(r"/api(/unsubscribe/[\w-]+)", mail["List-Unsubscribe"]).group(1)
+    assert "a@example.com" not in path
+
+    assert "Unsubscribe me" in client.get(path).text
+    assert len(client.get("/admin/subscribers", headers=AUTH).json()["emails"]) == 2  # opening isn't leaving
+    assert client.post(path).status_code == 200
+    assert client.get("/admin/subscribers", headers=AUTH).json()["emails"] == ["b@example.com"]
+
+
+def test_a_changed_list_stops_the_send_and_one_failure_does_not(tmp_path: Path) -> None:
+    sender = FlakySender()
+    client = TestClient(create_app(settings(tmp_path), sender=sender))
+    join(client, "good@example.com", "bad@example.com")
+    stale = client.post("/admin/newsletter/send", json={**NOTE, "expected_count": 1}, headers=AUTH)
+    assert stale.status_code == 422 and sender.sent == []
+    done = client.post("/admin/newsletter/send", json={**NOTE, "expected_count": 2}, headers=AUTH)
+    assert done.json()["sent"] == 1 and done.json()["failed"] == 1
+
+
+def test_bad_input_is_refused(tmp_path: Path) -> None:
+    client = TestClient(create_app(settings(tmp_path)))
+    for bad in ({"subject": "a\nBcc: x@y.com", "body": "hi"}, {"subject": "", "body": "hi"}):
+        assert client.post("/admin/newsletter/test", json={**bad, "to": "a@example.com"}, headers=AUTH).status_code == 422
+    assert client.post("/admin/newsletter/test", json={**NOTE, "to": "nope"}, headers=AUTH).status_code == 422
+    client.post("/admin/newsletter/test", json={**NOTE, "to": "me@example.com"}, headers=AUTH)
+    assert len(list((tmp_path / "outbox").glob("*.eml"))) == 1
+
+
+def test_ses_request_matches_what_amazon_accepts() -> None:
+    ses = boto3.client("sesv2", region_name="us-east-1", aws_access_key_id="x", aws_secret_access_key="x")
+    mail = Email("a@example.com", "Hi", "text", "<p>html</p>", "https://astrovadept.com/api/unsubscribe/abc")
+    with Stubber(ses) as stub:  # checks our request against Amazon's published shape, offline
+        stub.add_response("send_email", {"MessageId": "1"},
+                          {"FromEmailAddress": "hello@astrovadept.com", "Destination": ANY, "Content": ANY})
+        SesSender("hello@astrovadept.com", ses).send(mail)
+        stub.add_client_error("send_email", "MessageRejected")
+        with pytest.raises(EmailSendError):
+            SesSender("hello@astrovadept.com", ses).send(mail)
+
+
+def test_real_sending_needs_a_password_an_address_and_https(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("ASTROVA_EMAIL_PROVIDER", "ses")
+    for name, value in [("ASTROVA_ADMIN_PASSWORD", "p" * 20), ("ASTROVA_MAILING_ADDRESS", "PO Box 1"),
+                        ("ASTROVA_PUBLIC_API_URL", "https://astrovadept.com/api")]:
+        with pytest.raises(ValueError):
+            load_settings()
+        monkeypatch.setenv(name, value)
+    assert load_settings().email_provider == "ses"
+ASTROVA_EOF
+
 cat > backend/tests/test_subscribe.py <<'ASTROVA_EOF'
 import sqlite3
 from pathlib import Path
@@ -1776,6 +2432,51 @@ export default function App() {
 }
 ASTROVA_EOF
 
+cat > frontend/src/api/admin-email.ts <<'ASTROVA_EOF'
+import { adminHeaders } from "./admin";
+
+const API_URL: string = import.meta.env.VITE_API_URL ?? "/api";
+
+export interface EmailList {
+  emails: string[];
+  live: boolean; // false = test mode, nothing is really sent
+}
+
+export interface Message {
+  subject: string;
+  body: string;
+}
+
+async function call<T>(password: string, path: string, body?: unknown): Promise<T> {
+  const response = await fetch(`${API_URL}${path}`, {
+    method: body ? "POST" : "GET",
+    headers: { ...adminHeaders(password), ...(body ? { "Content-Type": "application/json" } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!response.ok) {
+    const failure = (await response.json().catch(() => null)) as { error?: { message?: string } } | null;
+    throw new Error(failure?.error?.message ?? "Something went wrong with the email list.");
+  }
+  return (response.status === 204 ? undefined : await response.json()) as T;
+}
+
+export async function fetchEmailList(password: string): Promise<EmailList> {
+  const list = await call<EmailList>(password, "/admin/subscribers");
+  // A wrong address can answer with something else; fail politely instead of blanking the admin page
+  if (!Array.isArray(list?.emails)) throw new Error("Couldn't load the email list.");
+  return list;
+}
+export const removeSubscriber = (password: string, email: string) =>
+  call<void>(password, "/admin/subscribers/remove", { email });
+export const sendTest = (password: string, message: Message, to: string) =>
+  call<{ live: boolean }>(password, "/admin/newsletter/test", { ...message, to });
+export const sendToEveryone = (password: string, message: Message, expectedCount: number) =>
+  call<{ sent: number; failed: number; live: boolean }>(password, "/admin/newsletter/send", {
+    ...message,
+    expected_count: expectedCount,
+  });
+ASTROVA_EOF
+
 cat > frontend/src/api/admin.ts <<'ASTROVA_EOF'
 const API_URL: string = import.meta.env.VITE_API_URL ?? "/api";
 
@@ -1827,6 +2528,61 @@ describe("startCheckout", () => {
     await expect(startCheckout([line])).rejects.toThrow("Payments aren't connected yet.");
   });
 });
+ASTROVA_EOF
+
+cat > frontend/src/api/hero.ts <<'ASTROVA_EOF'
+import { adminHeaders } from "./admin";
+
+const API_URL: string = import.meta.env.VITE_API_URL ?? "/api";
+
+export type HeroSource = "default" | "collection" | "custom";
+
+export interface HeroSettings {
+  source: HeroSource;
+  collection: string;
+  images: string[]; // your uploaded mock ups
+}
+
+export interface Slide {
+  name: string;
+  alt: string;
+}
+
+export const heroImageUrl = (name: string): string => `${API_URL}/hero/images/${encodeURIComponent(name)}`;
+
+/** An empty list means "show the built-in mock ups". */
+export async function fetchSlides(): Promise<Slide[]> {
+  const response = await fetch(`${API_URL}/hero`);
+  const body: unknown = response.ok ? await response.json() : [];
+  return Array.isArray(body) ? (body as Slide[]) : [];
+}
+
+async function call(password: string, path: string, init: RequestInit = {}): Promise<HeroSettings> {
+  const response = await fetch(`${API_URL}/admin/hero${path}`, {
+    ...init,
+    headers: { ...adminHeaders(password), ...init.headers },
+  });
+  if (!response.ok) {
+    const failure = (await response.json().catch(() => null)) as { error?: { message?: string } } | null;
+    throw new Error(failure?.error?.message ?? "Couldn't update the hero.");
+  }
+  return (await response.json()) as HeroSettings;
+}
+
+export const fetchHeroSettings = (password: string) => call(password, "");
+export const chooseHero = (password: string, source: HeroSource, collection: string) =>
+  call(password, "", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ source, collection }),
+  });
+export function uploadHeroImages(password: string, files: File[]) {
+  const form = new FormData();
+  for (const file of files) form.append("images", file);
+  return call(password, "/images", { method: "POST", body: form }); // the browser sets Content-Type
+}
+export const deleteHeroImage = (password: string, name: string) =>
+  call(password, `/images/${encodeURIComponent(name)}`, { method: "DELETE" });
 ASTROVA_EOF
 
 cat > frontend/src/api/products.ts <<'ASTROVA_EOF'
@@ -11372,7 +12128,7 @@ export default function AdminHeader({ signedIn, view, onSearch }: Props) {
             <span /><span /><span />
           </summary>
           <div className="admin-menu__panel">
-            <SearchForm onSearch={(query) => { close(); onSearch(query); }} />
+            <SearchForm variant="menu" onSearch={(query) => { close(); onSearch(query); }} />
             <nav aria-label="Admin">
               <ul>
                 {ADMIN_VIEWS.map(({ id, label }) => (
@@ -12172,7 +12928,7 @@ import type { FormEvent } from "react";
 interface Props {
   /** Handle the search here instead of opening the shop (the admin panel does this). */
   onSearch?: (query: string) => void;
-  /** "menu" is the rounded search inside the store's 3-line menu. */
+  /** "menu" is the rounded search inside the 3-line menus. */
   variant?: "plain" | "menu";
 }
 
@@ -12186,10 +12942,10 @@ export default function SearchForm({ onSearch, variant = "plain" }: Props) {
 
   if (variant === "menu") {
     return (
-      <form className="menu-search" role="search" action="/shop">
+      <form className="menu-search" role="search" action="/shop" onSubmit={handleSubmit}>
         <svg className="menu-search__lens" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="M15.7 15.7 21 21" /></svg>
         {/* enterKeyHint puts "Search" on the phone keyboard's return key */}
-        <input type="search" name="q" aria-label="Search products" placeholder="Search the store" enterKeyHint="search" maxLength={100} required />
+        <input type="search" name="q" aria-label="Search products" placeholder={onSearch ? "Search" : "Search the store"} enterKeyHint="search" maxLength={100} required />
         {/* A reset button empties the box with no extra code; CSS hides it while the box is empty */}
         <button type="reset" className="menu-search__clear" aria-label="Clear search">×</button>
         <button type="submit" className="menu-search__go" aria-label="Search">
@@ -12216,17 +12972,24 @@ import Showcase, { SLIDE_MS } from "./Showcase";
 // Only the active slide is exposed to assistive tech, so this is what a visitor sees.
 const visible = () => screen.getByRole("img").getAttribute("alt");
 const tick = () => act(() => vi.advanceTimersByTime(SLIDE_MS));
+const show = async () => {
+  render(<Showcase />);
+  await act(() => vi.advanceTimersByTimeAsync(0));
+};
 
 describe("Showcase", () => {
-  beforeEach(() => vi.useFakeTimers());
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.stubGlobal("fetch", async () => new Response("[]"));
+  });
   afterEach(() => {
     cleanup();
     vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
-  it("cycles through every mockup and wraps around", () => {
-    render(<Showcase />);
+  it("cycles through every mockup and wraps around", async () => {
+    await show();
     expect(visible()).toMatch(/cosmic soul/);
     tick();
     expect(visible()).toMatch(/galaxy logo/);
@@ -12236,22 +12999,32 @@ describe("Showcase", () => {
     expect(visible()).toMatch(/cosmic soul/);
   });
 
-  it("shows no carousel controls", () => {
-    render(<Showcase />);
+  it("shows no carousel controls", async () => {
+    await show();
     expect(screen.queryByRole("button")).toBeNull();
   });
 
-  it("does not rotate for visitors who prefer reduced motion", () => {
+  it("does not rotate for visitors who prefer reduced motion", async () => {
     vi.stubGlobal("matchMedia", () => ({ matches: true }));
-    render(<Showcase />);
+    await show();
     tick();
     expect(visible()).toMatch(/cosmic soul/);
+  });
+
+  it("rotates what was chosen in admin instead", async () => {
+    vi.stubGlobal("fetch", async () => new Response(JSON.stringify([{ name: "a.webp", alt: "Orbit hoodie" }, { name: "b.webp", alt: "Orbit cap" }])));
+    await show();
+    expect(visible()).toBe("Orbit hoodie");
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/api/hero/images/a.webp");
+    tick();
+    expect(visible()).toBe("Orbit cap");
   });
 });
 ASTROVA_EOF
 
 cat > frontend/src/components/Showcase.tsx <<'ASTROVA_EOF'
 import { useEffect, useState } from "react";
+import { fetchSlides, heroImageUrl } from "../api/hero";
 import galaxyTee from "../assets/mockup-galaxy-tee.webp";
 import hat from "../assets/mockup-hat.webp";
 import soulTee from "../assets/mockup-soul-tee.webp";
@@ -12263,7 +13036,7 @@ interface Slide {
   readonly alt: string;
 }
 
-// Add a product here and it joins the rotation. All images share one canvas size (1255x718).
+// Shown until something else is chosen under Admin > Hero
 const SLIDES: readonly Slide[] = [
   { name: "Cosmic soul tee", src: soulTee, alt: "ASTROVA cosmic soul T-shirt, front and back" },
   { name: "Galaxy logo tee", src: galaxyTee, alt: "ASTROVA galaxy logo T-shirt, front and back" },
@@ -12274,18 +13047,30 @@ export const SLIDE_MS = 5000;
 
 export default function Showcase() {
   const [active, setActive] = useState(0);
+  // null while we ask, so the built-in pictures don't flash before your own appear
+  const [slides, setSlides] = useState<readonly Slide[] | null>(null);
   const animations = useAnimations(); // off via Site settings or the device's reduced motion
 
   useEffect(() => {
-    if (!animations) return;
-    const timer = window.setInterval(() => setActive((i) => (i + 1) % SLIDES.length), SLIDE_MS);
+    let gone = false;
+    fetchSlides()
+      .then((chosen) => chosen.map((s) => ({ name: s.name, src: heroImageUrl(s.name), alt: s.alt })))
+      .catch(() => []) // the server being down must never leave the hero empty
+      .then((chosen) => !gone && setSlides(chosen.length ? chosen : SLIDES));
+    return () => { gone = true; };
+  }, []);
+
+  const count = slides?.length ?? 0;
+  useEffect(() => {
+    if (!animations || count < 2) return;
+    const timer = window.setInterval(() => setActive((i) => (i + 1) % count), SLIDE_MS);
     return () => window.clearInterval(timer);
-  }, [animations]);
+  }, [animations, count]);
 
   return (
     <section className="showcase" aria-label="Product previews">
       <div className="showcase__stage">
-        {SLIDES.map((slide, i) => (
+        {(slides ?? []).map((slide, i) => (
           <img
             key={slide.name}
             className={i === active ? "showcase__slide showcase__slide--active" : "showcase__slide"}
@@ -12521,10 +13306,13 @@ describe("About page", () => {
 ASTROVA_EOF
 
 cat > frontend/src/pages/About.tsx <<'ASTROVA_EOF'
+import mark from "../assets/mark.svg";
+
 /** The brand story. It's plain text on purpose: edit the sentences here to change the page. */
 export default function About() {
   return (
     <main className="about">
+      <img className="about__mark" src={mark} alt="" width="120" height="120" />
       <h1 className="about__title">About ASTROVA</h1>
       <p>
         ASTROVA is the artistic expression of near-death experiences (NDEs) and the ideas surrounding them. What began as
@@ -12572,7 +13360,7 @@ describe("Admin", () => {
     expect(heading("Metrics")).toBeInTheDocument();
     expect(heading("Manage Catalog")).not.toBeInTheDocument();
     const links = [...document.querySelectorAll(".admin-menu a")].map((a) => a.getAttribute("href"));
-    expect(links).toEqual(["#metrics", "#catalog", "#inventory"]); // nothing from the storefront menu
+    expect(links).toEqual(["#metrics", "#catalog", "#inventory", "#hero", "#emails"]); // nothing from the storefront menu
     window.location.hash = "catalog";
     expect(await screen.findByRole("heading", { name: "Manage Catalog" })).toBeInTheDocument();
     expect(heading("Metrics")).not.toBeInTheDocument();
@@ -12609,8 +13397,11 @@ ASTROVA_EOF
 cat > frontend/src/pages/Admin.tsx <<'ASTROVA_EOF'
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import { fetchMetrics, type Metrics } from "../api/admin";
+import wordmark from "../assets/wordmark.webp";
 import AdminHeader from "../components/AdminHeader";
 import EditInventory from "./EditInventory";
+import EmailList from "./EmailList";
+import HeroEditor from "./HeroEditor";
 import ManageCatalog from "./ManageCatalog";
 import { viewFromHash } from "./adminViews";
 
@@ -12671,8 +13462,11 @@ export default function Admin() {
   return (
     <>
       <AdminHeader signedIn={metrics !== null} view={view} onSearch={search} />
-      <main className="admin">
-        <h1 className="admin__title">ASTROVA Admin</h1>
+      <main className={metrics ? "admin" : "admin admin--door"}>
+        <h1 className="admin__title">
+          <img src={wordmark} alt="ASTROVA" width="1600" height="900" />
+          <span>Admin</span>
+        </h1>
 
         {!metrics ? (
           <form className="admin__login" onSubmit={handleSubmit}>
@@ -12688,7 +13482,7 @@ export default function Admin() {
               <button type="button" onClick={signOut}>Sign out</button>
             </div>
 
-            {/* All three stay loaded and only one shows, so a half typed product isn't lost */}
+            {/* All of these stay loaded and only one shows, so a half typed product isn't lost */}
             <section className="admin__section" hidden={view !== "metrics"}>
               <h2 className="admin__heading">Metrics</h2>
               <dl className="admin__cards">
@@ -12712,6 +13506,12 @@ export default function Admin() {
             </div>
             <div hidden={view !== "inventory"}>
               <EditInventory password={password} version={version} onChange={catalogChanged} query={query} onClearQuery={() => setQuery("")} />
+            </div>
+            <div hidden={view !== "hero"}>
+              <HeroEditor password={password} version={version} />
+            </div>
+            <div hidden={view !== "emails"}>
+              <EmailList password={password} version={version} />
             </div>
           </>
         )}
@@ -13209,6 +14009,335 @@ export default function EditInventory({ password, version, onChange, query = "",
             <ProductEditor product={p} password={password} onChange={onChange} />
           </div>
         ))}
+      </div>
+    </section>
+  );
+}
+ASTROVA_EOF
+
+cat > frontend/src/pages/EmailList.test.tsx <<'ASTROVA_EOF'
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import EmailList from "./EmailList";
+
+const reply = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
+
+function server(emails = ["a@example.com", "b@example.com"]) {
+  const calls = vi.fn(async (url: string, _init?: RequestInit) =>
+    url.endsWith("/admin/subscribers") ? reply({ emails, live: false }) : reply({ sent: 2, failed: 0, live: false }));
+  vi.stubGlobal("fetch", calls);
+  return calls;
+}
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+const write = () => {
+  fireEvent.change(screen.getByLabelText("Subject"), { target: { value: "New drop" } });
+  fireEvent.change(screen.getByLabelText("Message"), { target: { value: "It's here." } });
+};
+
+describe("EmailList", () => {
+  it("lists subscribers and only sends after you confirm the number", async () => {
+    const calls = server();
+    const confirm = vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValue(true);
+    render(<EmailList password="pw" version={0} />);
+    expect(await screen.findByText("a@example.com")).toBeInTheDocument();
+    write();
+    const send = screen.getByRole("button", { name: "Send to everyone (2)" });
+    fireEvent.click(send);
+    expect(confirm).toHaveBeenCalledWith(expect.stringContaining("to 2 people"));
+    expect(calls).toHaveBeenCalledTimes(1); // said no: only the list was loaded
+    fireEvent.click(send);
+    expect(await screen.findByRole("status")).toHaveTextContent("Sent to 2.");
+    const sent = calls.mock.calls.find(([url]) => url.endsWith("/newsletter/send"))!;
+    expect(JSON.parse(String(sent[1]!.body))).toEqual({ subject: "New drop", body: "It's here.", expected_count: 2 });
+    await waitFor(() => expect(screen.getByLabelText("Subject")).toHaveValue(""));
+  });
+
+  it("can't send to an empty list", async () => {
+    server([]);
+    render(<EmailList password="pw" version={0} />);
+    write();
+    expect(await screen.findByRole("button", { name: "Send to everyone (0)" })).toBeDisabled();
+  });
+});
+ASTROVA_EOF
+
+cat > frontend/src/pages/EmailList.tsx <<'ASTROVA_EOF'
+import { useEffect, useState, type FormEvent } from "react";
+import { fetchEmailList, removeSubscriber, sendTest, sendToEveryone, type EmailList as List } from "../api/admin-email";
+
+interface Props {
+  password: string;
+  version: number; // changes when the admin presses Refresh
+}
+
+/** Who has signed up, and a box to write to all of them from hello@astrovadept.com. */
+export default function EmailList({ password, version }: Props) {
+  const [list, setList] = useState<List | null>(null);
+  const [subject, setSubject] = useState("");
+  const [body, setBody] = useState("");
+  const [testTo, setTestTo] = useState("");
+  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function run(work: () => Promise<string>) {
+    setBusy(true);
+    setStatus("");
+    setError("");
+    try {
+      setStatus(await work());
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Something went wrong.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const reload = async () => setList(await fetchEmailList(password));
+
+  useEffect(() => {
+    reload().catch((e: Error) => setError(e.message));
+  }, [password, version]);
+
+  const count = list?.emails.length ?? 0;
+  const written = subject.trim() !== "" && body.trim() !== "";
+  const outcome = (live: boolean) => (live ? "" : " (test mode: saved in backend/outbox, not sent)");
+
+  function send(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!window.confirm(`Send "${subject.trim()}" to ${count} ${count === 1 ? "person" : "people"}? This can't be undone.`)) return;
+    void run(async () => {
+      try {
+        const done = await sendToEveryone(password, { subject, body }, count);
+        setSubject(""); // cleared, so a second click can't send it twice
+        setBody("");
+        const failed = done.failed ? ` ${done.failed} failed.` : "";
+        return `Sent to ${done.sent}.${failed}${outcome(done.live)}`;
+      } finally {
+        await reload();
+      }
+    });
+  }
+
+  function test() {
+    void run(async () => {
+      const done = await sendTest(password, { subject, body }, testTo);
+      return `Test sent to ${testTo}.${outcome(done.live)}`;
+    });
+  }
+
+  function remove(email: string) {
+    if (!window.confirm(`Remove ${email} from the list?`)) return;
+    void run(async () => {
+      await removeSubscriber(password, email);
+      await reload();
+      return "Removed.";
+    });
+  }
+
+  return (
+    <section className="admin__section">
+      <h2 className="admin__heading">Email List</h2>
+      <div className="admin__body">
+        {list && !list.live && (
+          <p className="admin__note">Test mode: emails are saved to the backend/outbox folder. Nothing is really sent.</p>
+        )}
+
+        <form className="compose" onSubmit={send}>
+          <p className="compose__from">From: ASTROVA DEPT. &lt;hello@astrovadept.com&gt;</p>
+          <label>Subject<input value={subject} maxLength={150} required onChange={(e) => setSubject(e.target.value)} /></label>
+          <label>Message<textarea value={body} rows={9} maxLength={20000} required onChange={(e) => setBody(e.target.value)} /></label>
+          <p className="admin__note">Your mailing address and an unsubscribe link are added to the bottom.</p>
+          <div className="compose__test">
+            <label>Send a test to<input type="email" value={testTo} onChange={(e) => setTestTo(e.target.value)} /></label>
+            <button type="button" disabled={busy || !written || !testTo.includes("@")} onClick={test}>Send test</button>
+          </div>
+          <button type="submit" className="compose__send" disabled={busy || !written || count === 0}>
+            Send to everyone ({count})
+          </button>
+          {status && <p role="status">{status}</p>}
+          {error && <p role="alert">{error}</p>}
+        </form>
+
+        <h3>{count} on the list</h3>
+        <ul className="subscribers">
+          {list?.emails.map((email) => (
+            <li key={email}>
+              <span>{email}</span>
+              <button type="button" disabled={busy} aria-label={`Remove ${email}`} onClick={() => remove(email)}>Remove</button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+ASTROVA_EOF
+
+cat > frontend/src/pages/HeroEditor.test.tsx <<'ASTROVA_EOF'
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import HeroEditor from "./HeroEditor";
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+describe("HeroEditor", () => {
+  it("saves a chosen collection", async () => {
+    const calls = vi.fn(async (url: string, init?: RequestInit) =>
+      new Response(JSON.stringify(
+        url.endsWith("/collections") ? ["Orbit"]
+          : init?.method === "PUT" ? { source: "collection", collection: "Orbit", images: [] }
+          : { source: "default", collection: "", images: [] },
+      )));
+    vi.stubGlobal("fetch", calls);
+    render(<HeroEditor password="pw" version={0} />);
+    await waitFor(() => expect(screen.getByRole("radio", { name: "A collection" })).toBeEnabled());
+    fireEvent.click(screen.getByRole("radio", { name: "A collection" }));
+    const save = screen.getByRole("button", { name: "Save hero" });
+    expect(save).toBeDisabled();
+    await screen.findByRole("option", { name: "Orbit" });
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "Orbit" } });
+    fireEvent.click(save);
+    expect(await screen.findByRole("status")).toHaveTextContent("Saved");
+    const put = calls.mock.calls.find(([, init]) => init?.method === "PUT")!;
+    expect(JSON.parse(String(put[1]!.body))).toEqual({ source: "collection", collection: "Orbit" });
+  });
+});
+ASTROVA_EOF
+
+cat > frontend/src/pages/HeroEditor.tsx <<'ASTROVA_EOF'
+import { useEffect, useState, type ChangeEvent } from "react";
+import {
+  chooseHero, deleteHeroImage, fetchHeroSettings, heroImageUrl, uploadHeroImages,
+  type HeroSettings, type HeroSource,
+} from "../api/hero";
+
+const API_URL: string = import.meta.env.VITE_API_URL ?? "/api";
+const CHOICES: { source: HeroSource; label: string }[] = [
+  { source: "default", label: "Built-in mock ups" },
+  { source: "collection", label: "A collection" },
+  { source: "custom", label: "My own mock ups" },
+];
+
+interface Props {
+  password: string;
+  version: number; // collections may have changed
+}
+
+/** Chooses what rotates on the right side of the home page. */
+export default function HeroEditor({ password, version }: Props) {
+  const [saved, setSaved] = useState<HeroSettings | null>(null);
+  const [source, setSource] = useState<HeroSource>("default");
+  const [collection, setCollection] = useState("");
+  const [collections, setCollections] = useState<string[]>([]);
+  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    fetchHeroSettings(password).then(
+      (settings) => {
+        setSaved(settings);
+        setSource(settings.source);
+        setCollection(settings.collection);
+      },
+      (e: Error) => setError(e.message),
+    );
+  }, [password]);
+
+  useEffect(() => {
+    fetch(`${API_URL}/collections`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((names: unknown) => setCollections(Array.isArray(names) ? (names as string[]) : []))
+      .catch(() => setCollections([]));
+  }, [version]);
+
+  async function run(work: () => Promise<HeroSettings>, done: string) {
+    setBusy(true);
+    setStatus("");
+    setError("");
+    try {
+      setSaved(await work());
+      setStatus(done);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Something went wrong.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function upload(event: ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(event.target.files ?? []);
+    event.target.value = ""; // so the same file can be picked again
+    if (files.length) void run(() => uploadHeroImages(password, files), "Uploaded.");
+  }
+
+  const images = saved?.images ?? [];
+  const incomplete = (source === "collection" && !collection) || (source === "custom" && images.length === 0);
+
+  return (
+    <section className="admin__section">
+      <h2 className="admin__heading">Hero</h2>
+      <div className="admin__body">
+        <p className="admin__note">What rotates on the right side of your home page.</p>
+
+        <fieldset className="hero-choice" disabled={!saved}>
+          <legend>Show</legend>
+          {CHOICES.map((c) => (
+            <label key={c.source}>
+              <input type="radio" name="hero-source" checked={source === c.source} onChange={() => setSource(c.source)} />
+              {c.label}
+            </label>
+          ))}
+        </fieldset>
+
+        {source === "collection" && (
+          <label className="hero-choice__collection">
+            Collection
+            <select value={collection} onChange={(e) => setCollection(e.target.value)}>
+              <option value="">Choose one</option>
+              {collections.map((name) => <option key={name}>{name}</option>)}
+            </select>
+            <span className="admin__note">Shows the first photo of each product in it (up to 8).</span>
+          </label>
+        )}
+
+        {source === "custom" && (
+          <div className="hero-mockups">
+            <p className="admin__note">Up to 8. A transparent or black background looks best on the black hero.</p>
+            <ul>
+              {images.map((name, i) => (
+                <li key={name}>
+                  <img src={heroImageUrl(name)} alt={`Mock up ${i + 1}`} />
+                  <button type="button" disabled={busy} aria-label={`Delete mock up ${i + 1}`}
+                    onClick={() => window.confirm("Delete this mock up?") && void run(() => deleteHeroImage(password, name), "Deleted.")}>
+                    Delete
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <label className="hero-mockups__add">
+              Add mock ups
+              <input type="file" multiple accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={upload} />
+            </label>
+          </div>
+        )}
+
+        <button type="submit" className="hero-choice__save" disabled={busy || incomplete}
+          onClick={() => void run(() => chooseHero(password, source, collection), "Saved. Your home page is updated.")}>
+          Save hero
+        </button>
+        {status && <p role="status">{status}</p>}
+        {error && <p role="alert">{error}</p>}
       </div>
     </section>
   );
@@ -14061,6 +15190,8 @@ export const ADMIN_VIEWS = [
   { id: "metrics", label: "Metrics" },
   { id: "catalog", label: "Manage Catalog" },
   { id: "inventory", label: "Edit Catalog and Inventory" },
+  { id: "hero", label: "Hero" },
+  { id: "emails", label: "Email List" },
 ] as const;
 
 export type AdminView = (typeof ADMIN_VIEWS)[number]["id"];
@@ -14124,15 +15255,17 @@ cat > frontend/src/styles.css <<'ASTROVA_EOF'
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* Black behind everything, so a phone's status bar area and the pull-down bounce match the top bar */
+html { background: var(--black); }
 body {
-  background: var(--white);
+  background: var(--black);
   color: var(--ink);
   font-family: var(--sans);
   font-weight: 400;
   line-height: 1.6;
 }
 
-#root { display: flex; flex-direction: column; min-height: 100svh; }
+#root { display: flex; flex-direction: column; min-height: 100svh; background: var(--white); }
 /* Header plus page. The page stretches, so a short one still pushes the footer down. */
 .page, .first-screen { display: flex; flex-direction: column; flex: 1 0 auto; }
 .first-screen { min-height: 100svh; } /* desktop: the hero fills the whole screen */
@@ -14235,8 +15368,8 @@ h1 { width: 100%; }
 .hero__galaxy img { position: absolute; top: -40px; left: 50%; width: 120px; height: calc(100% + 80px); max-width: none; transform: translateX(-50%) rotate(8deg); }
 .showcase { width: 100%; max-width: 900px; justify-self: center; min-width: 0; }
 /* Slides are stacked in one grid cell and crossfade. The inner edge fades into the black. */
-.showcase__stage { display: grid; mask-image: linear-gradient(to right, transparent, #000 16%); }
-.showcase__slide { grid-area: 1 / 1; width: 100%; height: auto; opacity: 0; transform: scale(0.97); transition: opacity 1.2s ease, transform 1.2s ease; }
+.showcase__stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); aspect-ratio: 1255 / 718; mask-image: linear-gradient(to right, transparent, #000 16%); }
+.showcase__slide { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; object-fit: contain; opacity: 0; transform: scale(0.97); transition: opacity 1.2s ease, transform 1.2s ease; }
 .showcase__slide--active { opacity: 1; transform: none; }
 
 /* Narrow screens: one column, logo on top and products at the bottom */
@@ -14573,6 +15706,38 @@ label.photos__add { position: relative; display: grid; place-content: center; ju
 .about .about__tagline { margin: 40px 0 0; font-family: var(--serif); font-size: clamp(15px, 1.8vw, 20px); letter-spacing: 0.35em; text-transform: uppercase; }
 @media (max-width: 800px) { .about { padding: 48px 22px 64px; } .about p { font-size: 16px; } }
 
+/* The mark is drawn white for the black top bar; here it's turned black */
+.about__mark { width: 120px; height: 120px; margin: 0 auto 20px; filter: brightness(0); }
+
+/* ---------- Admin: Email List and Hero ---------- */
+.admin__note { color: var(--muted); font-size: 14px; margin: 8px 0; }
+.compose { display: grid; gap: 14px; margin: 16px 0 32px; }
+.compose label, .hero-choice__collection { display: grid; gap: 6px; font-size: 14px; }
+.compose input, .compose textarea, .hero-choice__collection select { width: 100%; min-width: 0; padding: 10px 12px; font: inherit; font-size: 16px; border: 1px solid #b9b9c0; border-radius: 6px; background: var(--white); color: var(--ink); }
+.compose textarea { resize: vertical; }
+.compose__from { font-size: 14px; }
+.compose__test { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.compose__test label { flex: 1 1 220px; }
+.admin .compose button, .admin .subscribers button, .admin .hero-choice__save, .admin .hero-mockups button { padding: 10px 16px; font: inherit; font-size: 14px; border: 1px solid var(--ink); border-radius: 999px; background: none; color: var(--ink); cursor: pointer; }
+.admin .compose .compose__send, .admin .hero-choice__save { background: var(--ink); color: var(--white); }
+.admin .compose button:disabled, .admin .hero-choice__save:disabled { opacity: 0.4; cursor: default; }
+.subscribers { list-style: none; margin-top: 8px; }
+.subscribers li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.subscribers span { min-width: 0; overflow-wrap: anywhere; }
+.admin .subscribers button { flex: none; padding: 6px 12px; }
+.hero-choice { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 16px 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.hero-choice legend { padding: 0 6px; font-size: 13px; }
+.hero-choice label { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.hero-mockups ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 12px 0; list-style: none; }
+.hero-mockups li { display: grid; gap: 8px; justify-items: center; }
+.hero-mockups img { width: 100%; aspect-ratio: 1255 / 718; object-fit: contain; background: var(--black); border-radius: 6px; }
+.hero-mockups__add { position: relative; display: inline-block; padding: 12px 20px; border: 1px dashed #8d8d95; border-radius: 8px; font-size: 14px; cursor: pointer; }
+.hero-mockups__add input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.hero-mockups__add:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.admin__body { padding: 0 20px 24px; }
+@media (max-width: 800px) { .admin__body { padding: 0 14px 20px; } }
+.hero-choice__save { display: block; margin-top: 20px; }
+
 /* ---------- Footer reveal on scroll ---------- */
 .footer { transition: opacity 0.7s ease, transform 0.7s ease; }
 .footer--waiting { opacity: 0; transform: translateY(48px); }
@@ -14589,6 +15754,63 @@ label.photos__add { position: relative; display: grid; place-content: center; ju
 [hidden] { display: none !important; }
 .admin-menu__panel a[aria-current="page"] { color: var(--white); text-decoration: underline; text-underline-offset: 6px; }
 .inventory__query { padding-bottom: 12px; font-size: 14px; }
+
+/* ---------- Admin, in the brand's black and silver ---------- */
+/* Signed in: soft silver with white cards. Most admin rules use these names, so they re-colour the panel */
+.admin { --ink: #141418; --white: #ffffff; --muted: #5c5c66; --line: #dcdce3; color-scheme: light; color: var(--ink); accent-color: var(--ink); padding-top: 28px; }
+#root:has(.admin) { background: linear-gradient(180deg, #d9d9df, #ececf0 420px); }
+.admin-header { border-bottom: 1px solid #1d1d22; }
+
+.admin__title { display: grid; justify-items: center; gap: 0; margin-bottom: 28px; }
+.admin__title img { width: min(300px, 72%); height: auto; margin-bottom: -6px; filter: brightness(0.12); }
+.admin__title span { font-family: var(--serif); font-size: 13px; letter-spacing: 0.7em; text-indent: 0.7em; text-transform: uppercase; color: var(--muted); }
+
+.admin__actions { justify-content: center; }
+.admin .admin__actions button { padding: 7px 18px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; border-radius: 999px; }
+
+.admin__section { border-color: var(--line); border-radius: 14px; background: var(--white); box-shadow: 0 10px 30px rgb(20 20 30 / 0.08); overflow: hidden; }
+.admin__heading { position: relative; padding: 22px 20px 26px; font-size: 24px; letter-spacing: 0.22em; text-transform: uppercase; text-align: center; }
+/* The galaxy line from the home page, under each heading, darkened to show on white */
+.admin__heading::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 2px; height: 22px; background: url("./assets/galaxy-horizontal-still.svg") center / 100% 100% no-repeat; filter: brightness(0.35); }
+.admin h3, .admin legend, .admin__table caption { letter-spacing: 0.1em; }
+
+.admin input:focus, .admin select:focus, .admin textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgb(20 20 24 / 0.12); }
+
+.admin button[type="submit"] { letter-spacing: 0.14em; text-transform: uppercase; font-size: 13px; border-color: var(--ink); }
+
+.admin__cards div { border-color: var(--line); border-radius: 12px; text-align: center; background: #f6f6f8; }
+.admin__cards div::before { content: "✦"; display: block; color: var(--muted); font-size: 12px; }
+.admin__cards dt { letter-spacing: 0.2em; text-transform: uppercase; font-size: 11px; }
+.admin__cards dd { font-family: var(--serif); font-size: 46px; line-height: 1.2; }
+
+/* The live preview keeps its own frame so it reads as the store */
+.admin .preview { padding: 14px; border: 1px solid var(--line); border-radius: 14px; }
+
+/* The sign in screen stays black and silver */
+.admin--door { --ink: #e6e6ea; --white: #0b0b0e; --muted: #9a9aa4; --line: #2a2a31; color-scheme: dark; padding-top: 12svh; }
+#root:has(.admin--door) { background: radial-gradient(ellipse 80% 420px at 50% 0, #17171d, transparent), var(--black); }
+.admin--door .admin__title img { filter: none; }
+.admin--door .admin__login { padding: 28px 24px; border: 1px solid var(--line); border-radius: 14px; background: #0f0f13; text-align: center; }
+.admin--door label { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+.admin.admin--door input { text-align: center; background: #070709; border-color: #34343c; color: var(--ink); }
+.admin.admin--door input:focus { border-color: var(--silver); box-shadow: 0 0 14px rgb(217 217 220 / 0.18); }
+.admin.admin--door button[type="submit"] { background: var(--silver); border-color: var(--silver); color: var(--black); }
+.admin.admin--door button[type="submit"]:hover:enabled { background: #fff; box-shadow: 0 0 18px rgb(217 217 220 / 0.35); }
+
+.admin-menu__panel { border-radius: 12px; box-shadow: 0 18px 40px rgb(0 0 0 / 0.6); }
+.admin-menu__panel a { font-family: var(--serif); font-size: 19px; letter-spacing: 0.06em; }
+.admin-menu__panel a[aria-current="page"] { text-decoration: none; }
+.admin-menu__panel a[aria-current="page"]::before { content: "✦ "; color: var(--silver); }
+
+.admin .photos button.photos__remove, .admin .photos button.photos__remove:hover:enabled { background: var(--black); border-color: var(--black); color: #fff; }
+.admin .menu-search { background: #070709; }
+.admin .menu-search input { color: #fff; }
+.admin .menu-search input { border: 0; box-shadow: none; background: none; padding: 0; }
+.admin .menu-search .menu-search__clear { border: 0; padding: 0; }
+.admin .menu-search .menu-search__go { padding: 0; border: 0; background: var(--silver); color: var(--black); }
+.admin-header > details { color: var(--silver); }
+/* the tile keeps its own shape instead of stretching to the photo beside it, which made it too wide */
+.photos ul label.photos__add { align-self: start; width: 100%; min-width: 0; }
 ASTROVA_EOF
 
 cat > frontend/vite.config.ts <<'ASTROVA_EOF'
@@ -14626,6 +15848,6 @@ cat <<'ASTROVA_EOF'
   git rm --cached --ignore-unmatch update-astrovadept.sh   # scripts don't belong in the repo
   git add -A
   git status        # check: no .db, .env or .sh files being added
-  git commit -m "Add an About page"
+  git commit -m "Add email list and hero editor, brand the admin panel, and update About and mobile top"
   git push origin dev
 ASTROVA_EOF

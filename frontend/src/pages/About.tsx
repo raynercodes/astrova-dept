@@ -1,7 +1,10 @@
+import mark from "../assets/mark.svg";
+
 /** The brand story. It's plain text on purpose: edit the sentences here to change the page. */
 export default function About() {
   return (
     <main className="about">
+      <img className="about__mark" src={mark} alt="" width="120" height="120" />
       <h1 className="about__title">About ASTROVA</h1>
       <p>
         ASTROVA is the artistic expression of near-death experiences (NDEs) and the ideas surrounding them. What began as

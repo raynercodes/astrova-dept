@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 interface Props {
   /** Handle the search here instead of opening the shop (the admin panel does this). */
   onSearch?: (query: string) => void;
-  /** "menu" is the rounded search inside the store's 3-line menu. */
+  /** "menu" is the rounded search inside the 3-line menus. */
   variant?: "plain" | "menu";
 }
 
@@ -17,10 +17,10 @@ export default function SearchForm({ onSearch, variant = "plain" }: Props) {
 
   if (variant === "menu") {
     return (
-      <form className="menu-search" role="search" action="/shop">
+      <form className="menu-search" role="search" action="/shop" onSubmit={handleSubmit}>
         <svg className="menu-search__lens" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="M15.7 15.7 21 21" /></svg>
         {/* enterKeyHint puts "Search" on the phone keyboard's return key */}
-        <input type="search" name="q" aria-label="Search products" placeholder="Search the store" enterKeyHint="search" maxLength={100} required />
+        <input type="search" name="q" aria-label="Search products" placeholder={onSearch ? "Search" : "Search the store"} enterKeyHint="search" maxLength={100} required />
         {/* A reset button empties the box with no extra code; CSS hides it while the box is empty */}
         <button type="reset" className="menu-search__clear" aria-label="Clear search">×</button>
         <button type="submit" className="menu-search__go" aria-label="Search">

@@ -19,3 +19,5 @@ setup-*.sh
 update-*.sh
 # Product photos uploaded through the admin panel (local development only)
 uploads/
+# Test emails written on your computer: they contain real addresses
+outbox/

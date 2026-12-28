@@ -46,3 +46,5 @@ export STRIPE_SECRET_KEY=sk_test_...   # never commit it
 
 Test card: 4242 4242 4242 4242, any future date, any CVC. Paid orders appear in the Stripe
 dashboard; the site does not keep its own order records yet (that needs a Stripe webhook).
+
+See app/config.py for the email settings; by default emails go to backend/outbox/ and nothing is sent.

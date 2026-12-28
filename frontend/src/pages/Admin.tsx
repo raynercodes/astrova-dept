@@ -1,7 +1,10 @@
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import { fetchMetrics, type Metrics } from "../api/admin";
+import wordmark from "../assets/wordmark.webp";
 import AdminHeader from "../components/AdminHeader";
 import EditInventory from "./EditInventory";
+import EmailList from "./EmailList";
+import HeroEditor from "./HeroEditor";
 import ManageCatalog from "./ManageCatalog";
 import { viewFromHash } from "./adminViews";
 
@@ -62,8 +65,11 @@ export default function Admin() {
   return (
     <>
       <AdminHeader signedIn={metrics !== null} view={view} onSearch={search} />
-      <main className="admin">
-        <h1 className="admin__title">ASTROVA Admin</h1>
+      <main className={metrics ? "admin" : "admin admin--door"}>
+        <h1 className="admin__title">
+          <img src={wordmark} alt="ASTROVA" width="1600" height="900" />
+          <span>Admin</span>
+        </h1>
 
         {!metrics ? (
           <form className="admin__login" onSubmit={handleSubmit}>
@@ -79,7 +85,7 @@ export default function Admin() {
               <button type="button" onClick={signOut}>Sign out</button>
             </div>
 
-            {/* All three stay loaded and only one shows, so a half typed product isn't lost */}
+            {/* All of these stay loaded and only one shows, so a half typed product isn't lost */}
             <section className="admin__section" hidden={view !== "metrics"}>
               <h2 className="admin__heading">Metrics</h2>
               <dl className="admin__cards">
@@ -103,6 +109,12 @@ export default function Admin() {
             </div>
             <div hidden={view !== "inventory"}>
               <EditInventory password={password} version={version} onChange={catalogChanged} query={query} onClearQuery={() => setQuery("")} />
+            </div>
+            <div hidden={view !== "hero"}>
+              <HeroEditor password={password} version={version} />
+            </div>
+            <div hidden={view !== "emails"}>
+              <EmailList password={password} version={version} />
             </div>
           </>
         )}

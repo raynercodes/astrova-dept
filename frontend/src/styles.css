@@ -12,15 +12,17 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* Black behind everything, so a phone's status bar area and the pull-down bounce match the top bar */
+html { background: var(--black); }
 body {
-  background: var(--white);
+  background: var(--black);
   color: var(--ink);
   font-family: var(--sans);
   font-weight: 400;
   line-height: 1.6;
 }
 
-#root { display: flex; flex-direction: column; min-height: 100svh; }
+#root { display: flex; flex-direction: column; min-height: 100svh; background: var(--white); }
 /* Header plus page. The page stretches, so a short one still pushes the footer down. */
 .page, .first-screen { display: flex; flex-direction: column; flex: 1 0 auto; }
 .first-screen { min-height: 100svh; } /* desktop: the hero fills the whole screen */
@@ -123,8 +125,8 @@ h1 { width: 100%; }
 .hero__galaxy img { position: absolute; top: -40px; left: 50%; width: 120px; height: calc(100% + 80px); max-width: none; transform: translateX(-50%) rotate(8deg); }
 .showcase { width: 100%; max-width: 900px; justify-self: center; min-width: 0; }
 /* Slides are stacked in one grid cell and crossfade. The inner edge fades into the black. */
-.showcase__stage { display: grid; mask-image: linear-gradient(to right, transparent, #000 16%); }
-.showcase__slide { grid-area: 1 / 1; width: 100%; height: auto; opacity: 0; transform: scale(0.97); transition: opacity 1.2s ease, transform 1.2s ease; }
+.showcase__stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); aspect-ratio: 1255 / 718; mask-image: linear-gradient(to right, transparent, #000 16%); }
+.showcase__slide { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; object-fit: contain; opacity: 0; transform: scale(0.97); transition: opacity 1.2s ease, transform 1.2s ease; }
 .showcase__slide--active { opacity: 1; transform: none; }
 
 /* Narrow screens: one column, logo on top and products at the bottom */
@@ -461,6 +463,38 @@ label.photos__add { position: relative; display: grid; place-content: center; ju
 .about .about__tagline { margin: 40px 0 0; font-family: var(--serif); font-size: clamp(15px, 1.8vw, 20px); letter-spacing: 0.35em; text-transform: uppercase; }
 @media (max-width: 800px) { .about { padding: 48px 22px 64px; } .about p { font-size: 16px; } }
 
+/* The mark is drawn white for the black top bar; here it's turned black */
+.about__mark { width: 120px; height: 120px; margin: 0 auto 20px; filter: brightness(0); }
+
+/* ---------- Admin: Email List and Hero ---------- */
+.admin__note { color: var(--muted); font-size: 14px; margin: 8px 0; }
+.compose { display: grid; gap: 14px; margin: 16px 0 32px; }
+.compose label, .hero-choice__collection { display: grid; gap: 6px; font-size: 14px; }
+.compose input, .compose textarea, .hero-choice__collection select { width: 100%; min-width: 0; padding: 10px 12px; font: inherit; font-size: 16px; border: 1px solid #b9b9c0; border-radius: 6px; background: var(--white); color: var(--ink); }
+.compose textarea { resize: vertical; }
+.compose__from { font-size: 14px; }
+.compose__test { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.compose__test label { flex: 1 1 220px; }
+.admin .compose button, .admin .subscribers button, .admin .hero-choice__save, .admin .hero-mockups button { padding: 10px 16px; font: inherit; font-size: 14px; border: 1px solid var(--ink); border-radius: 999px; background: none; color: var(--ink); cursor: pointer; }
+.admin .compose .compose__send, .admin .hero-choice__save { background: var(--ink); color: var(--white); }
+.admin .compose button:disabled, .admin .hero-choice__save:disabled { opacity: 0.4; cursor: default; }
+.subscribers { list-style: none; margin-top: 8px; }
+.subscribers li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.subscribers span { min-width: 0; overflow-wrap: anywhere; }
+.admin .subscribers button { flex: none; padding: 6px 12px; }
+.hero-choice { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 16px 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.hero-choice legend { padding: 0 6px; font-size: 13px; }
+.hero-choice label { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.hero-mockups ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 12px 0; list-style: none; }
+.hero-mockups li { display: grid; gap: 8px; justify-items: center; }
+.hero-mockups img { width: 100%; aspect-ratio: 1255 / 718; object-fit: contain; background: var(--black); border-radius: 6px; }
+.hero-mockups__add { position: relative; display: inline-block; padding: 12px 20px; border: 1px dashed #8d8d95; border-radius: 8px; font-size: 14px; cursor: pointer; }
+.hero-mockups__add input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.hero-mockups__add:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.admin__body { padding: 0 20px 24px; }
+@media (max-width: 800px) { .admin__body { padding: 0 14px 20px; } }
+.hero-choice__save { display: block; margin-top: 20px; }
+
 /* ---------- Footer reveal on scroll ---------- */
 .footer { transition: opacity 0.7s ease, transform 0.7s ease; }
 .footer--waiting { opacity: 0; transform: translateY(48px); }
@@ -477,3 +511,60 @@ label.photos__add { position: relative; display: grid; place-content: center; ju
 [hidden] { display: none !important; }
 .admin-menu__panel a[aria-current="page"] { color: var(--white); text-decoration: underline; text-underline-offset: 6px; }
 .inventory__query { padding-bottom: 12px; font-size: 14px; }
+
+/* ---------- Admin, in the brand's black and silver ---------- */
+/* Signed in: soft silver with white cards. Most admin rules use these names, so they re-colour the panel */
+.admin { --ink: #141418; --white: #ffffff; --muted: #5c5c66; --line: #dcdce3; color-scheme: light; color: var(--ink); accent-color: var(--ink); padding-top: 28px; }
+#root:has(.admin) { background: linear-gradient(180deg, #d9d9df, #ececf0 420px); }
+.admin-header { border-bottom: 1px solid #1d1d22; }
+
+.admin__title { display: grid; justify-items: center; gap: 0; margin-bottom: 28px; }
+.admin__title img { width: min(300px, 72%); height: auto; margin-bottom: -6px; filter: brightness(0.12); }
+.admin__title span { font-family: var(--serif); font-size: 13px; letter-spacing: 0.7em; text-indent: 0.7em; text-transform: uppercase; color: var(--muted); }
+
+.admin__actions { justify-content: center; }
+.admin .admin__actions button { padding: 7px 18px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; border-radius: 999px; }
+
+.admin__section { border-color: var(--line); border-radius: 14px; background: var(--white); box-shadow: 0 10px 30px rgb(20 20 30 / 0.08); overflow: hidden; }
+.admin__heading { position: relative; padding: 22px 20px 26px; font-size: 24px; letter-spacing: 0.22em; text-transform: uppercase; text-align: center; }
+/* The galaxy line from the home page, under each heading, darkened to show on white */
+.admin__heading::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 2px; height: 22px; background: url("./assets/galaxy-horizontal-still.svg") center / 100% 100% no-repeat; filter: brightness(0.35); }
+.admin h3, .admin legend, .admin__table caption { letter-spacing: 0.1em; }
+
+.admin input:focus, .admin select:focus, .admin textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgb(20 20 24 / 0.12); }
+
+.admin button[type="submit"] { letter-spacing: 0.14em; text-transform: uppercase; font-size: 13px; border-color: var(--ink); }
+
+.admin__cards div { border-color: var(--line); border-radius: 12px; text-align: center; background: #f6f6f8; }
+.admin__cards div::before { content: "✦"; display: block; color: var(--muted); font-size: 12px; }
+.admin__cards dt { letter-spacing: 0.2em; text-transform: uppercase; font-size: 11px; }
+.admin__cards dd { font-family: var(--serif); font-size: 46px; line-height: 1.2; }
+
+/* The live preview keeps its own frame so it reads as the store */
+.admin .preview { padding: 14px; border: 1px solid var(--line); border-radius: 14px; }
+
+/* The sign in screen stays black and silver */
+.admin--door { --ink: #e6e6ea; --white: #0b0b0e; --muted: #9a9aa4; --line: #2a2a31; color-scheme: dark; padding-top: 12svh; }
+#root:has(.admin--door) { background: radial-gradient(ellipse 80% 420px at 50% 0, #17171d, transparent), var(--black); }
+.admin--door .admin__title img { filter: none; }
+.admin--door .admin__login { padding: 28px 24px; border: 1px solid var(--line); border-radius: 14px; background: #0f0f13; text-align: center; }
+.admin--door label { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+.admin.admin--door input { text-align: center; background: #070709; border-color: #34343c; color: var(--ink); }
+.admin.admin--door input:focus { border-color: var(--silver); box-shadow: 0 0 14px rgb(217 217 220 / 0.18); }
+.admin.admin--door button[type="submit"] { background: var(--silver); border-color: var(--silver); color: var(--black); }
+.admin.admin--door button[type="submit"]:hover:enabled { background: #fff; box-shadow: 0 0 18px rgb(217 217 220 / 0.35); }
+
+.admin-menu__panel { border-radius: 12px; box-shadow: 0 18px 40px rgb(0 0 0 / 0.6); }
+.admin-menu__panel a { font-family: var(--serif); font-size: 19px; letter-spacing: 0.06em; }
+.admin-menu__panel a[aria-current="page"] { text-decoration: none; }
+.admin-menu__panel a[aria-current="page"]::before { content: "✦ "; color: var(--silver); }
+
+.admin .photos button.photos__remove, .admin .photos button.photos__remove:hover:enabled { background: var(--black); border-color: var(--black); color: #fff; }
+.admin .menu-search { background: #070709; }
+.admin .menu-search input { color: #fff; }
+.admin .menu-search input { border: 0; box-shadow: none; background: none; padding: 0; }
+.admin .menu-search .menu-search__clear { border: 0; padding: 0; }
+.admin .menu-search .menu-search__go { padding: 0; border: 0; background: var(--silver); color: var(--black); }
+.admin-header > details { color: var(--silver); }
+/* the tile keeps its own shape instead of stretching to the photo beside it, which made it too wide */
+.photos ul label.photos__add { align-self: start; width: 100%; min-width: 0; }

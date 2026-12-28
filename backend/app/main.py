@@ -13,8 +13,11 @@ from app.catalog import catalog_router
 from app.checkout import checkout_router
 from app.config import Settings, load_settings
 from app.errors import AstrovaError, ServiceUnavailableError
+from app.hero import HeroStore, SqliteHeroStore, hero_router
 from app.images import ImageStore, LocalImageStore
+from app.mailer import EmailSender, OutboxSender, SesSender
 from app.metrics import Metrics, build_metrics
+from app.newsletter import newsletter_router
 from app.payments import PaymentGateway, StripeGateway
 from app.products import ProductStore, SqliteProductStore
 from app.schemas import SubscribeRequest
@@ -30,6 +33,8 @@ def create_app(
     products: ProductStore | None = None,
     images: ImageStore | None = None,
     gateway: PaymentGateway | None = None,
+    sender: EmailSender | None = None,
+    hero: HeroStore | None = None,
 ) -> FastAPI:
     """App factory: tests can pass their own settings and stores."""
     settings = settings or load_settings()
@@ -44,6 +49,13 @@ def create_app(
 
     if gateway is None and settings.stripe_secret_key:
         gateway = StripeGateway(settings.stripe_secret_key)
+
+    if hero is None and settings.catalog_db:
+        hero = SqliteHeroStore(Path(settings.catalog_db))
+    if sender is None and settings.email_provider == "ses":
+        sender = SesSender(settings.email_from)
+    if sender is None and settings.email_provider == "outbox":
+        sender = OutboxSender(Path(settings.outbox_dir), settings.email_from)
 
     # Interactive docs are handy in dev and unnecessary surface area in prod
     is_prod = settings.environment == "prod"
@@ -98,6 +110,12 @@ def create_app(
         return build_metrics(store.counts_by_day(), datetime.now(timezone.utc).date())
 
     app.include_router(catalog_router(products, images, admin_guard(settings)))
+
+    app.include_router(hero_router(hero, products, images, admin_guard(settings)))
+
+    app.include_router(
+        newsletter_router(store, sender, admin_guard(settings), settings.public_api_url, settings.mailing_address)
+    )
 
     app.include_router(checkout_router(products, gateway, settings.site_url))
 
