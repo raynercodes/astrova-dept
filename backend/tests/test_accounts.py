@@ -41,9 +41,9 @@ def test_cookie_is_locked_down(tmp_path: Path) -> None:
 
 
 def test_short_password_is_refused(tmp_path: Path) -> None:
-    response = make_client(tmp_path).post("/account/signup", json={**LOGIN, "password": "a" * 14})
+    response = make_client(tmp_path).post("/account/signup", json={**LOGIN, "password": "a" * 7})
     assert response.status_code == 422
-    assert "a" * 14 not in response.text  # never echo a password back
+    assert "a" * 7 not in response.text  # never echo a password back
 
 
 def test_second_signup_does_not_replace_the_password(tmp_path: Path) -> None:

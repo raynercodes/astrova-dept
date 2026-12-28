@@ -13,6 +13,7 @@ export default function CheckoutSuccess() {
       <h1 className="shop__title">Thank you.</h1>
       <p>Your order is in.</p>
       <p><a className="button-dark" href="/shop">Keep shopping</a></p>
+      <p><a href="/orders">View your orders</a></p>
     </main>
   );
 }

@@ -1,5 +1,6 @@
 """API entry point. `app` runs locally with uvicorn; `handler` runs on AWS Lambda."""
 import logging
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -19,6 +20,7 @@ from app.images import ImageStore, LocalImageStore
 from app.mailer import EmailSender, OutboxSender, SesSender
 from app.metrics import Metrics, build_metrics
 from app.newsletter import newsletter_router
+from app.orders import OrderStore, SqliteOrderStore, order_router
 from app.payments import PaymentGateway, StripeGateway
 from app.products import ProductStore, SqliteProductStore
 from app.schemas import SubscribeRequest
@@ -37,6 +39,7 @@ def create_app(
     sender: EmailSender | None = None,
     hero: HeroStore | None = None,
     accounts: AccountStore | None = None,
+    orders: OrderStore | None = None,
 ) -> FastAPI:
     """App factory: tests can pass their own settings and stores."""
     settings = settings or load_settings()
@@ -61,6 +64,8 @@ def create_app(
 
     if accounts is None and settings.accounts_db:
         accounts = SqliteAccountStore(Path(settings.accounts_db))
+    if orders is None and settings.accounts_db:
+        orders = SqliteOrderStore(Path(settings.accounts_db))
 
     # Interactive docs are handy in dev and unnecessary surface area in prod
     is_prod = settings.environment == "prod"
@@ -122,10 +127,11 @@ def create_app(
         newsletter_router(store, sender, admin_guard(settings), settings.public_api_url, settings.mailing_address)
     )
 
-    app.include_router(checkout_router(products, gateway, settings.site_url))
+    app.include_router(checkout_router(products, gateway, settings.site_url, accounts, orders))
 
     # Secure cookies need https, which local development doesn't have
     app.include_router(account_router(accounts, secure_cookie=settings.environment != "dev"))
+    app.include_router(order_router(orders, accounts, gateway, time.time))
 
     @app.get("/health")
     def health() -> dict[str, str]:

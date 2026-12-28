@@ -18,18 +18,18 @@ function fill(password: string) {
 }
 
 describe("Account", () => {
-  it("has a person icon in the top bar that goes to /account", () => {
+  it("has a person icon in the top bar that goes to /signup", () => {
     render(<App />);
-    expect(screen.getByRole("link", { name: "Your account" })).toHaveAttribute("href", "/account");
+    expect(screen.getByRole("link", { name: "Your account" })).toHaveAttribute("href", "/signup");
   });
 
   it("asks you to log in or sign up", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(reply({ email: null })));
-    window.history.pushState({}, "", "/account");
+    window.history.pushState({}, "", "/signup");
     render(<App />);
     const tabs = within(await screen.findByRole("group", { name: "Choose log in or sign up" }));
-    expect(tabs.getByRole("button", { name: "Log In" })).toHaveAttribute("aria-pressed", "true");
-    expect(tabs.getByRole("button", { name: "Sign Up" })).toBeInTheDocument();
+    expect(tabs.getByRole("button", { name: "Sign Up" })).toHaveAttribute("aria-pressed", "true");
+    expect(tabs.getByRole("button", { name: "Log In" })).toBeInTheDocument();
   });
 
   it("creates an account, then logs out", async () => {
@@ -43,6 +43,7 @@ describe("Account", () => {
     fill(PHRASE);
     fireEvent.click(screen.getByRole("button", { name: "Create Account" }));
     expect(await screen.findByText("fan@example.com")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "My Orders" })).toHaveAttribute("href", "/orders");
     expect(fetchMock).toHaveBeenLastCalledWith("/api/account/signup", expect.objectContaining({ method: "POST" }));
     fireEvent.click(screen.getByRole("button", { name: "Log Out" }));
     expect(await screen.findByLabelText("Email")).toBeInTheDocument();
@@ -53,9 +54,9 @@ describe("Account", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<Account />);
     fireEvent.click(await screen.findByRole("button", { name: "Sign Up" }));
-    fill("too short");
+    fill("short12");
     fireEvent.click(screen.getByRole("button", { name: "Create Account" }));
-    expect(screen.getByRole("alert")).toHaveTextContent("at least 15 characters");
+    expect(screen.getByRole("alert")).toHaveTextContent("at least 8 characters");
     expect(fetchMock).toHaveBeenCalledTimes(1); // only the "who am I" check
   });
 
@@ -64,7 +65,7 @@ describe("Account", () => {
       .mockResolvedValueOnce(reply({ email: null }))
       .mockResolvedValueOnce(reply({ error: { message: "That email or password isn't right." } }, false)));
     const { container } = render(<Account />);
-    await screen.findByLabelText("Email");
+    fireEvent.click(await screen.findByRole("button", { name: "Log In" }));
     fill(PHRASE);
     fireEvent.submit(container.querySelector("form")!);
     expect(await screen.findByText("That email or password isn't right.")).toBeInTheDocument();

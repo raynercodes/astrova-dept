@@ -144,6 +144,11 @@ class SqliteAccountStore:
         return db
 
 
+def session_email(store: AccountStore, token: str, now: float) -> str | None:
+    """Who the session cookie belongs to, or None."""
+    return store.session_email(_token_hash(token), now) if token else None
+
+
 def account_router(store: AccountStore | None, secure_cookie: bool, clock: Callable[[], float] = time.time) -> APIRouter:
     router = APIRouter(prefix="/account")
     # Checked when an address has no account, so both cases take the same time
@@ -199,8 +204,6 @@ def account_router(store: AccountStore | None, secure_cookie: bool, clock: Calla
     @router.get("/me")
     def me(response: Response, astrova_session: str = Cookie(default="")) -> dict[str, str | None]:
         response.headers["Cache-Control"] = "no-store"
-        accounts = require_store()
-        email = accounts.session_email(_token_hash(astrova_session), clock()) if astrova_session else None
-        return {"email": email}
+        return {"email": session_email(require_store(), astrova_session, clock())}
 
     return router

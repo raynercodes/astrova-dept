@@ -1,14 +1,14 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { currentAccount, enter, logOut } from "../api/account";
 
-const MIN_PASSWORD = 15; // the server enforces the same number
+const MIN_PASSWORD = 8; // the server enforces the same number
 
 type Mode = "login" | "signup";
 
 /** Sign up, log in, or (once you're in) see who you are and log out. */
 export default function Account() {
   const [email, setEmail] = useState<string | null | undefined>(undefined); // undefined = still checking
-  const [mode, setMode] = useState<Mode>("login");
+  const [mode, setMode] = useState<Mode>("signup");
   const [form, setForm] = useState({ email: "", password: "" });
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -29,7 +29,7 @@ export default function Account() {
     event.preventDefault();
     setError("");
     if (mode === "signup" && form.password.length < MIN_PASSWORD) {
-      setError(`Use at least ${MIN_PASSWORD} characters. A short sentence works well.`);
+      setError(`Use at least ${MIN_PASSWORD} characters.`);
       return;
     }
     setBusy(true);
@@ -61,7 +61,8 @@ export default function Account() {
         <h1 className="account__title">Your Account</h1>
         <p>You're logged in as</p>
         <p className="account__email">{email}</p>
-        <a className="account__button" href="/shop">Shop Now</a>
+        <a className="account__button" href="/orders">My Orders</a>
+        <a className="account__button account__button--light" href="/shop">Shop Now</a>
         <button type="button" className="account__plain" onClick={leave}>Log Out</button>
         <p className="account__error" role="alert">{error}</p>
       </main>
@@ -90,7 +91,7 @@ export default function Account() {
           <button type="button" aria-pressed={show} onClick={() => setShow(!show)}>{show ? "Hide" : "Show"}</button>
         </div>
         {mode === "signup" && (
-          <p id="account-hint" className="account__hint">At least {MIN_PASSWORD} characters. A short sentence works well.</p>
+          <p id="account-hint" className="account__hint">At least {MIN_PASSWORD} characters.</p>
         )}
 
         <button type="submit" className="account__button" disabled={busy}>

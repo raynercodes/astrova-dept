@@ -17,35 +17,37 @@ check() { # path, then each acceptable version ("-" means the file doesn't exist
   fail "$path has changes I haven't seen. Send it to Claude; nothing was modified."
 }
 check ".gitignore" e4998174a0ed4ec200a30370fc079fd28da47011 13c7e4c80404058149dda6eff0bad9258fc9cbc1 cf0868811727f5414f75c7506ae1b41208f08ba0 b9204b5fee95566730ca6193ea5070b758e97af7
-check "backend/README.md" ce5770cef55d281f7c8cb7a5e75a1946924140b8 12fdea94f60b455f6275035f1226b0becb5df7ba 6005e0e1236e2442435edf35e2a8bdc18ecb6df1 0324a3ac09c6c57399ffc1a489966c0e766056d0 ab0e8614614651a5bcb810efde0936ce1b3c7114 4d0c39e16a66b5f7698bb32cdbbdc4dcbca895a7 5dd73f358189c90c713558325d411cb7bf7b015c 7d12956b1c0fbd0bd16cdcd2787cea708c2d2585 d403f0d10492c6acc5305d2f66c011078134d79e
-check "backend/app/accounts.py" - 5002cfd8714f30af2b77d0044cb9f15b62915439
+check "backend/README.md" ce5770cef55d281f7c8cb7a5e75a1946924140b8 12fdea94f60b455f6275035f1226b0becb5df7ba 6005e0e1236e2442435edf35e2a8bdc18ecb6df1 0324a3ac09c6c57399ffc1a489966c0e766056d0 ab0e8614614651a5bcb810efde0936ce1b3c7114 4d0c39e16a66b5f7698bb32cdbbdc4dcbca895a7 5dd73f358189c90c713558325d411cb7bf7b015c 7d12956b1c0fbd0bd16cdcd2787cea708c2d2585 d403f0d10492c6acc5305d2f66c011078134d79e dcf559e7f12146d7962525f4ecef2103ad7d1980 3b667d4d58556be011bc7f42ad17afa3f2a8c33c
+check "backend/app/accounts.py" - 5002cfd8714f30af2b77d0044cb9f15b62915439 9e2be8ad93e0b5c5996f45bf4339009fc0c6c1de
 check "backend/app/catalog.py" - 79d5c9381b4e6fe3a24aad91f691661a8cf8ad54 37958ae1771ac3f1a72b9f86ea309ebdf08d6336 12264a9403db6639e001b0b664f0e8dd9e7c660a aa5f2535f82bfa6858a2836974a4d8e7d4fae2d9
-check "backend/app/checkout.py" - fa24dcd23f2dc1a415471ea4acf7772affeceebc 12f63149c0627a80446c9d007f948e1ef67e5d89
+check "backend/app/checkout.py" - fa24dcd23f2dc1a415471ea4acf7772affeceebc 12f63149c0627a80446c9d007f948e1ef67e5d89 2c4a09321840edc198cb61d09a710be858d219a1
 check "backend/app/config.py" 1ab57551e479092745083bf3634ab0a67d40e560 ca2d462606b13e21dae183c5edf949475f614886 e3bd7256efd065be2976dc512f847db94bd7ec58 3ad26c87c80ee47ade4ec2b610aa7c1c7d8fba1f c8ad62f3ff556b436cf0a52614c5d3c37a2a477d 2b359ac4679186c3409a2a7534cc749173c4f01b e7e43c1e34b29a2056690cb45d300b3e449b486a
 check "backend/app/errors.py" 41c17efa09e2c72ba76c67f52b97c84c9b059e5f 9a41bcedf7d0e65e1db5f02253264e592c5d4a8d 82294b612ec302f2ca900122dfe56c1a4420e488 70e5e3522c8065b7ff9d1b56799cfdbf212553db 2fb54ccb0facccf256d144a138238c7f264d8538
 check "backend/app/hero.py" - 9f4c4c7d5d7cf6242ba314313a919ee866b46bf0
 check "backend/app/images.py" - b0b52e02a521e3ec38e14b4d0176e9d27176db8c 8de2bf101d4143a5f0c5211b404b1b32d09b8872
 check "backend/app/mailer.py" - e322a3a8d0b9da4e195fd83f158c7707a3843f9e
-check "backend/app/main.py" 052eaf90c361dfc36b17430aaa02c87f4f231c79 6f5b5cb39a384f1fff5fbd9a08108ceeadace3e9 4a9dbe3d637c29c3ee96a468bc068013ac88840a 26b63431d999dc3173ca98f317bcbdffbc1d5482 8ccb5ee4c66809c92138e0cb813fa7869c7dcebb e1543fb1291217403c667fb8c5ccf4f791781e18 9bac6d0807bd1cd53c3de231a500844fb503a32a 13afa268a5e0cfcb1dacddfa66c81ea21cdf7e3b
+check "backend/app/main.py" 052eaf90c361dfc36b17430aaa02c87f4f231c79 6f5b5cb39a384f1fff5fbd9a08108ceeadace3e9 4a9dbe3d637c29c3ee96a468bc068013ac88840a 26b63431d999dc3173ca98f317bcbdffbc1d5482 8ccb5ee4c66809c92138e0cb813fa7869c7dcebb e1543fb1291217403c667fb8c5ccf4f791781e18 9bac6d0807bd1cd53c3de231a500844fb503a32a 13afa268a5e0cfcb1dacddfa66c81ea21cdf7e3b f754af3387eab0c5fe9b41bce02993b87a3ab618
 check "backend/app/metrics.py" - 860404e4d027151d20a7018b892e22097c54420c
 check "backend/app/newsletter.py" - 5dd38191966489936079276c0ced9819606ec578
-check "backend/app/payments.py" - d4f18bc35daf674cd66a6513018a6467f339f14a
+check "backend/app/orders.py" - c99ec24aac993f5593314cbb9df71691eb40151f
+check "backend/app/payments.py" - d4f18bc35daf674cd66a6513018a6467f339f14a 396d5317dbf8ae6c94cf08ec5d2ca2e9335f1e61
 check "backend/app/products.py" - 42539e6da0e20fee893d47f624241f44c5d36f3e fcd3f972928ed2976a6a7b393e1130b8f2993842 7310966b87ffafb9e7e0eaf4179c1e14f1a71d8e aaf805143c6c39c93859fe053e6cfc0447973734
-check "backend/app/schemas.py" - 50c7cd759d303e329f37f1ceee7e0a31e1e9b495 b3644b0010769d12d068579d0ceb087305ea6303
+check "backend/app/schemas.py" - 50c7cd759d303e329f37f1ceee7e0a31e1e9b495 b3644b0010769d12d068579d0ceb087305ea6303 75ae9f55be2faafcc56d67e0649f64a2266701ba
 check "backend/app/security.py" - 8a4f851f123ee5687867582497409fac5d93755b 850eafb796ef93e71c8a3842288ba842164ba1ad
 check "backend/app/subscribers.py" - 792abe8ad853e9f726ceec9531fce6826ac6a063 c0cb4b4b2f5c3f1de82d752226b073705509d756 1ae31ccda8a2c637e87c1f4a4a8afbd2dff28e15
 check "backend/requirements.txt" 5c9abf0023c03e62036cfedba6ebf85275537531 2e91c2968491a4a5e5a39dff8a2b0e284d593032 bbf88c2b937af4b687f4d3be67809d97a478e14d 5b33f596f7b40582b718a142f59228a857f8cd30
-check "backend/tests/test_accounts.py" - 1877b34ac4a7af72b281deb186f1a0a8d40e111a
+check "backend/tests/test_accounts.py" - 1877b34ac4a7af72b281deb186f1a0a8d40e111a 1d89b44c8537a93aaa08fad0fc17f906dabd96b7
 check "backend/tests/test_admin.py" - 81df6f56eb981ed31ddd02b7bbffa61c4376190a 396ea3f26b5479bb00340bac4ecb715162634916
 check "backend/tests/test_catalog.py" - 39fa4cca78ef030fda32b40b0cdb5e4b95d85d62 0f033f20b930755c6f502ebd6e84264dcaae1342 6c0e223dfe6b54a4b736e6529218dd7a675eeca2 1b4415a2881144b170d3f0519871fda4acc30587
-check "backend/tests/test_checkout.py" - 568781597f06762302f125cd0a312b0b30730814 c098eeee2aa206abaf7b0df471d26816404e72a2
+check "backend/tests/test_checkout.py" - 568781597f06762302f125cd0a312b0b30730814 c098eeee2aa206abaf7b0df471d26816404e72a2 1f7fb21d84eaa6451141bbbf388246fcbfc6594b
 check "backend/tests/test_hero.py" - 0253b9b5ab4edfd76c22452863190a4bd61e683a
 check "backend/tests/test_newsletter.py" - 8d62fbda8e99934f8e6430dc23c12e0dd16566a4
+check "backend/tests/test_orders.py" - 1c6c6df15f5441e495fd8a0204ba1ba57c964636
 check "backend/tests/test_subscribe.py" - de31447827cb94fd47e805c2cd8e36d71c276837
 check "frontend/package.json" d954fab712ede8786872b99167a378791d02fc42 124c20a32062302493e13c384093eee5e1bb507b
 check "frontend/src/App.test.tsx" bf5fd0b45a624370dd8f1ae71943825f53a7c6e4 a5847570c20dabd0bbeda3701ec7987395286268 9d271f0236870e49c324ea670eb8f81af31ce69c 838d8c95c0d9b3a704f54feeab615af444b6522a
-check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9 0bb9d7b9958d3b153b2d8bc0f562052adfde9395 aab1322d4ab6ae98124a8baf8b844eb905b6f3e2 c2bb07ebfcb63fccdd78862838186e3d772da8fe 84434cb93ea24694a7a7bb8944839463c8862298 105d247d2aced8113bdd5f3ad9046340be047d00 96b1602c447b6c06214b5fe168fa7e9b42b75875
-check "frontend/src/api/account.ts" - d7bea4a72f42eb6667a6acbe7a0fbea5a8116f0e
+check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9 0bb9d7b9958d3b153b2d8bc0f562052adfde9395 aab1322d4ab6ae98124a8baf8b844eb905b6f3e2 c2bb07ebfcb63fccdd78862838186e3d772da8fe 84434cb93ea24694a7a7bb8944839463c8862298 105d247d2aced8113bdd5f3ad9046340be047d00 96b1602c447b6c06214b5fe168fa7e9b42b75875 011f23fe9a34af33dbd73ea8878a32b45f40e9e2
+check "frontend/src/api/account.ts" - d7bea4a72f42eb6667a6acbe7a0fbea5a8116f0e 84ca1c530308c8f62f25ffdda32a0f302b1a881c
 check "frontend/src/api/admin-email.ts" - 1a92cd3afd982e7f7db01ce88f09a97ec69f405a
 check "frontend/src/api/admin.ts" - 058764c737ea89209239d0885882b820dca60aed a1fab86168ead0d1350087631ebb921f1c3438c9
 check "frontend/src/api/checkout.test.ts" - 4dda5f4e22c41cccf73d536d1f1019d7e5bdf515
@@ -64,7 +66,7 @@ check "frontend/src/assets/shirt-front-back.webp" - be6342fac5ec31d05981d404af7e
 check "frontend/src/assets/wordmark.svg" - a277c25f6cc8978cf1d21516073fd53aece173b3
 check "frontend/src/assets/wordmark.webp" 492b2f074f705e7670a330cc67da3a3fc2af2104 -
 check "frontend/src/cart.ts" - d659aa52cb39c1e6d9c5d7265384c064099abc8b
-check "frontend/src/components/AccountLink.tsx" - bca6f160af30f58e6c9dd2f1975aa626c542ba10
+check "frontend/src/components/AccountLink.tsx" - bca6f160af30f58e6c9dd2f1975aa626c542ba10 77953c8983573067e4d9809d751f1a79a46e79d5
 check "frontend/src/components/AdminHeader.tsx" - 3c3f6b2fd83c440be9cd0278028aa88d00368210 b432d5fb84aa3be1b04de278a07ccb576704ba7c 778f0c0fea6d4d14ae355a7ea2207d8c9ca8d7b5
 check "frontend/src/components/BagLink.tsx" - 94d08e278218e5b42cc3761c9cbf1c964fb47c97
 check "frontend/src/components/ColorField.tsx" - 25c255802b894df213bfb2f12c7c2cc7bafb578d
@@ -89,13 +91,13 @@ check "frontend/src/main.tsx" 6ec251fa6dc856480c31d4a8950c462083bef13d 6ad207861
 check "frontend/src/navigation.ts" - eaba515f0c70e4ec0cd82cb274a97cef08ac9aab 1c9e3a0e4070977e17eda50ab570d0acebb7ce15 6566e85c102a6eeed692351bc6e997201eec0e68 e395bbcf996c5752707d39dc2ec3472599c97258
 check "frontend/src/pages/About.test.tsx" - d39e5fe62bb11709e6f80e3a94c2ab7992d74b78
 check "frontend/src/pages/About.tsx" - 6b84cde002cbdbb9e78cc894c58b4e1674ac6e9b 94b2920503eb726bb50f7a559ac545c627be0f68
-check "frontend/src/pages/Account.test.tsx" - 1e4003cbf26c9113d7f1c1e2af24d1a2d99de4ff
-check "frontend/src/pages/Account.tsx" - 3f392f8f585fb891fdbc5d51cce5d721de03331f
+check "frontend/src/pages/Account.test.tsx" - 1e4003cbf26c9113d7f1c1e2af24d1a2d99de4ff 41e4f0d1ab5c32ccc17f32429ea5713a694dc5aa
+check "frontend/src/pages/Account.tsx" - 3f392f8f585fb891fdbc5d51cce5d721de03331f f85b5381fbef28084ef32a7b42131f132db4745d
 check "frontend/src/pages/Admin.test.tsx" - 339c31fdf1ce6b46b19aa356d87e2d92fb92db91 237c244ec818ce9cb59ba48b08a44e3a8244a3a9 31bb4f23c47c1f7e408f54e3e93804fb12069d21 4aed3d79b8d5507cf8c83061ed897d77101158ec
 check "frontend/src/pages/Admin.tsx" - 1dd8a02c05f9b91210e5c86ff8ad3922d194a105 93f000889974c2dabb61fec7ee2080711ba56174 a869448b0bbc96b02ceb1402bea5a74e866d09bf c8add07e0b81b313ccd6acd1241d9687956a0d6a
 check "frontend/src/pages/Cart.test.tsx" - 0154660e9731e669212b67563ed252bd934dc418 76c07f387dbe1de5dac936edfd99e115cd79ff0b
 check "frontend/src/pages/Cart.tsx" - 7743528ee0f84873e8280a00ef250ba89e52aafc 344a00e964644db3cd1ec86175e1bdcbb73c65bb 858bdc79601e7568379fead072a97df58c2d0813
-check "frontend/src/pages/CheckoutSuccess.tsx" - ad91a31e441d796cda49ac4c76d55b9c07d715ae
+check "frontend/src/pages/CheckoutSuccess.tsx" - ad91a31e441d796cda49ac4c76d55b9c07d715ae 8852577a7445b49f51f1ce75c41ff03d1a335510
 check "frontend/src/pages/CollectionsEditor.test.tsx" - c81a439cf0859bfcbf74a0773d691f0335893eef
 check "frontend/src/pages/CollectionsEditor.tsx" - c97a4260dd4a271c24797fafaf5032c633d83137
 check "frontend/src/pages/Contact.test.tsx" - 574eacde504bd9f07cef9515a3b6a323059382fa
@@ -108,6 +110,8 @@ check "frontend/src/pages/HeroEditor.test.tsx" - 21616e5723bbce56841f8ed4cdf0fc8
 check "frontend/src/pages/HeroEditor.tsx" - ead9359be83a97119c64961f6db77c71a133888f
 check "frontend/src/pages/ManageCatalog.test.tsx" - 7180e335a7594b366b2b7593d780f070b2cdadc4 430e33cc8a8ff0664f2e27324404b412669f7c24 e649b495a697ea0dee00c41d430f627106ca5c3f e00e059cda26cc4873c3e9773d76405c0fcbec80
 check "frontend/src/pages/ManageCatalog.tsx" - 7d400fc1fccca4533dd76bb974b82d1832d53440 9597544acdfd41a8d750488c46ce6564e852039b d2d6b4635912be075ec60b215de7714b46d49636 0f6c1003e9ca1fde8ba6d4863975400e742084d3
+check "frontend/src/pages/Orders.test.tsx" - b38c67d4c7e9b3dec712bb544b91647df25d851c
+check "frontend/src/pages/Orders.tsx" - 601c16e063e26731fcb65addc47c437912f56b6f
 check "frontend/src/pages/ProductPage.test.tsx" - 6e475e51d438b4a54bbfaf18d9dfe11c0d81d9d3 942c9ed23bfc50a0012db38b3aee75ca9fceb8ef
 check "frontend/src/pages/ProductPage.tsx" - ddeb6566aae96f85abf07113f235c9526a24d742 123c32c0b5b1f4e6e6cd022bf95ef9ab7e8b1d77
 check "frontend/src/pages/Returns.test.tsx" - 0f44c648904cb3787d64fff18e4e8630d6fcc932
@@ -118,7 +122,7 @@ check "frontend/src/pages/Shop.test.tsx" - 74c61ec5c93a281ec4176bac6e9af2dba321f
 check "frontend/src/pages/Shop.tsx" - d70118d645098a4ecf8d221ca63c2a501f5d3c07 fb327c4b0d37d413489e54af18fd3d1c7df9c9e2 23d7f28cf358f8061cda569aefdcad9dedd8819e dddb3506d48724beb600194e202c1d8b404e5ea0 acbda9e0e1c60bd8cb1e36c8dbaea7d42c3473ba 89dd69e1cce45708bdc546940f65b8cadf8de81a
 check "frontend/src/pages/adminViews.ts" - ae067ae420719342cda7c292c970babec37fca00 4052b4b994de9cc8cf476089bdf34d717910dc44
 check "frontend/src/preferences.ts" - 1e7cbb3bf01ad20aeac81d40be983e64fc2dd8f9
-check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3 aaa56b19d7a4b70a2fb36ad06240073f2e9a5b9c e9cf6c311eab51202e4abc3c47b448386972a17e 570dc204e9151ff73fe76db7ab95963538056e8b 256d35bc66e772c420124db8f674760b01707496 7ccb4d3e7c2496b9d859b488d842c83c5ebc08f6 b1c25e806445a7ccb8bdd1fa27fdb8fe3471556a 9c867f4015cdba98eea09f9315582529b03f27ec
+check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3 aaa56b19d7a4b70a2fb36ad06240073f2e9a5b9c e9cf6c311eab51202e4abc3c47b448386972a17e 570dc204e9151ff73fe76db7ab95963538056e8b 256d35bc66e772c420124db8f674760b01707496 7ccb4d3e7c2496b9d859b488d842c83c5ebc08f6 b1c25e806445a7ccb8bdd1fa27fdb8fe3471556a 9c867f4015cdba98eea09f9315582529b03f27ec 26b35adc4b61d775914e59e46939cd83bc9110e1 9340f9bfe77d45ba134832be510417b85d251323
 check "frontend/vite.config.ts" 48cdfc7240e96a2273065e4d13ffe38f1a759abf a0f195aae042a34c122bd284272bc8f7cfa8a62a
 
 echo '==> Writing files'
@@ -204,12 +208,22 @@ See app/config.py for the email settings; by default emails go to backend/outbox
 
 ## Customer accounts
 
-Sign up and log in from the person icon next to the bag (`/account`). In development
+Sign up and log in from the person icon next to the bag (`/signup`). In development
 accounts are saved to `backend/accounts.db` (not committed). Passwords are stored only as
-scrypt hashes, need 15+ characters, and five tries on one address lock it for 15 minutes.
+scrypt hashes, need 8+ characters, and five tries on one address lock it for 15 minutes.
 
 Not built yet: password reset and email verification (both need real email sending), and
 a production database. Accounts stay switched off in production until there is one.
+
+**Orders** (`/orders`) shows what a customer bought while logged in, once Stripe
+confirms the payment. Guest checkouts don't appear, and there is no shipping status yet.
+Checkout needs your Stripe test key (see above). Each payment in Stripe is labelled with
+the same order number the customer sees.
+
+## Design rule
+
+Anything important (order numbers, amounts, emails, policy terms) uses the plain font
+(`--sans`). The serif is only for page titles and decoration.
 ASTROVA_EOF
 
 cat > backend/app/accounts.py <<'ASTROVA_EOF'
@@ -359,6 +373,11 @@ class SqliteAccountStore:
         return db
 
 
+def session_email(store: AccountStore, token: str, now: float) -> str | None:
+    """Who the session cookie belongs to, or None."""
+    return store.session_email(_token_hash(token), now) if token else None
+
+
 def account_router(store: AccountStore | None, secure_cookie: bool, clock: Callable[[], float] = time.time) -> APIRouter:
     router = APIRouter(prefix="/account")
     # Checked when an address has no account, so both cases take the same time
@@ -414,9 +433,7 @@ def account_router(store: AccountStore | None, secure_cookie: bool, clock: Calla
     @router.get("/me")
     def me(response: Response, astrova_session: str = Cookie(default="")) -> dict[str, str | None]:
         response.headers["Cache-Control"] = "no-store"
-        accounts = require_store()
-        email = accounts.session_email(_token_hash(astrova_session), clock()) if astrova_session else None
-        return {"email": email}
+        return {"email": session_email(require_store(), astrova_session, clock())}
 
     return router
 ASTROVA_EOF
@@ -679,11 +696,16 @@ ASTROVA_EOF
 cat > backend/app/checkout.py <<'ASTROVA_EOF'
 """Turn a shopping bag into a payment. The browser says WHAT; the server decides HOW MUCH."""
 import logging
+import secrets
+import time
+from collections.abc import Callable
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Cookie
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.accounts import AccountStore, session_email
 from app.errors import InvalidInputError, ServiceUnavailableError
+from app.orders import OrderStore, new_order
 from app.payments import OrderLine, PaymentGateway
 from app.products import ProductStore
 
@@ -705,12 +727,14 @@ class CheckoutRequest(BaseModel):
 
 
 def checkout_router(
-    products: ProductStore | None, gateway: PaymentGateway | None, site_url: str
+    products: ProductStore | None, gateway: PaymentGateway | None, site_url: str,
+    accounts: AccountStore | None = None, orders: OrderStore | None = None,
+    clock: Callable[[], float] = time.time,
 ) -> APIRouter:
     router = APIRouter()
 
     @router.post("/checkout")
-    def checkout(body: CheckoutRequest) -> dict[str, str]:
+    def checkout(body: CheckoutRequest, astrova_session: str = Cookie(default="")) -> dict[str, str]:
         if products is None or gateway is None:
             raise ServiceUnavailableError("Payments aren't connected yet.")
         catalog = {p.id: p for p in products.all()}
@@ -727,14 +751,24 @@ def checkout_router(
             if wanted > product.stock_of(item.size, item.color):
                 raise InvalidInputError(f"{product.name} ({item.size} / {item.color}) is sold out or low on stock.")
             lines.append(OrderLine(product.name, f"{item.size} / {item.color}", product.price_cents, item.quantity))
-        url = gateway.create_checkout(
+        # Guests can still buy; only a logged-in order goes into a history
+        email = session_email(accounts, astrova_session, clock()) if accounts else None
+        number = f"AD-{secrets.token_hex(4).upper()}"
+        session = gateway.create_checkout(
             lines,
             # Stripe fills in the {CHECKOUT_SESSION_ID} placeholder itself
             success_url=f"{site_url}/checkout/success?session_id={{CHECKOUT_SESSION_ID}}",
             cancel_url=f"{site_url}/cart",
+            order_number=number,
+            customer_email=email,
         )
+        if email and orders:
+            try:
+                orders.add(new_order(number, session.id, email, lines))
+            except Exception:  # a history problem must never stop a sale
+                logger.exception("couldn't note order %s", number)
         logger.info("checkout started with %d line(s)", len(lines))
-        return {"url": url}
+        return {"url": session.url}
 
     return router
 ASTROVA_EOF
@@ -1198,6 +1232,7 @@ ASTROVA_EOF
 cat > backend/app/main.py <<'ASTROVA_EOF'
 """API entry point. `app` runs locally with uvicorn; `handler` runs on AWS Lambda."""
 import logging
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -1217,6 +1252,7 @@ from app.images import ImageStore, LocalImageStore
 from app.mailer import EmailSender, OutboxSender, SesSender
 from app.metrics import Metrics, build_metrics
 from app.newsletter import newsletter_router
+from app.orders import OrderStore, SqliteOrderStore, order_router
 from app.payments import PaymentGateway, StripeGateway
 from app.products import ProductStore, SqliteProductStore
 from app.schemas import SubscribeRequest
@@ -1235,6 +1271,7 @@ def create_app(
     sender: EmailSender | None = None,
     hero: HeroStore | None = None,
     accounts: AccountStore | None = None,
+    orders: OrderStore | None = None,
 ) -> FastAPI:
     """App factory: tests can pass their own settings and stores."""
     settings = settings or load_settings()
@@ -1259,6 +1296,8 @@ def create_app(
 
     if accounts is None and settings.accounts_db:
         accounts = SqliteAccountStore(Path(settings.accounts_db))
+    if orders is None and settings.accounts_db:
+        orders = SqliteOrderStore(Path(settings.accounts_db))
 
     # Interactive docs are handy in dev and unnecessary surface area in prod
     is_prod = settings.environment == "prod"
@@ -1320,10 +1359,11 @@ def create_app(
         newsletter_router(store, sender, admin_guard(settings), settings.public_api_url, settings.mailing_address)
     )
 
-    app.include_router(checkout_router(products, gateway, settings.site_url))
+    app.include_router(checkout_router(products, gateway, settings.site_url, accounts, orders))
 
     # Secure cookies need https, which local development doesn't have
     app.include_router(account_router(accounts, secure_cookie=settings.environment != "dev"))
+    app.include_router(order_router(orders, accounts, gateway, time.time))
 
     @app.get("/health")
     def health() -> dict[str, str]:
@@ -1515,6 +1555,152 @@ def newsletter_router(
     return router
 ASTROVA_EOF
 
+cat > backend/app/orders.py <<'ASTROVA_EOF'
+"""A logged-in customer's order history.
+
+An order is noted when checkout starts and only shown once Stripe confirms it was
+paid. It's tied to the account that was logged in at checkout, never matched by the
+email typed on Stripe's page, so nobody can see orders by signing up with someone
+else's address.
+"""
+import json
+import logging
+import sqlite3
+from collections.abc import Callable
+from contextlib import closing
+from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Protocol
+
+from fastapi import APIRouter, Cookie, Response
+
+from app.accounts import AccountStore, session_email
+from app.errors import ServiceUnavailableError, UnauthorizedError
+from app.payments import OrderLine, PaymentGateway
+
+logger = logging.getLogger("astrova")
+
+MAX_CHECKS = 10  # most unfinished checkouts we ask Stripe about in one visit
+
+
+@dataclass(frozen=True)
+class Order:
+    number: str
+    session_id: str  # Stripe's id, used to ask whether it was paid. Never sent to the page
+    email: str
+    created_at: str
+    items: tuple[OrderLine, ...]
+    total_cents: int
+    paid: bool = False
+
+
+class OrderStore(Protocol):
+    def add(self, order: Order) -> None: ...
+
+    def for_email(self, email: str) -> list[Order]:
+        """That account's orders, newest first."""
+        ...
+
+    def mark_paid(self, session_id: str, total_cents: int) -> None: ...
+
+    def discard(self, session_id: str) -> None: ...
+
+
+def new_order(number: str, session_id: str, email: str, lines: list[OrderLine]) -> Order:
+    total = sum(line.unit_amount_cents * line.quantity for line in lines)
+    return Order(number, session_id, email, datetime.now(timezone.utc).isoformat(), tuple(lines), total)
+
+
+class SqliteOrderStore:
+    """Local development store: shares the accounts database file."""
+
+    def __init__(self, path: Path) -> None:
+        self._path = path
+
+    def add(self, order: Order) -> None:
+        with closing(self._connect()) as db, db:
+            db.execute(
+                "INSERT INTO orders VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (order.session_id, order.number, order.email, order.created_at,
+                 json.dumps([asdict(line) for line in order.items]), order.total_cents, int(order.paid)),
+            )
+
+    def for_email(self, email: str) -> list[Order]:
+        with closing(self._connect()) as db:
+            rows = db.execute(
+                "SELECT number, session_id, email, created_at, items, total_cents, paid "
+                "FROM orders WHERE email = ? ORDER BY created_at DESC",
+                (email,),
+            ).fetchall()
+        return [
+            Order(number, session, owner, created, tuple(OrderLine(**i) for i in json.loads(items)), total, bool(paid))
+            for number, session, owner, created, items, total, paid in rows
+        ]
+
+    def mark_paid(self, session_id: str, total_cents: int) -> None:
+        with closing(self._connect()) as db, db:
+            db.execute("UPDATE orders SET paid = 1, total_cents = ? WHERE session_id = ?", (total_cents, session_id))
+
+    def discard(self, session_id: str) -> None:
+        with closing(self._connect()) as db, db:
+            db.execute("DELETE FROM orders WHERE session_id = ? AND paid = 0", (session_id,))
+
+    def _connect(self) -> sqlite3.Connection:
+        db = sqlite3.connect(self._path)
+        db.execute(
+            "CREATE TABLE IF NOT EXISTS orders (session_id TEXT PRIMARY KEY, number TEXT NOT NULL, "
+            "email TEXT NOT NULL, created_at TEXT NOT NULL, items TEXT NOT NULL, "
+            "total_cents INTEGER NOT NULL, paid INTEGER NOT NULL DEFAULT 0)"
+        )
+        return db
+
+
+def _confirm_payments(store: OrderStore, gateway: PaymentGateway, orders: list[Order]) -> None:
+    for order in [o for o in orders if not o.paid][:MAX_CHECKS]:
+        try:
+            status = gateway.payment_status(order.session_id)
+        except ServiceUnavailableError:
+            logger.warning("couldn't check payment for %s", order.number)
+            continue  # still show the orders already confirmed
+        if status.state == "paid":
+            store.mark_paid(order.session_id, status.total_cents)
+        elif status.state == "expired":
+            store.discard(order.session_id)
+
+
+def order_router(
+    store: OrderStore | None, accounts: AccountStore | None, gateway: PaymentGateway | None,
+    clock: Callable[[], float],
+) -> APIRouter:
+    router = APIRouter(prefix="/account")
+
+    @router.get("/orders")
+    def my_orders(response: Response, astrova_session: str = Cookie(default="")) -> dict[str, list[dict]]:
+        response.headers["Cache-Control"] = "no-store"
+        if store is None or accounts is None:
+            raise ServiceUnavailableError("Accounts aren't open yet.")
+        email = session_email(accounts, astrova_session, clock())
+        if email is None:
+            raise UnauthorizedError("Log in to see your orders.")
+        if gateway is not None:
+            _confirm_payments(store, gateway, store.for_email(email))
+        return {
+            "orders": [
+                {
+                    "number": order.number,
+                    "placed_at": order.created_at,
+                    "total_cents": order.total_cents,
+                    "items": [asdict(line) for line in order.items],
+                }
+                for order in store.for_email(email)
+                if order.paid
+            ]
+        }
+
+    return router
+ASTROVA_EOF
+
 cat > backend/app/payments.py <<'ASTROVA_EOF'
 """Payments go through Stripe's hosted page: card numbers never touch our servers."""
 from dataclasses import dataclass
@@ -1535,19 +1721,45 @@ class OrderLine:
     quantity: int
 
 
+@dataclass(frozen=True)
+class CheckoutSession:
+    id: str
+    url: str  # where the shopper goes to pay
+
+
+@dataclass(frozen=True)
+class PaymentStatus:
+    state: str  # "paid", "open" (not finished yet) or "expired"
+    total_cents: int = 0
+
+
 class PaymentGateway(Protocol):
-    def create_checkout(self, lines: list[OrderLine], success_url: str, cancel_url: str) -> str:
-        """Start a payment and return the address to send the shopper to."""
-        ...
+    def create_checkout(
+        self, lines: list[OrderLine], success_url: str, cancel_url: str,
+        order_number: str, customer_email: str | None = None,
+    ) -> CheckoutSession: ...
+
+    def payment_status(self, session_id: str) -> PaymentStatus: ...
 
 
 class StripeGateway:
     def __init__(self, secret_key: str) -> None:
         self._client = stripe.StripeClient(secret_key)
 
-    def create_checkout(self, lines: list[OrderLine], success_url: str, cancel_url: str) -> str:
+    def create_checkout(
+        self, lines: list[OrderLine], success_url: str, cancel_url: str,
+        order_number: str, customer_email: str | None = None,
+    ) -> CheckoutSession:
+        # Fills in the email box on Stripe's page for someone who is logged in
+        prefill = {"customer_email": customer_email} if customer_email else {}
         try:
             session = self._client.v1.checkout.sessions.create(params={
+                **prefill,
+                # Puts our order number on the payment, so you can find it in the Stripe dashboard
+                "payment_intent_data": {
+                    "description": f"Order {order_number}",
+                    "metadata": {"order_number": order_number},
+                },
                 "mode": "payment",
                 "line_items": [
                     {
@@ -1569,7 +1781,16 @@ class StripeGateway:
             raise ServiceUnavailableError("Checkout isn't available right now.") from exc
         if not session.url:
             raise ServiceUnavailableError("Checkout isn't available right now.")
-        return session.url
+        return CheckoutSession(session.id, session.url)
+
+    def payment_status(self, session_id: str) -> PaymentStatus:
+        try:
+            session = self._client.v1.checkout.sessions.retrieve(session_id)
+        except stripe.StripeError as exc:
+            raise ServiceUnavailableError("Couldn't check that payment right now.") from exc
+        if session.payment_status == "paid":
+            return PaymentStatus("paid", session.amount_total or 0)
+        return PaymentStatus("expired" if session.status == "expired" else "open")
 ASTROVA_EOF
 
 cat > backend/app/products.py <<'ASTROVA_EOF'
@@ -1839,9 +2060,9 @@ class SubscribeRequest(BaseModel):
     website: str = Field(default="", max_length=200)
 
 
-# NIST asks for 15+ characters when a password is the only lock. No symbol rules:
-# length matters more, and a short sentence is easy to remember.
-MIN_PASSWORD = 15
+# The store's choice, to keep sign up easy. NIST suggests 15+ when a password is the
+# only lock, so the limit on guesses in accounts.py matters. No symbol rules.
+MIN_PASSWORD = 8
 MAX_PASSWORD = 128  # a limit, so huge inputs can't be used to tie up the server
 
 
@@ -2033,9 +2254,9 @@ def test_cookie_is_locked_down(tmp_path: Path) -> None:
 
 
 def test_short_password_is_refused(tmp_path: Path) -> None:
-    response = make_client(tmp_path).post("/account/signup", json={**LOGIN, "password": "a" * 14})
+    response = make_client(tmp_path).post("/account/signup", json={**LOGIN, "password": "a" * 7})
     assert response.status_code == 422
-    assert "a" * 14 not in response.text  # never echo a password back
+    assert "a" * 7 not in response.text  # never echo a password back
 
 
 def test_second_signup_does_not_replace_the_password(tmp_path: Path) -> None:
@@ -2397,7 +2618,7 @@ from fastapi.testclient import TestClient
 from app.config import Settings, load_settings
 from app.errors import ServiceUnavailableError
 from app.main import create_app
-from app.payments import OrderLine, StripeGateway
+from app.payments import CheckoutSession, OrderLine, PaymentStatus, StripeGateway
 from app.products import ProductInput, SqliteProductStore, new_product
 
 
@@ -2405,9 +2626,15 @@ class FakeGateway:
     def __init__(self) -> None:
         self.calls: list[tuple[list[OrderLine], str, str]] = []
 
-    def create_checkout(self, lines: list[OrderLine], success_url: str, cancel_url: str) -> str:
+    def create_checkout(
+        self, lines: list[OrderLine], success_url: str, cancel_url: str,
+        order_number: str, customer_email: str | None = None,
+    ) -> CheckoutSession:
         self.calls.append((lines, success_url, cancel_url))
-        return "https://checkout.stripe.com/c/test"
+        return CheckoutSession(f"cs_{len(self.calls)}", "https://checkout.stripe.com/c/test")
+
+    def payment_status(self, session_id: str) -> PaymentStatus:
+        return PaymentStatus("open")
 
 
 def setup(tmp_path: Path) -> tuple[TestClient, FakeGateway, str]:
@@ -2475,10 +2702,12 @@ def test_stripe_is_asked_correctly_and_its_errors_are_hidden(monkeypatch: pytest
 
     monkeypatch.setattr(gateway._client.v1.checkout.sessions, "create", create)
     with pytest.raises(ServiceUnavailableError) as error:
-        gateway.create_checkout([OrderLine("Tee", "M / Black", 4800, 1)], "https://a/s", "https://a/c")
+        gateway.create_checkout([OrderLine("Tee", "M / Black", 4800, 1)], "https://a/s", "https://a/c", "AD-1")
     assert "acct_123" not in error.value.message
     assert sent["line_items"][0]["price_data"]["unit_amount"] == 4800
     assert sent["mode"] == "payment"
+    assert sent["payment_intent_data"]["metadata"] == {"order_number": "AD-1"}
+    assert "customer_email" not in sent
 
 
 def test_cannot_buy_more_than_is_in_stock(tmp_path: Path) -> None:
@@ -2640,6 +2869,106 @@ def test_real_sending_needs_a_password_an_address_and_https(monkeypatch: pytest.
     assert load_settings().email_provider == "ses"
 ASTROVA_EOF
 
+cat > backend/tests/test_orders.py <<'ASTROVA_EOF'
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from app.config import Settings
+from app.errors import ServiceUnavailableError
+from app.main import create_app
+from app.payments import CheckoutSession, OrderLine, PaymentStatus
+from app.products import ProductInput, SqliteProductStore, new_product
+
+
+class Stripe:
+    """Stands in for Stripe: each test says what happened to the payment."""
+
+    def __init__(self) -> None:
+        self.status: PaymentStatus | None = PaymentStatus("open")
+        self.emails: list[str | None] = []
+        self.numbers: list[str] = []
+
+    def create_checkout(
+        self, lines: list[OrderLine], success_url: str, cancel_url: str,
+        order_number: str, customer_email: str | None = None,
+    ) -> CheckoutSession:
+        self.emails.append(customer_email)
+        self.numbers.append(order_number)
+        return CheckoutSession(f"cs_{len(self.numbers)}", "https://checkout.stripe.com/c/test")
+
+    def payment_status(self, session_id: str) -> PaymentStatus:
+        if self.status is None:
+            raise ServiceUnavailableError("Stripe is down")
+        return self.status
+
+
+def setup(tmp_path: Path) -> tuple[TestClient, TestClient, Stripe, dict]:
+    store = SqliteProductStore(tmp_path / "c.db")
+    data = ProductInput(name="Tee", department="men", category="t-shirts", price="48.00", sizes=["M"], colors=["Black"], stock=5)
+    product = new_product(data, ["x.webp"])
+    store.add(product)
+    stripe = Stripe()
+    settings = Settings("dev", (), "INFO", accounts_db=str(tmp_path / "a.db"))
+    app = create_app(settings, products=store, gateway=stripe)
+    bag = {"items": [{"product_id": product.id, "size": "M", "color": "Black", "quantity": 2}]}
+    return TestClient(app), TestClient(app), stripe, bag
+
+
+def sign_up(client: TestClient, email: str) -> None:
+    assert client.post("/account/signup", json={"email": email, "password": "orbit-88"}).status_code == 201
+
+
+def orders(client: TestClient) -> list[dict]:
+    return client.get("/account/orders").json()["orders"]
+
+
+def test_an_order_appears_only_once_it_is_paid(tmp_path: Path) -> None:
+    client, _, stripe, bag = setup(tmp_path)
+    sign_up(client, "fan@example.com")
+    client.post("/checkout", json=bag)
+    assert stripe.emails == ["fan@example.com"]
+    assert orders(client) == []  # still on Stripe's page
+    stripe.status = PaymentStatus("paid", 9600)
+    [order] = orders(client)
+    assert order["number"] == stripe.numbers[0] and order["total_cents"] == 9600
+    assert order["items"][0]["name"] == "Tee" and "session_id" not in order
+    stripe.status = None  # once confirmed, Stripe isn't needed again
+    assert len(orders(client)) == 1
+
+
+def test_nobody_else_sees_it_and_guests_are_not_recorded(tmp_path: Path) -> None:
+    client, other, stripe, bag = setup(tmp_path)
+    stripe.status = PaymentStatus("paid", 9600)
+    other.post("/checkout", json=bag)  # a guest
+    sign_up(client, "fan@example.com")
+    client.post("/checkout", json=bag)
+    sign_up(other, "else@example.com")
+    assert orders(other) == []
+    assert len(orders(client)) == 1
+    assert stripe.emails == [None, "fan@example.com"]
+
+
+def test_abandoned_checkouts_are_dropped_and_outages_hide_nothing_paid(tmp_path: Path) -> None:
+    client, _, stripe, bag = setup(tmp_path)
+    sign_up(client, "fan@example.com")
+    client.post("/checkout", json=bag)
+    stripe.status = PaymentStatus("paid", 9600)
+    orders(client)
+    client.post("/checkout", json=bag)
+    stripe.status = None
+    assert len(orders(client)) == 1
+    stripe.status = PaymentStatus("expired")
+    assert len(orders(client)) == 1
+    stripe.status = PaymentStatus("paid", 9600)
+    assert len(orders(client)) == 1  # the expired one is gone for good
+
+
+def test_orders_need_a_login(tmp_path: Path) -> None:
+    client, *_ = setup(tmp_path)
+    assert client.get("/account/orders").status_code == 401
+ASTROVA_EOF
+
 cat > backend/tests/test_subscribe.py <<'ASTROVA_EOF'
 import sqlite3
 from pathlib import Path
@@ -2769,6 +3098,7 @@ import CheckoutSuccess from "./pages/CheckoutSuccess";
 import ProductPage from "./pages/ProductPage";
 import Returns from "./pages/Returns";
 import Account from "./pages/Account";
+import Orders from "./pages/Orders";
 import Contact from "./pages/Contact";
 import Shop from "./pages/Shop";
 import { useAnimations } from "./preferences";
@@ -2786,7 +3116,8 @@ export default function App() {
   const page = path.startsWith("/checkout/success") ? <CheckoutSuccess />
     : path.startsWith("/cart") ? <Cart />
     : path === "/about" || path === "/about/" ? <About />
-    : path === "/account" || path === "/account/" ? <Account />
+    : path === "/signup" || path === "/signup/" ? <Account />
+    : path === "/orders" || path === "/orders/" ? <Orders />
     : path === "/contact" || path === "/contact/" ? <Contact />
     : path === "/returns" || path === "/returns/" ? <Returns />
     : path.startsWith("/product/") ? <ProductPage />
@@ -2841,6 +3172,28 @@ export async function enter(mode: "signup" | "login", email: string, password: s
 export async function logOut(): Promise<void> {
   const response = await send("logout", {});
   if (!response.ok) throw new Error(`Logout failed: ${response.status}`);
+}
+
+export interface OrderItem {
+  name: string;
+  details: string;
+  unit_amount_cents: number;
+  quantity: number;
+}
+
+export interface Order {
+  number: string;
+  placed_at: string;
+  total_cents: number;
+  items: OrderItem[];
+}
+
+/** This account's paid orders, newest first, or null if nobody is logged in. */
+export async function fetchOrders(): Promise<Order[] | null> {
+  const response = await send("orders");
+  if (response.status === 401) return null;
+  if (!response.ok) throw new Error(`Orders failed: ${response.status}`);
+  return (await response.json()).orders;
 }
 ASTROVA_EOF
 
@@ -12518,7 +12871,7 @@ ASTROVA_EOF
 cat > frontend/src/components/AccountLink.tsx <<'ASTROVA_EOF'
 export default function AccountLink() {
   return (
-    <a href="/account" className="account-link" aria-label="Your account">
+    <a href="/signup" className="account-link" aria-label="Your account">
       {/* Head and shoulders, drawn in the same line weight as the bag */}
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="8" r="4" />
@@ -13792,18 +14145,18 @@ function fill(password: string) {
 }
 
 describe("Account", () => {
-  it("has a person icon in the top bar that goes to /account", () => {
+  it("has a person icon in the top bar that goes to /signup", () => {
     render(<App />);
-    expect(screen.getByRole("link", { name: "Your account" })).toHaveAttribute("href", "/account");
+    expect(screen.getByRole("link", { name: "Your account" })).toHaveAttribute("href", "/signup");
   });
 
   it("asks you to log in or sign up", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(reply({ email: null })));
-    window.history.pushState({}, "", "/account");
+    window.history.pushState({}, "", "/signup");
     render(<App />);
     const tabs = within(await screen.findByRole("group", { name: "Choose log in or sign up" }));
-    expect(tabs.getByRole("button", { name: "Log In" })).toHaveAttribute("aria-pressed", "true");
-    expect(tabs.getByRole("button", { name: "Sign Up" })).toBeInTheDocument();
+    expect(tabs.getByRole("button", { name: "Sign Up" })).toHaveAttribute("aria-pressed", "true");
+    expect(tabs.getByRole("button", { name: "Log In" })).toBeInTheDocument();
   });
 
   it("creates an account, then logs out", async () => {
@@ -13817,6 +14170,7 @@ describe("Account", () => {
     fill(PHRASE);
     fireEvent.click(screen.getByRole("button", { name: "Create Account" }));
     expect(await screen.findByText("fan@example.com")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "My Orders" })).toHaveAttribute("href", "/orders");
     expect(fetchMock).toHaveBeenLastCalledWith("/api/account/signup", expect.objectContaining({ method: "POST" }));
     fireEvent.click(screen.getByRole("button", { name: "Log Out" }));
     expect(await screen.findByLabelText("Email")).toBeInTheDocument();
@@ -13827,9 +14181,9 @@ describe("Account", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<Account />);
     fireEvent.click(await screen.findByRole("button", { name: "Sign Up" }));
-    fill("too short");
+    fill("short12");
     fireEvent.click(screen.getByRole("button", { name: "Create Account" }));
-    expect(screen.getByRole("alert")).toHaveTextContent("at least 15 characters");
+    expect(screen.getByRole("alert")).toHaveTextContent("at least 8 characters");
     expect(fetchMock).toHaveBeenCalledTimes(1); // only the "who am I" check
   });
 
@@ -13838,7 +14192,7 @@ describe("Account", () => {
       .mockResolvedValueOnce(reply({ email: null }))
       .mockResolvedValueOnce(reply({ error: { message: "That email or password isn't right." } }, false)));
     const { container } = render(<Account />);
-    await screen.findByLabelText("Email");
+    fireEvent.click(await screen.findByRole("button", { name: "Log In" }));
     fill(PHRASE);
     fireEvent.submit(container.querySelector("form")!);
     expect(await screen.findByText("That email or password isn't right.")).toBeInTheDocument();
@@ -13850,14 +14204,14 @@ cat > frontend/src/pages/Account.tsx <<'ASTROVA_EOF'
 import { type FormEvent, useEffect, useState } from "react";
 import { currentAccount, enter, logOut } from "../api/account";
 
-const MIN_PASSWORD = 15; // the server enforces the same number
+const MIN_PASSWORD = 8; // the server enforces the same number
 
 type Mode = "login" | "signup";
 
 /** Sign up, log in, or (once you're in) see who you are and log out. */
 export default function Account() {
   const [email, setEmail] = useState<string | null | undefined>(undefined); // undefined = still checking
-  const [mode, setMode] = useState<Mode>("login");
+  const [mode, setMode] = useState<Mode>("signup");
   const [form, setForm] = useState({ email: "", password: "" });
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -13878,7 +14232,7 @@ export default function Account() {
     event.preventDefault();
     setError("");
     if (mode === "signup" && form.password.length < MIN_PASSWORD) {
-      setError(`Use at least ${MIN_PASSWORD} characters. A short sentence works well.`);
+      setError(`Use at least ${MIN_PASSWORD} characters.`);
       return;
     }
     setBusy(true);
@@ -13910,7 +14264,8 @@ export default function Account() {
         <h1 className="account__title">Your Account</h1>
         <p>You're logged in as</p>
         <p className="account__email">{email}</p>
-        <a className="account__button" href="/shop">Shop Now</a>
+        <a className="account__button" href="/orders">My Orders</a>
+        <a className="account__button account__button--light" href="/shop">Shop Now</a>
         <button type="button" className="account__plain" onClick={leave}>Log Out</button>
         <p className="account__error" role="alert">{error}</p>
       </main>
@@ -13939,7 +14294,7 @@ export default function Account() {
           <button type="button" aria-pressed={show} onClick={() => setShow(!show)}>{show ? "Hide" : "Show"}</button>
         </div>
         {mode === "signup" && (
-          <p id="account-hint" className="account__hint">At least {MIN_PASSWORD} characters. A short sentence works well.</p>
+          <p id="account-hint" className="account__hint">At least {MIN_PASSWORD} characters.</p>
         )}
 
         <button type="submit" className="account__button" disabled={busy}>
@@ -14310,6 +14665,7 @@ export default function CheckoutSuccess() {
       <h1 className="shop__title">Thank you.</h1>
       <p>Your order is in.</p>
       <p><a className="button-dark" href="/shop">Keep shopping</a></p>
+      <p><a href="/orders">View your orders</a></p>
     </main>
   );
 }
@@ -15352,6 +15708,115 @@ export default function ManageCatalog({ password, version, onChange }: Props) {
 }
 ASTROVA_EOF
 
+cat > frontend/src/pages/Orders.test.tsx <<'ASTROVA_EOF'
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import App from "../App";
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  window.history.pushState({}, "", "/");
+});
+
+function open(status: number, body: object) {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: status === 200, status, json: async () => body }));
+  window.history.pushState({}, "", "/orders");
+  render(<App />);
+}
+
+describe("My Orders", () => {
+  it("asks you to log in first", async () => {
+    open(401, {});
+    expect(await screen.findByRole("link", { name: "Log In or Sign Up" })).toHaveAttribute("href", "/signup");
+  });
+
+  it("says when there are none", async () => {
+    open(200, { orders: [] });
+    expect(await screen.findByText("You don't have any orders yet.")).toBeInTheDocument();
+  });
+
+  it("lists each order with its number and total", async () => {
+    open(200, {
+      orders: [{
+        number: "AD-1A2B3C4D", placed_at: "2026-12-28T12:00:00+00:00", total_cents: 9600,
+        items: [{ name: "Tee", details: "M / Black", unit_amount_cents: 4800, quantity: 2 }],
+      }],
+    });
+    expect(await screen.findByRole("heading", { name: "Order AD-1A2B3C4D" })).toBeInTheDocument();
+    expect(screen.getByText("December 28, 2026")).toBeInTheDocument();
+    expect(screen.getByText("Tee (M / Black) × 2")).toBeInTheDocument();
+    expect(screen.getAllByText("$96.00")).toHaveLength(2);
+  });
+});
+ASTROVA_EOF
+
+cat > frontend/src/pages/Orders.tsx <<'ASTROVA_EOF'
+import { useEffect, useState } from "react";
+import { fetchOrders, type Order } from "../api/account";
+import { formatPrice } from "../api/products";
+
+const day = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+
+export default function Orders() {
+  // undefined = loading, null = not logged in
+  const [orders, setOrders] = useState<Order[] | null | undefined>(undefined);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    fetchOrders().then(setOrders).catch(() => setFailed(true));
+  }, []);
+
+  return (
+    <main className="account orders" aria-busy={orders === undefined && !failed}>
+      <h1 className="account__title">My Orders</h1>
+      {failed && <p role="alert">We couldn't load your orders. Please try again.</p>}
+
+      {orders === null && (
+        <>
+          <p>Log in to see your orders.</p>
+          <a className="account__button" href="/signup">Log In or Sign Up</a>
+        </>
+      )}
+
+      {orders?.length === 0 && (
+        <>
+          <p>You don't have any orders yet.</p>
+          <a className="account__button" href="/shop">Shop Now</a>
+        </>
+      )}
+
+      {orders?.map((order) => (
+        <article key={order.number} className="order">
+          <h2>Order {order.number}</h2>
+          <p className="order__date">{day(order.placed_at)}</p>
+          <ul>
+            {order.items.map((item) => (
+              <li key={`${item.name} ${item.details}`}>
+                <span>
+                  {item.name} ({item.details}) × {item.quantity}
+                </span>
+                <span>{formatPrice(item.unit_amount_cents * item.quantity)}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="order__total">
+            <span>Total</span>
+            <span>{formatPrice(order.total_cents)}</span>
+          </p>
+        </article>
+      ))}
+
+      {orders && orders.length > 0 && (
+        <p>
+          Need help with an order? <a className="order__help" href="/contact">Contact Us</a>
+        </p>
+      )}
+    </main>
+  );
+}
+ASTROVA_EOF
+
 cat > frontend/src/pages/ProductPage.test.tsx <<'ASTROVA_EOF'
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -16036,6 +16501,8 @@ cat > frontend/src/styles.css <<'ASTROVA_EOF'
   --ink: #0b0b0c; /* text on the page */
   --muted: #606066; /* passes contrast on white */
   --line: #e4e4e7;
+  /* Rule: anything important (order numbers, amounts, emails, policy terms) uses --sans,
+     the plain font. --serif is only for page titles and decoration. */
   --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
   --serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
 }
@@ -16190,8 +16657,8 @@ h1 { width: 100%; }
 .footer { border-top: 1px solid var(--line); padding: 64px 32px 28px; }
 .footer__grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.6fr 1fr 0.9fr 1.45fr;
-  gap: 48px;
+  grid-template-columns: 0.7fr 1fr 0.9fr 1.9fr;
+  gap: 36px 48px;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -16202,6 +16669,7 @@ h1 { width: 100%; }
   letter-spacing: 0.04em;
   margin-bottom: 16px;
 }
+.footer__about { grid-column: 1 / -1; } /* its own row, so the sections get the full width */
 .footer__mark { display: block; width: 88px; height: 88px; filter: brightness(0); }
 .footer__links a { overflow-wrap: anywhere; }
 .footer__muted { color: var(--muted); font-size: 15px; }
@@ -16234,7 +16702,7 @@ h1 { width: 100%; }
 
 @media (max-width: 1100px) {
   .footer__grid { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
-  .footer__about, .signup { grid-column: 1 / -1; }
+  .signup { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
   .footer { padding: 40px 20px 24px; }
@@ -16530,21 +16998,22 @@ label.photos__add { position: relative; display: grid; place-content: center; ju
 
 /* ---------- Return & Refund Policy ---------- */
 .policy { flex: 1; width: min(760px, 100%); margin: 0 auto; padding: 72px 24px 88px; }
-.policy h1, .policy h2 { font-family: var(--serif); font-weight: 400; text-transform: uppercase; }
+.policy h1 { font-family: var(--serif); font-weight: 400; text-transform: uppercase; }
+.policy h2 { font-weight: 500; }
 .policy__title { font-size: clamp(27px, 4vw, 40px); letter-spacing: 0.12em; text-align: center; text-wrap: balance; }
 .policy__lead { margin: 18px auto 40px; max-width: 520px; text-align: center; line-height: 1.8; color: var(--muted); }
 .policy a { text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
 .policy__short { margin: 0 0 40px; list-style: none; line-height: 1.9; text-align: center; }
 .policy__sections { list-style: none; counter-reset: section; }
 .policy__sections > li { counter-increment: section; padding: 32px 0; border-top: 1px solid var(--line); line-height: 1.85; }
-.policy__sections h2 { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; font-size: 21px; letter-spacing: 0.14em; }
+.policy__sections h2 { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; font-size: 21px; letter-spacing: 0; }
 .policy__sections h2::before { content: counter(section, decimal-leading-zero); color: var(--muted); font-size: 15px; letter-spacing: 0.08em; }
 .policy__sections p + p, .policy__sections ul + p { margin-top: 12px; }
 .policy__sections ul { margin: 12px 0; list-style: none; }
 .policy__sections ul li { position: relative; padding-left: 26px; }
 .policy__sections ul li::before { content: "✦"; position: absolute; left: 2px; font-size: 12px; }
 .policy__contact { margin-top: 16px; padding: 32px 20px; border: 1px solid var(--line); border-radius: 12px; text-align: center; line-height: 1.9; }
-.policy__contact h2 { margin-bottom: 8px; font-size: 21px; letter-spacing: 0.14em; }
+.policy__contact h2 { margin-bottom: 8px; font-size: 21px; letter-spacing: 0; }
 @media (max-width: 800px) {
   .policy { padding: 48px 20px 64px; }
 }
@@ -16567,7 +17036,17 @@ label.photos__add { position: relative; display: grid; place-content: center; ju
 .account .account__button { display: block; width: 100%; margin-top: 20px; padding: 15px; border: 0; background: var(--ink); color: var(--white); font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; }
 .account .account__button:hover { background: #333338; }
 .account .account__button:disabled { opacity: 0.5; cursor: wait; }
-.account__email { margin-bottom: 12px; font-family: var(--serif); font-size: 24px; overflow-wrap: anywhere; }
+.account .account__button--light { margin-top: 12px; border: 1px solid var(--ink); background: var(--white); color: var(--ink); }
+.account .account__button--light:hover { background: #f4f4f5; }
+.orders { width: min(600px, 100%); }
+.order { margin-bottom: 24px; padding: 22px 20px; border: 1px solid var(--line); text-align: left; }
+.order h2 { font-size: 18px; font-weight: 500; }
+.order__date { margin-bottom: 14px; color: var(--muted); font-size: 14px; }
+.order ul { list-style: none; border-top: 1px solid var(--line); }
+.order li, .order__total { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.order__total { border-bottom: 0; padding-bottom: 0; font-weight: 500; }
+.order__help { text-decoration: underline; text-underline-offset: 4px; }
+.account__email { margin-bottom: 12px; font-size: 19px; font-weight: 500; overflow-wrap: anywhere; }
 .account__plain { margin-top: 20px; background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
 .account__error { min-height: 24px; margin-top: 12px; color: #a11; font-size: 14px; text-align: center; }
 
@@ -16622,7 +17101,7 @@ label.photos__add { position: relative; display: grid; place-content: center; ju
 .admin__cards div { border-color: var(--line); border-radius: 12px; text-align: center; background: #f6f6f8; }
 .admin__cards div::before { content: "✦"; display: block; color: var(--muted); font-size: 12px; }
 .admin__cards dt { letter-spacing: 0.2em; text-transform: uppercase; font-size: 11px; }
-.admin__cards dd { font-family: var(--serif); font-size: 46px; line-height: 1.2; }
+.admin__cards dd { font-size: 40px; line-height: 1.2; }
 
 /* The live preview keeps its own frame so it reads as the store */
 .admin .preview { padding: 14px; border: 1px solid var(--line); border-radius: 14px; }
@@ -16689,6 +17168,6 @@ cat <<'ASTROVA_EOF'
   git rm --cached --ignore-unmatch update-astrovadept.sh   # scripts don't belong in the repo
   git add -A
   git status        # check: no .db, .env or .sh files being added
-  git commit -m "Add customer sign up and log in, with a Contact Us page and icon mark footer"
+  git commit -m "Add order history, move login to /signup and widen the footer signup"
   git push origin dev
 ASTROVA_EOF

@@ -51,9 +51,19 @@ See app/config.py for the email settings; by default emails go to backend/outbox
 
 ## Customer accounts
 
-Sign up and log in from the person icon next to the bag (`/account`). In development
+Sign up and log in from the person icon next to the bag (`/signup`). In development
 accounts are saved to `backend/accounts.db` (not committed). Passwords are stored only as
-scrypt hashes, need 15+ characters, and five tries on one address lock it for 15 minutes.
+scrypt hashes, need 8+ characters, and five tries on one address lock it for 15 minutes.
 
 Not built yet: password reset and email verification (both need real email sending), and
 a production database. Accounts stay switched off in production until there is one.
+
+**Orders** (`/orders`) shows what a customer bought while logged in, once Stripe
+confirms the payment. Guest checkouts don't appear, and there is no shipping status yet.
+Checkout needs your Stripe test key (see above). Each payment in Stripe is labelled with
+the same order number the customer sees.
+
+## Design rule
+
+Anything important (order numbers, amounts, emails, policy terms) uses the plain font
+(`--sans`). The serif is only for page titles and decoration.

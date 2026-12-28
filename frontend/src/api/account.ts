@@ -31,3 +31,25 @@ export async function logOut(): Promise<void> {
   const response = await send("logout", {});
   if (!response.ok) throw new Error(`Logout failed: ${response.status}`);
 }
+
+export interface OrderItem {
+  name: string;
+  details: string;
+  unit_amount_cents: number;
+  quantity: number;
+}
+
+export interface Order {
+  number: string;
+  placed_at: string;
+  total_cents: number;
+  items: OrderItem[];
+}
+
+/** This account's paid orders, newest first, or null if nobody is logged in. */
+export async function fetchOrders(): Promise<Order[] | null> {
+  const response = await send("orders");
+  if (response.status === 401) return null;
+  if (!response.ok) throw new Error(`Orders failed: ${response.status}`);
+  return (await response.json()).orders;
+}

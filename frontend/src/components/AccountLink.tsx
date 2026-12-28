@@ -1,6 +1,6 @@
 export default function AccountLink() {
   return (
-    <a href="/account" className="account-link" aria-label="Your account">
+    <a href="/signup" className="account-link" aria-label="Your account">
       {/* Head and shoulders, drawn in the same line weight as the bag */}
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="8" r="4" />

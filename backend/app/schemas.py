@@ -8,9 +8,9 @@ class SubscribeRequest(BaseModel):
     website: str = Field(default="", max_length=200)
 
 
-# NIST asks for 15+ characters when a password is the only lock. No symbol rules:
-# length matters more, and a short sentence is easy to remember.
-MIN_PASSWORD = 15
+# The store's choice, to keep sign up easy. NIST suggests 15+ when a password is the
+# only lock, so the limit on guesses in accounts.py matters. No symbol rules.
+MIN_PASSWORD = 8
 MAX_PASSWORD = 128  # a limit, so huge inputs can't be used to tie up the server
 
 

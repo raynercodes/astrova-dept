@@ -1,10 +1,15 @@
 """Turn a shopping bag into a payment. The browser says WHAT; the server decides HOW MUCH."""
 import logging
+import secrets
+import time
+from collections.abc import Callable
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Cookie
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.accounts import AccountStore, session_email
 from app.errors import InvalidInputError, ServiceUnavailableError
+from app.orders import OrderStore, new_order
 from app.payments import OrderLine, PaymentGateway
 from app.products import ProductStore
 
@@ -26,12 +31,14 @@ class CheckoutRequest(BaseModel):
 
 
 def checkout_router(
-    products: ProductStore | None, gateway: PaymentGateway | None, site_url: str
+    products: ProductStore | None, gateway: PaymentGateway | None, site_url: str,
+    accounts: AccountStore | None = None, orders: OrderStore | None = None,
+    clock: Callable[[], float] = time.time,
 ) -> APIRouter:
     router = APIRouter()
 
     @router.post("/checkout")
-    def checkout(body: CheckoutRequest) -> dict[str, str]:
+    def checkout(body: CheckoutRequest, astrova_session: str = Cookie(default="")) -> dict[str, str]:
         if products is None or gateway is None:
             raise ServiceUnavailableError("Payments aren't connected yet.")
         catalog = {p.id: p for p in products.all()}
@@ -48,13 +55,23 @@ def checkout_router(
             if wanted > product.stock_of(item.size, item.color):
                 raise InvalidInputError(f"{product.name} ({item.size} / {item.color}) is sold out or low on stock.")
             lines.append(OrderLine(product.name, f"{item.size} / {item.color}", product.price_cents, item.quantity))
-        url = gateway.create_checkout(
+        # Guests can still buy; only a logged-in order goes into a history
+        email = session_email(accounts, astrova_session, clock()) if accounts else None
+        number = f"AD-{secrets.token_hex(4).upper()}"
+        session = gateway.create_checkout(
             lines,
             # Stripe fills in the {CHECKOUT_SESSION_ID} placeholder itself
             success_url=f"{site_url}/checkout/success?session_id={{CHECKOUT_SESSION_ID}}",
             cancel_url=f"{site_url}/cart",
+            order_number=number,
+            customer_email=email,
         )
+        if email and orders:
+            try:
+                orders.add(new_order(number, session.id, email, lines))
+            except Exception:  # a history problem must never stop a sale
+                logger.exception("couldn't note order %s", number)
         logger.info("checkout started with %d line(s)", len(lines))
-        return {"url": url}
+        return {"url": session.url}
 
     return router

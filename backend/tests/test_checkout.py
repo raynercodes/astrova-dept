@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from app.config import Settings, load_settings
 from app.errors import ServiceUnavailableError
 from app.main import create_app
-from app.payments import OrderLine, StripeGateway
+from app.payments import CheckoutSession, OrderLine, PaymentStatus, StripeGateway
 from app.products import ProductInput, SqliteProductStore, new_product
 
 
@@ -16,9 +16,15 @@ class FakeGateway:
     def __init__(self) -> None:
         self.calls: list[tuple[list[OrderLine], str, str]] = []
 
-    def create_checkout(self, lines: list[OrderLine], success_url: str, cancel_url: str) -> str:
+    def create_checkout(
+        self, lines: list[OrderLine], success_url: str, cancel_url: str,
+        order_number: str, customer_email: str | None = None,
+    ) -> CheckoutSession:
         self.calls.append((lines, success_url, cancel_url))
-        return "https://checkout.stripe.com/c/test"
+        return CheckoutSession(f"cs_{len(self.calls)}", "https://checkout.stripe.com/c/test")
+
+    def payment_status(self, session_id: str) -> PaymentStatus:
+        return PaymentStatus("open")
 
 
 def setup(tmp_path: Path) -> tuple[TestClient, FakeGateway, str]:
@@ -86,10 +92,12 @@ def test_stripe_is_asked_correctly_and_its_errors_are_hidden(monkeypatch: pytest
 
     monkeypatch.setattr(gateway._client.v1.checkout.sessions, "create", create)
     with pytest.raises(ServiceUnavailableError) as error:
-        gateway.create_checkout([OrderLine("Tee", "M / Black", 4800, 1)], "https://a/s", "https://a/c")
+        gateway.create_checkout([OrderLine("Tee", "M / Black", 4800, 1)], "https://a/s", "https://a/c", "AD-1")
     assert "acct_123" not in error.value.message
     assert sent["line_items"][0]["price_data"]["unit_amount"] == 4800
     assert sent["mode"] == "payment"
+    assert sent["payment_intent_data"]["metadata"] == {"order_number": "AD-1"}
+    assert "customer_email" not in sent
 
 
 def test_cannot_buy_more_than_is_in_stock(tmp_path: Path) -> None:
