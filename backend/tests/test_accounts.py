@@ -27,7 +27,7 @@ def test_signup_logs_you_in_and_stores_no_plain_secrets(tmp_path: Path) -> None:
     client = make_client(tmp_path)
     response = client.post("/account/signup", json={"email": "Fan@Example.com", "password": PHRASE})
     assert response.status_code == 201
-    assert client.get("/account/me").json() == {"email": "fan@example.com"}
+    assert client.get("/account/me").json() == {"email": "fan@example.com", "name": None}
     stored = rows(tmp_path, "SELECT password_hash FROM accounts")[0][0]
     assert stored.startswith("scrypt$") and PHRASE not in stored
     assert rows(tmp_path, "SELECT token_hash FROM sessions")[0][0] != client.cookies[COOKIE]
@@ -76,9 +76,9 @@ def test_logout_ends_the_session_for_good(tmp_path: Path) -> None:
     client.post("/account/signup", json=LOGIN)
     stolen = client.cookies[COOKIE]
     assert client.post("/account/logout").status_code == 200
-    assert client.get("/account/me").json() == {"email": None}
+    assert client.get("/account/me").json() == {"email": None, "name": None}
     client.cookies.set(COOKIE, stolen)  # replaying the old cookie gets nothing
-    assert client.get("/account/me").json() == {"email": None}
+    assert client.get("/account/me").json() == {"email": None, "name": None}
 
 
 def test_sessions_expire_and_lockouts_lift(tmp_path: Path) -> None:
@@ -89,7 +89,7 @@ def test_sessions_expire_and_lockouts_lift(tmp_path: Path) -> None:
     store = SqliteAccountStore(tmp_path / "a.db")
     client.post("/account/signup", json=LOGIN)
     now[0] += SESSION_SECONDS + 1
-    assert client.get("/account/me").json() == {"email": None}
+    assert client.get("/account/me").json() == {"email": None, "name": None}
     for _ in range(5):
         store.count_attempt("fan@example.com", now[0])
     now[0] += 15 * 60 + 1

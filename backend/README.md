@@ -67,3 +67,10 @@ the same order number the customer sees.
 
 Anything important (order numbers, amounts, emails, policy terms) uses the plain font
 (`--sans`). The serif is only for page titles and decoration.
+
+## Name, birthday and age
+
+After signing up, customers give a name and birthday. Under 13: the account is deleted and
+a 24 hour cookie blocks a retry (COPPA). The privacy policy and terms are plain text in
+`frontend/src/pages/Privacy.tsx` and `Terms.tsx`. Keep them matching what the code does,
+and have a lawyer read them before launch.

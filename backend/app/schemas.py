@@ -1,5 +1,7 @@
 """Shapes of the data coming in. Pydantic rejects anything that doesn't fit."""
-from pydantic import BaseModel, EmailStr, Field
+from datetime import date
+
+from pydantic import field_validator, BaseModel, EmailStr, Field
 
 
 class SubscribeRequest(BaseModel):
@@ -22,3 +24,36 @@ class SignupRequest(BaseModel):
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=1, max_length=MAX_PASSWORD)
+
+
+class ProfileRequest(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    birthday: date
+
+    @field_validator("name")
+    @classmethod
+    def tidy_name(cls, value: str) -> str:
+        value = " ".join(value.split())
+        if not value:
+            raise ValueError("Enter your name.")
+        return value
+
+    @field_validator("birthday")
+    @classmethod
+    def believable(cls, value: date) -> date:
+        if value.year < 1900:
+            raise ValueError("Check your birthday.")
+        return value
+
+
+class DeleteAccountRequest(BaseModel):
+    password: str = Field(min_length=1, max_length=MAX_PASSWORD)
+
+
+class AdminAccountRequest(BaseModel):
+    # Sent in the body, never the URL, so addresses don't end up in server logs
+    email: str = Field(min_length=3, max_length=254)
+
+
+class AdminAccountUpdate(ProfileRequest, AdminAccountRequest):
+    """The admin fixing a customer's name or birthday."""

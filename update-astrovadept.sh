@@ -17,37 +17,44 @@ check() { # path, then each acceptable version ("-" means the file doesn't exist
   fail "$path has changes I haven't seen. Send it to Claude; nothing was modified."
 }
 check ".gitignore" e4998174a0ed4ec200a30370fc079fd28da47011 13c7e4c80404058149dda6eff0bad9258fc9cbc1 cf0868811727f5414f75c7506ae1b41208f08ba0 b9204b5fee95566730ca6193ea5070b758e97af7
-check "backend/README.md" ce5770cef55d281f7c8cb7a5e75a1946924140b8 12fdea94f60b455f6275035f1226b0becb5df7ba 6005e0e1236e2442435edf35e2a8bdc18ecb6df1 0324a3ac09c6c57399ffc1a489966c0e766056d0 ab0e8614614651a5bcb810efde0936ce1b3c7114 4d0c39e16a66b5f7698bb32cdbbdc4dcbca895a7 5dd73f358189c90c713558325d411cb7bf7b015c 7d12956b1c0fbd0bd16cdcd2787cea708c2d2585 d403f0d10492c6acc5305d2f66c011078134d79e dcf559e7f12146d7962525f4ecef2103ad7d1980 3b667d4d58556be011bc7f42ad17afa3f2a8c33c
-check "backend/app/accounts.py" - 5002cfd8714f30af2b77d0044cb9f15b62915439 9e2be8ad93e0b5c5996f45bf4339009fc0c6c1de
+check "README.md" 8d7b32d9a03a9ec4428547d51b3627e3c3d15d89 8324d41a5f464cbb90b92f4912bb16ad0d2661cf
+check "backend/README.md" ce5770cef55d281f7c8cb7a5e75a1946924140b8 12fdea94f60b455f6275035f1226b0becb5df7ba 6005e0e1236e2442435edf35e2a8bdc18ecb6df1 0324a3ac09c6c57399ffc1a489966c0e766056d0 ab0e8614614651a5bcb810efde0936ce1b3c7114 4d0c39e16a66b5f7698bb32cdbbdc4dcbca895a7 5dd73f358189c90c713558325d411cb7bf7b015c 7d12956b1c0fbd0bd16cdcd2787cea708c2d2585 d403f0d10492c6acc5305d2f66c011078134d79e dcf559e7f12146d7962525f4ecef2103ad7d1980 3b667d4d58556be011bc7f42ad17afa3f2a8c33c 5afee27f410916d29003a097468372e5dc28b769
+check "backend/app/accounts.py" - 5002cfd8714f30af2b77d0044cb9f15b62915439 9e2be8ad93e0b5c5996f45bf4339009fc0c6c1de e19f86a7c17a2da1df3f6749f5d492abe640a409 95b2749dddbc7c5f4cda3faf880efd01662c6e35
+check "backend/app/admin_accounts.py" - 584f84324992f08c9989db37d0b9dd2325ebfca1
 check "backend/app/catalog.py" - 79d5c9381b4e6fe3a24aad91f691661a8cf8ad54 37958ae1771ac3f1a72b9f86ea309ebdf08d6336 12264a9403db6639e001b0b664f0e8dd9e7c660a aa5f2535f82bfa6858a2836974a4d8e7d4fae2d9
 check "backend/app/checkout.py" - fa24dcd23f2dc1a415471ea4acf7772affeceebc 12f63149c0627a80446c9d007f948e1ef67e5d89 2c4a09321840edc198cb61d09a710be858d219a1
 check "backend/app/config.py" 1ab57551e479092745083bf3634ab0a67d40e560 ca2d462606b13e21dae183c5edf949475f614886 e3bd7256efd065be2976dc512f847db94bd7ec58 3ad26c87c80ee47ade4ec2b610aa7c1c7d8fba1f c8ad62f3ff556b436cf0a52614c5d3c37a2a477d 2b359ac4679186c3409a2a7534cc749173c4f01b e7e43c1e34b29a2056690cb45d300b3e449b486a
-check "backend/app/errors.py" 41c17efa09e2c72ba76c67f52b97c84c9b059e5f 9a41bcedf7d0e65e1db5f02253264e592c5d4a8d 82294b612ec302f2ca900122dfe56c1a4420e488 70e5e3522c8065b7ff9d1b56799cfdbf212553db 2fb54ccb0facccf256d144a138238c7f264d8538
+check "backend/app/errors.py" 41c17efa09e2c72ba76c67f52b97c84c9b059e5f 9a41bcedf7d0e65e1db5f02253264e592c5d4a8d 82294b612ec302f2ca900122dfe56c1a4420e488 70e5e3522c8065b7ff9d1b56799cfdbf212553db 2fb54ccb0facccf256d144a138238c7f264d8538 37c21bb652501586db14d7914813a2faa966b7db
 check "backend/app/hero.py" - 9f4c4c7d5d7cf6242ba314313a919ee866b46bf0
 check "backend/app/images.py" - b0b52e02a521e3ec38e14b4d0176e9d27176db8c 8de2bf101d4143a5f0c5211b404b1b32d09b8872
 check "backend/app/mailer.py" - e322a3a8d0b9da4e195fd83f158c7707a3843f9e
-check "backend/app/main.py" 052eaf90c361dfc36b17430aaa02c87f4f231c79 6f5b5cb39a384f1fff5fbd9a08108ceeadace3e9 4a9dbe3d637c29c3ee96a468bc068013ac88840a 26b63431d999dc3173ca98f317bcbdffbc1d5482 8ccb5ee4c66809c92138e0cb813fa7869c7dcebb e1543fb1291217403c667fb8c5ccf4f791781e18 9bac6d0807bd1cd53c3de231a500844fb503a32a 13afa268a5e0cfcb1dacddfa66c81ea21cdf7e3b f754af3387eab0c5fe9b41bce02993b87a3ab618
+check "backend/app/main.py" 052eaf90c361dfc36b17430aaa02c87f4f231c79 6f5b5cb39a384f1fff5fbd9a08108ceeadace3e9 4a9dbe3d637c29c3ee96a468bc068013ac88840a 26b63431d999dc3173ca98f317bcbdffbc1d5482 8ccb5ee4c66809c92138e0cb813fa7869c7dcebb e1543fb1291217403c667fb8c5ccf4f791781e18 9bac6d0807bd1cd53c3de231a500844fb503a32a 13afa268a5e0cfcb1dacddfa66c81ea21cdf7e3b f754af3387eab0c5fe9b41bce02993b87a3ab618 ef9b56bbcfa8ac69b7ab7e48ffbc8e762e94a591
 check "backend/app/metrics.py" - 860404e4d027151d20a7018b892e22097c54420c
 check "backend/app/newsletter.py" - 5dd38191966489936079276c0ced9819606ec578
-check "backend/app/orders.py" - c99ec24aac993f5593314cbb9df71691eb40151f
+check "backend/app/orders.py" - c99ec24aac993f5593314cbb9df71691eb40151f 02ef58154b7ddffdd8fcd44a34e7b26576c59e97
 check "backend/app/payments.py" - d4f18bc35daf674cd66a6513018a6467f339f14a 396d5317dbf8ae6c94cf08ec5d2ca2e9335f1e61
+check "backend/app/privacy.py" - d9bf69a6049de8e559a22c75a84efe9115ff721a
 check "backend/app/products.py" - 42539e6da0e20fee893d47f624241f44c5d36f3e fcd3f972928ed2976a6a7b393e1130b8f2993842 7310966b87ffafb9e7e0eaf4179c1e14f1a71d8e aaf805143c6c39c93859fe053e6cfc0447973734
-check "backend/app/schemas.py" - 50c7cd759d303e329f37f1ceee7e0a31e1e9b495 b3644b0010769d12d068579d0ceb087305ea6303 75ae9f55be2faafcc56d67e0649f64a2266701ba
+check "backend/app/schemas.py" - 50c7cd759d303e329f37f1ceee7e0a31e1e9b495 b3644b0010769d12d068579d0ceb087305ea6303 75ae9f55be2faafcc56d67e0649f64a2266701ba 7e73850ae8369890f5b187ab32d719b1d85c33aa d8835d7de6754e1fb5546ecf6ae7b95fabb82fdf
 check "backend/app/security.py" - 8a4f851f123ee5687867582497409fac5d93755b 850eafb796ef93e71c8a3842288ba842164ba1ad
 check "backend/app/subscribers.py" - 792abe8ad853e9f726ceec9531fce6826ac6a063 c0cb4b4b2f5c3f1de82d752226b073705509d756 1ae31ccda8a2c637e87c1f4a4a8afbd2dff28e15
 check "backend/requirements.txt" 5c9abf0023c03e62036cfedba6ebf85275537531 2e91c2968491a4a5e5a39dff8a2b0e284d593032 bbf88c2b937af4b687f4d3be67809d97a478e14d 5b33f596f7b40582b718a142f59228a857f8cd30
-check "backend/tests/test_accounts.py" - 1877b34ac4a7af72b281deb186f1a0a8d40e111a 1d89b44c8537a93aaa08fad0fc17f906dabd96b7
+check "backend/tests/test_accounts.py" - 1877b34ac4a7af72b281deb186f1a0a8d40e111a 1d89b44c8537a93aaa08fad0fc17f906dabd96b7 83cfecb75e691fd1b7030da4a42c81a8f9defb52
 check "backend/tests/test_admin.py" - 81df6f56eb981ed31ddd02b7bbffa61c4376190a 396ea3f26b5479bb00340bac4ecb715162634916
+check "backend/tests/test_admin_accounts.py" - 67c47f3e7b02623452e1a730cf7c7a9134f84a16
 check "backend/tests/test_catalog.py" - 39fa4cca78ef030fda32b40b0cdb5e4b95d85d62 0f033f20b930755c6f502ebd6e84264dcaae1342 6c0e223dfe6b54a4b736e6529218dd7a675eeca2 1b4415a2881144b170d3f0519871fda4acc30587
 check "backend/tests/test_checkout.py" - 568781597f06762302f125cd0a312b0b30730814 c098eeee2aa206abaf7b0df471d26816404e72a2 1f7fb21d84eaa6451141bbbf388246fcbfc6594b
 check "backend/tests/test_hero.py" - 0253b9b5ab4edfd76c22452863190a4bd61e683a
 check "backend/tests/test_newsletter.py" - 8d62fbda8e99934f8e6430dc23c12e0dd16566a4
 check "backend/tests/test_orders.py" - 1c6c6df15f5441e495fd8a0204ba1ba57c964636
+check "backend/tests/test_privacy.py" - f755fbb27d1cd0d674d651d73a794aef5fe3f54b
+check "backend/tests/test_profile.py" - 5cdf237f38c4bb2a8a1f7e9c4217d99b94470896
 check "backend/tests/test_subscribe.py" - de31447827cb94fd47e805c2cd8e36d71c276837
 check "frontend/package.json" d954fab712ede8786872b99167a378791d02fc42 124c20a32062302493e13c384093eee5e1bb507b
 check "frontend/src/App.test.tsx" bf5fd0b45a624370dd8f1ae71943825f53a7c6e4 a5847570c20dabd0bbeda3701ec7987395286268 9d271f0236870e49c324ea670eb8f81af31ce69c 838d8c95c0d9b3a704f54feeab615af444b6522a 24154140e58bb6e9bb6dd257efb50e72ba4376f5
-check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9 0bb9d7b9958d3b153b2d8bc0f562052adfde9395 aab1322d4ab6ae98124a8baf8b844eb905b6f3e2 c2bb07ebfcb63fccdd78862838186e3d772da8fe 84434cb93ea24694a7a7bb8944839463c8862298 105d247d2aced8113bdd5f3ad9046340be047d00 96b1602c447b6c06214b5fe168fa7e9b42b75875 011f23fe9a34af33dbd73ea8878a32b45f40e9e2 181a4495a6e319e8ffb2e5ca63b980b16fe62a35
-check "frontend/src/api/account.ts" - d7bea4a72f42eb6667a6acbe7a0fbea5a8116f0e 84ca1c530308c8f62f25ffdda32a0f302b1a881c
+check "frontend/src/App.tsx" 5f8dfaf2abd33fa503811ea5404f1f77c2e07f7b 81e6a489e7f1de765beec310659b9c8eade389c8 81e454b64fab2a6439e09f8d4f1cabd81d53268b 57d62fd7a7ec7ec4302c1a7aefcf8d159185b9b8 2065ea2399767a1faeb4d648ee5e73a67df07fca 19aad5ec504765ee168b9e04b3cecf5fd443b2f9 0bb9d7b9958d3b153b2d8bc0f562052adfde9395 aab1322d4ab6ae98124a8baf8b844eb905b6f3e2 c2bb07ebfcb63fccdd78862838186e3d772da8fe 84434cb93ea24694a7a7bb8944839463c8862298 105d247d2aced8113bdd5f3ad9046340be047d00 96b1602c447b6c06214b5fe168fa7e9b42b75875 011f23fe9a34af33dbd73ea8878a32b45f40e9e2 181a4495a6e319e8ffb2e5ca63b980b16fe62a35 85cd77dba206b97c4bbd2453ff0e809de24a4aa4 fe6f21bf264468635a3814c98065f9df60d2fef3
+check "frontend/src/api/account.ts" - d7bea4a72f42eb6667a6acbe7a0fbea5a8116f0e 84ca1c530308c8f62f25ffdda32a0f302b1a881c 3f40c6e3f83d32f3ac3149e7a0e918b4fc938c1e 14e1f067f74725c96a06919e17aaa5967c1560bc
+check "frontend/src/api/admin-accounts.ts" - f1af68606ad8e510364924668170fc6f51347dd9
 check "frontend/src/api/admin-email.ts" - 1a92cd3afd982e7f7db01ce88f09a97ec69f405a
 check "frontend/src/api/admin.ts" - 058764c737ea89209239d0885882b820dca60aed a1fab86168ead0d1350087631ebb921f1c3438c9
 check "frontend/src/api/checkout.test.ts" - 4dda5f4e22c41cccf73d536d1f1019d7e5bdf515
@@ -71,8 +78,8 @@ check "frontend/src/components/AdminHeader.tsx" - 3c3f6b2fd83c440be9cd0278028aa8
 check "frontend/src/components/BagLink.tsx" - 94d08e278218e5b42cc3761c9cbf1c964fb47c97
 check "frontend/src/components/ColorField.tsx" - 25c255802b894df213bfb2f12c7c2cc7bafb578d
 check "frontend/src/components/DesktopNav.tsx" - ad3201e3ba9f8c4ac90ca332268e1e5d39fa8bab
-check "frontend/src/components/Footer.test.tsx" - 58b0a65fd5ff9edf37021b8fe440c634f818a350 7d763de4fad1959b8cc13c5be2c9fb5e90b7a4ba c6a3daf7b66ceb5788c6e892fa92a923574b84a5 532a11d0bdeb6a85f7d1c1b7f344c2860b315712 ec06ca8de8eaaee9398b667105be05e0c0be4d63 bf90621c7eb431659c5feb50c9cabfa8c4f02a70
-check "frontend/src/components/Footer.tsx" - 759d675c8b52086498ce7d4307d3d76d24e2fb4e 2d9a8fbb285602307017045a75cceb3b3c4270bc 8f6c8ff92b3a131631b4f19cc96e2fe189079578 31c1a5084ace7d8f978585a7c04b230eae94f054 9ee2b81729e394ac1bac1860ebe3c8b105eca1d0 023cdf9827e334b719f42b7bdd5843d1167ce62f 0e75f5ba4436f36d70a671e3a882195aa769df43 d825ac41e570d5a8a27e31ab6f4a37ae739bf488 0cecea62ae736e56189d31df872a176547a67dc4
+check "frontend/src/components/Footer.test.tsx" - 58b0a65fd5ff9edf37021b8fe440c634f818a350 7d763de4fad1959b8cc13c5be2c9fb5e90b7a4ba c6a3daf7b66ceb5788c6e892fa92a923574b84a5 532a11d0bdeb6a85f7d1c1b7f344c2860b315712 ec06ca8de8eaaee9398b667105be05e0c0be4d63 bf90621c7eb431659c5feb50c9cabfa8c4f02a70 c0eac1e7263850f1f0ab37e82d9e228022a7f7f4
+check "frontend/src/components/Footer.tsx" - 759d675c8b52086498ce7d4307d3d76d24e2fb4e 2d9a8fbb285602307017045a75cceb3b3c4270bc 8f6c8ff92b3a131631b4f19cc96e2fe189079578 31c1a5084ace7d8f978585a7c04b230eae94f054 9ee2b81729e394ac1bac1860ebe3c8b105eca1d0 023cdf9827e334b719f42b7bdd5843d1167ce62f 0e75f5ba4436f36d70a671e3a882195aa769df43 d825ac41e570d5a8a27e31ab6f4a37ae739bf488 0cecea62ae736e56189d31df872a176547a67dc4 e1de04621696871301f54b200699302173e59932 1d802cf96a78a9074eee03ba5694224a65c1f2ce
 check "frontend/src/components/Header.test.tsx" - 3f447a5133fa0483ce938aaa35f92118bc93623d
 check "frontend/src/components/Header.tsx" - 3aaad1c0a6d414566fa39a9121fd16ec69005c65 633d4a8b0441060bde4bc9cb9a4526f0408e0b9c 483b2c12ed3eb64f8cf3f4d5e18289850877c59a
 check "frontend/src/components/HeaderSearch.tsx" - 06727182e55e5f7e8040a3c10efb2273d5fd744e 21644b1e03ebba08d45fb6905d298d37ae56f39f
@@ -80,6 +87,7 @@ check "frontend/src/components/Hero.tsx" - 5a919e4c6f7f4488a3b0cc99790c32a920057
 check "frontend/src/components/Menu.test.tsx" - b027a41922590a41ceb51bd18116650d16dd0cd7 f7a1e593541e74a5900b662d4152abd28d44c992 9eeb77dc3cbbf98fe47139b309b1b429b2fcb6e6 ff4d602bf8fe76869c97d17c345bec0ac95088c4
 check "frontend/src/components/Menu.tsx" - 310121a4bf62e16279f91db82998b0da1c96727f 60bce27685ec5224d71fb5b8c353cef0d1ce70d1 6c61f16aac19a7f3d51f24b86580aefc6f7f1b07 3ea33697e770ace1f219e5e33f729b1bf6b6091c 4bfa624dc5006c02f13fca77ca04f60f48a4f60c
 check "frontend/src/components/PhotoPicker.tsx" - 444f68f7e79c5b1ddd0da7b718055e8a4ff88a1b 34e1b934ae09b1fa7f7223c0c3a51276a6f2349a
+check "frontend/src/components/PrivacyIcon.tsx" - 8c8b17c43a6af91ae4240fad55fcf2cf54617dd9
 check "frontend/src/components/ProductPreview.tsx" - fee82cfc30862510acb818f7951cd0dee8ce9d61 63dbc7a46d7228ae4e285f5bfe38533dfb6f5e43 845f06c8be44d40701c6f1d16bc976d4cba5b55b
 check "frontend/src/components/SearchForm.tsx" - c41af8ce89448b2d0761d74ba46a38863033860f 6e36bc4ca9593f3b84543ca79559b925bc786322 316e58c0ba572b6cad18b26ba4ea3d01836f2c3a
 check "frontend/src/components/Showcase.test.tsx" - eae184de5fb2bb167e6a44d0fe8eab2b2e9aa4eb 192cf714d02ce2edff402b76873c768ce3bb0f1c
@@ -91,10 +99,12 @@ check "frontend/src/main.tsx" 6ec251fa6dc856480c31d4a8950c462083bef13d 6ad207861
 check "frontend/src/navigation.ts" - eaba515f0c70e4ec0cd82cb274a97cef08ac9aab 1c9e3a0e4070977e17eda50ab570d0acebb7ce15 6566e85c102a6eeed692351bc6e997201eec0e68 e395bbcf996c5752707d39dc2ec3472599c97258
 check "frontend/src/pages/About.test.tsx" - d39e5fe62bb11709e6f80e3a94c2ab7992d74b78
 check "frontend/src/pages/About.tsx" - 6b84cde002cbdbb9e78cc894c58b4e1674ac6e9b 94b2920503eb726bb50f7a559ac545c627be0f68
-check "frontend/src/pages/Account.test.tsx" - 1e4003cbf26c9113d7f1c1e2af24d1a2d99de4ff 41e4f0d1ab5c32ccc17f32429ea5713a694dc5aa
-check "frontend/src/pages/Account.tsx" - 3f392f8f585fb891fdbc5d51cce5d721de03331f f85b5381fbef28084ef32a7b42131f132db4745d
-check "frontend/src/pages/Admin.test.tsx" - 339c31fdf1ce6b46b19aa356d87e2d92fb92db91 237c244ec818ce9cb59ba48b08a44e3a8244a3a9 31bb4f23c47c1f7e408f54e3e93804fb12069d21 4aed3d79b8d5507cf8c83061ed897d77101158ec
-check "frontend/src/pages/Admin.tsx" - 1dd8a02c05f9b91210e5c86ff8ad3922d194a105 93f000889974c2dabb61fec7ee2080711ba56174 a869448b0bbc96b02ceb1402bea5a74e866d09bf c8add07e0b81b313ccd6acd1241d9687956a0d6a
+check "frontend/src/pages/Account.test.tsx" - 1e4003cbf26c9113d7f1c1e2af24d1a2d99de4ff 41e4f0d1ab5c32ccc17f32429ea5713a694dc5aa 836ad88a06f00800c7dd29d49a5c7d8490fed6c7
+check "frontend/src/pages/Account.tsx" - 3f392f8f585fb891fdbc5d51cce5d721de03331f f85b5381fbef28084ef32a7b42131f132db4745d ca694f19e875f3ef7d2f13b98d3a6d3bcb15446e
+check "frontend/src/pages/Accounts.test.tsx" - 43772e6dbccd072742f2526e37ce23075128201d
+check "frontend/src/pages/Accounts.tsx" - 8775c0960184c2c85a587a147a6d2c048efa0c99
+check "frontend/src/pages/Admin.test.tsx" - 339c31fdf1ce6b46b19aa356d87e2d92fb92db91 237c244ec818ce9cb59ba48b08a44e3a8244a3a9 31bb4f23c47c1f7e408f54e3e93804fb12069d21 4aed3d79b8d5507cf8c83061ed897d77101158ec 56f93c22ed67702eed6d4cbc76b4ad7321331610
+check "frontend/src/pages/Admin.tsx" - 1dd8a02c05f9b91210e5c86ff8ad3922d194a105 93f000889974c2dabb61fec7ee2080711ba56174 a869448b0bbc96b02ceb1402bea5a74e866d09bf c8add07e0b81b313ccd6acd1241d9687956a0d6a 7ef1edbc4193ffde2be3863292f6071ae13e5806
 check "frontend/src/pages/Cart.test.tsx" - 0154660e9731e669212b67563ed252bd934dc418 76c07f387dbe1de5dac936edfd99e115cd79ff0b
 check "frontend/src/pages/Cart.tsx" - 7743528ee0f84873e8280a00ef250ba89e52aafc 344a00e964644db3cd1ec86175e1bdcbb73c65bb 858bdc79601e7568379fead072a97df58c2d0813
 check "frontend/src/pages/CheckoutSuccess.tsx" - ad91a31e441d796cda49ac4c76d55b9c07d715ae 8852577a7445b49f51f1ce75c41ff03d1a335510
@@ -112,6 +122,11 @@ check "frontend/src/pages/ManageCatalog.test.tsx" - 7180e335a7594b366b2b7593d780
 check "frontend/src/pages/ManageCatalog.tsx" - 7d400fc1fccca4533dd76bb974b82d1832d53440 9597544acdfd41a8d750488c46ce6564e852039b d2d6b4635912be075ec60b215de7714b46d49636 0f6c1003e9ca1fde8ba6d4863975400e742084d3
 check "frontend/src/pages/Orders.test.tsx" - b38c67d4c7e9b3dec712bb544b91647df25d851c
 check "frontend/src/pages/Orders.tsx" - 601c16e063e26731fcb65addc47c437912f56b6f
+check "frontend/src/pages/Policies.test.tsx" - 61385929f42cc85222f0c63618829ba9cefa1bac
+check "frontend/src/pages/PolicyPage.tsx" - d52d118b728411d21da168ee05a7c945d6a2471d
+check "frontend/src/pages/Privacy.tsx" - 94f9bbbf15c0a20ff8024eebf43fa1f5e0f83670 4e236edad344ec2fb1c268255d6b536a68d92a58
+check "frontend/src/pages/PrivacyChoices.test.tsx" - bec1e08c5b8c0806a2be6b7ef0d761157e185979
+check "frontend/src/pages/PrivacyChoices.tsx" - 4a5bf7d0b78598744189a1f61119bd28fc98917c
 check "frontend/src/pages/ProductPage.test.tsx" - 6e475e51d438b4a54bbfaf18d9dfe11c0d81d9d3 942c9ed23bfc50a0012db38b3aee75ca9fceb8ef
 check "frontend/src/pages/ProductPage.tsx" - ddeb6566aae96f85abf07113f235c9526a24d742 123c32c0b5b1f4e6e6cd022bf95ef9ab7e8b1d77
 check "frontend/src/pages/Returns.test.tsx" - 0f44c648904cb3787d64fff18e4e8630d6fcc932
@@ -120,9 +135,10 @@ check "frontend/src/pages/SavedPhotos.test.tsx" - 2e96d86d78a2c9cacdf5eb1780f87f
 check "frontend/src/pages/SavedPhotos.tsx" - edb88f09a3949bc63ca7ecd0005a901745a945de
 check "frontend/src/pages/Shop.test.tsx" - 74c61ec5c93a281ec4176bac6e9af2dba321fb3d 928455da214d5af92b8f879d72bd971cfe355cac 76cbc1a067194c50d8f4f294330e19cc31055f67 4e4551ff91fc16fc8ba42ffc055193edc39a28f9 239519d0c312adf6a1a5fb2b59343c2da37a630b 8ea97ce777a7063d8a90b5d6bccea3a68237e312
 check "frontend/src/pages/Shop.tsx" - d70118d645098a4ecf8d221ca63c2a501f5d3c07 fb327c4b0d37d413489e54af18fd3d1c7df9c9e2 23d7f28cf358f8061cda569aefdcad9dedd8819e dddb3506d48724beb600194e202c1d8b404e5ea0 acbda9e0e1c60bd8cb1e36c8dbaea7d42c3473ba 89dd69e1cce45708bdc546940f65b8cadf8de81a
-check "frontend/src/pages/adminViews.ts" - ae067ae420719342cda7c292c970babec37fca00 4052b4b994de9cc8cf476089bdf34d717910dc44
+check "frontend/src/pages/Terms.tsx" - 90f9dc7daa1506c44adf02d37397430541ced3ae b45c3acc69c6e9edd81ea47c8553696245e1c0d2
+check "frontend/src/pages/adminViews.ts" - ae067ae420719342cda7c292c970babec37fca00 4052b4b994de9cc8cf476089bdf34d717910dc44 15d69b1c5dde0fd39d70bff4a453844eeec44539
 check "frontend/src/preferences.ts" - 1e7cbb3bf01ad20aeac81d40be983e64fc2dd8f9
-check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3 aaa56b19d7a4b70a2fb36ad06240073f2e9a5b9c e9cf6c311eab51202e4abc3c47b448386972a17e 570dc204e9151ff73fe76db7ab95963538056e8b 256d35bc66e772c420124db8f674760b01707496 7ccb4d3e7c2496b9d859b488d842c83c5ebc08f6 b1c25e806445a7ccb8bdd1fa27fdb8fe3471556a 9c867f4015cdba98eea09f9315582529b03f27ec 26b35adc4b61d775914e59e46939cd83bc9110e1 9340f9bfe77d45ba134832be510417b85d251323 7fd925423d4b11dff2b56d01bfc21cebd85f7120
+check "frontend/src/styles.css" 15bcf015c0a566f002bfa3f3fb25b1e96641d4c9 220466c88a06e50f2949d2f4969f8daa08ffc78f 0fd6c9710ba0dd95681bb3942dadaad8bbbd98e9 483aa6286e572e2700bca977f40a730d29f03243 833fe1f3e75166184078b631301b2822ed2ce797 ed80d08f81533676e9ee09afcc9958a2b6847ade 15430229d395e1c0b6c41c495d820479faeb3ffb bbad99ab8a067b5b4643e52ec65ec4732cd77332 ceb464d95ff00d70900310f95de54d5103aefe00 d66d5ef23e07d7258a02e511e3cd91478346bad8 90dad2ed6e13911e9ba764586aeb2dbcad8800d2 7aae602a0bf35102b3a6caab8ffbd935d423a2d3 aaa56b19d7a4b70a2fb36ad06240073f2e9a5b9c e9cf6c311eab51202e4abc3c47b448386972a17e 570dc204e9151ff73fe76db7ab95963538056e8b 256d35bc66e772c420124db8f674760b01707496 7ccb4d3e7c2496b9d859b488d842c83c5ebc08f6 b1c25e806445a7ccb8bdd1fa27fdb8fe3471556a 9c867f4015cdba98eea09f9315582529b03f27ec 26b35adc4b61d775914e59e46939cd83bc9110e1 9340f9bfe77d45ba134832be510417b85d251323 7fd925423d4b11dff2b56d01bfc21cebd85f7120 00a07df5beb6e6fa7ae5fb3c98341735aebc97e3 4509f897e297f24ea253398bd7134d788017b1af
 check "frontend/vite.config.ts" 48cdfc7240e96a2273065e4d13ffe38f1a759abf a0f195aae042a34c122bd284272bc8f7cfa8a62a
 
 echo '==> Writing files'
@@ -152,6 +168,34 @@ update-*.sh
 uploads/
 # Test emails written on your computer: they contain real addresses
 outbox/
+ASTROVA_EOF
+
+cat > README.md <<'ASTROVA_EOF'
+# ASTROVA DEPT.
+
+**See beyond reality.** An art-driven fashion label: premium streetwear with surreal, cosmic artwork.
+
+| Folder      | What it is                                   |
+|-------------|----------------------------------------------|
+| `frontend/` | React + Vite + TypeScript storefront          |
+| `backend/`  | FastAPI API, ready to run on AWS Lambda       |
+
+See each folder's README to run it.
+
+## Your Privacy Choices (`/privacy-choices`)
+
+Logged-in customers can see their email, name and birthday, fix the name, correct the birthday once,
+stop list emails, and delete the account (password required). Deleting also removes their order history
+rows and email list entry. Stripe keeps its own payment records. The routes are in `backend/app/privacy.py`
+and only ever act on the account that owns the session.
+
+## Admin: Accounts
+
+The admin's Accounts screen lists customers, searches them, edits name and birthday, shows paid orders,
+signs a customer out everywhere, and deletes an account with its order history and email list entry.
+Passwords are one-way hashes and are never sent to the page. The routes are in
+`backend/app/admin_accounts.py`. In local development with no `ASTROVA_ADMIN_PASSWORD` set, any
+password signs in, so set one before showing the site to other devices on your network.
 ASTROVA_EOF
 
 cat > backend/README.md <<'ASTROVA_EOF'
@@ -224,6 +268,13 @@ the same order number the customer sees.
 
 Anything important (order numbers, amounts, emails, policy terms) uses the plain font
 (`--sans`). The serif is only for page titles and decoration.
+
+## Name, birthday and age
+
+After signing up, customers give a name and birthday. Under 13: the account is deleted and
+a 24 hour cookie blocks a retry (COPPA). The privacy policy and terms are plain text in
+`frontend/src/pages/Privacy.tsx` and `Terms.tsx`. Keep them matching what the code does,
+and have a lawyer read them before launch.
 ASTROVA_EOF
 
 cat > backend/app/accounts.py <<'ASTROVA_EOF'
@@ -247,13 +298,22 @@ import time
 from collections.abc import Callable
 from contextlib import closing
 from dataclasses import dataclass
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Protocol
 
 from fastapi import APIRouter, Cookie, Response
+from fastapi.responses import JSONResponse
 
-from app.errors import AccountExistsError, ServiceUnavailableError, TooManyAttemptsError, UnauthorizedError
-from app.schemas import LoginRequest, SignupRequest
+from app.errors import (
+    AccountExistsError,
+    InvalidInputError,
+    ServiceUnavailableError,
+    TooManyAttemptsError,
+    TooYoungError,
+    UnauthorizedError,
+)
+from app.schemas import LoginRequest, ProfileRequest, SignupRequest
 
 logger = logging.getLogger("astrova")
 
@@ -261,6 +321,11 @@ COOKIE = "astrova_session"
 SESSION_SECONDS = 30 * 24 * 60 * 60
 MAX_ATTEMPTS = 5
 ATTEMPT_WINDOW_SECONDS = 15 * 60
+
+MIN_AGE = 13  # US children's privacy law (COPPA): we don't keep details of anyone younger
+AGE_COOKIE = "astrova_age"  # stops someone going back and typing a different birthday
+AGE_COOKIE_SECONDS = 24 * 60 * 60
+TOO_YOUNG = "Sorry, we can't create an account for you."
 
 # One of the scrypt settings OWASP recommends (16 MiB of memory per guess)
 SCRYPT_N, SCRYPT_R, SCRYPT_P = 2**14, 8, 5
@@ -283,6 +348,11 @@ def verify_password(password: str, stored: str) -> bool:
     return hmac.compare_digest(given, bytes.fromhex(digest))  # same time however wrong it is
 
 
+def age_on(birthday: date, today: date) -> int:
+    had_birthday = (today.month, today.day) >= (birthday.month, birthday.day)
+    return today.year - birthday.year - (0 if had_birthday else 1)
+
+
 def _token_hash(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
@@ -291,6 +361,10 @@ def _token_hash(token: str) -> str:
 class Account:
     email: str
     password_hash: str
+    name: str | None = None  # None until the "about you" step is done
+    birthday: str | None = None  # "YYYY-MM-DD"
+    birthday_corrected: bool = False
+    created_at: str = ""  # UTC, filled in by the database
 
 
 class AccountStore(Protocol):
@@ -299,6 +373,20 @@ class AccountStore(Protocol):
         ...
 
     def find(self, email: str) -> Account | None: ...
+
+    def set_profile(self, email: str, name: str, birthday: date) -> None: ...
+
+    def update_profile(self, email: str, name: str, birthday: date, birthday_changed: bool) -> None: ...
+
+    def list_all(self) -> list[Account]:
+        """Every account, newest first. For the admin only."""
+        ...
+
+    def end_all_sessions(self, email: str) -> None: ...
+
+    def delete(self, email: str) -> None:
+        """Remove the account and everything saved for signing in to it."""
+        ...
 
     def add_session(self, token_hash: str, email: str, expires_at: float) -> None: ...
 
@@ -313,6 +401,14 @@ class AccountStore(Protocol):
         ...
 
     def clear_attempts(self, email: str) -> None: ...
+
+
+_COLUMNS = "email, password_hash, name, birthday, birthday_corrected, created_at"  # fixed text, never user input
+
+
+def _account(row: tuple) -> Account:
+    email, password_hash, name, birthday, corrected, created_at = row
+    return Account(email, password_hash, name, birthday, bool(corrected), created_at)
 
 
 class SqliteAccountStore:
@@ -330,8 +426,38 @@ class SqliteAccountStore:
 
     def find(self, email: str) -> Account | None:
         with closing(self._connect()) as db:
-            row = db.execute("SELECT email, password_hash FROM accounts WHERE email = ?", (email,)).fetchone()
-            return Account(*row) if row else None
+            row = db.execute(
+                f"SELECT {_COLUMNS} FROM accounts WHERE email = ?", (email,)
+            ).fetchone()
+            return _account(row) if row else None
+
+    def list_all(self) -> list[Account]:
+        with closing(self._connect()) as db:
+            rows = db.execute(f"SELECT {_COLUMNS} FROM accounts ORDER BY created_at DESC, email").fetchall()
+        return [_account(row) for row in rows]
+
+    def end_all_sessions(self, email: str) -> None:
+        with closing(self._connect()) as db, db:
+            db.execute("DELETE FROM sessions WHERE email = ?", (email,))
+
+    def set_profile(self, email: str, name: str, birthday: date) -> None:
+        with closing(self._connect()) as db, db:
+            db.execute(
+                "UPDATE accounts SET name = ?, birthday = ? WHERE email = ?", (name, birthday.isoformat(), email)
+            )
+
+    def update_profile(self, email: str, name: str, birthday: date, birthday_changed: bool) -> None:
+        with closing(self._connect()) as db, db:
+            db.execute(
+                "UPDATE accounts SET name = ?, birthday = ?, birthday_corrected = MAX(COALESCE(birthday_corrected, 0), ?) "
+                "WHERE email = ?",
+                (name, birthday.isoformat(), int(birthday_changed), email),
+            )
+
+    def delete(self, email: str) -> None:
+        with closing(self._connect()) as db, db:
+            for table in ("sessions", "attempts", "accounts"):
+                db.execute(f"DELETE FROM {table} WHERE email = ?", (email,))
 
     def add_session(self, token_hash: str, email: str, expires_at: float) -> None:
         with closing(self._connect()) as db, db:
@@ -370,12 +496,28 @@ class SqliteAccountStore:
             "expires_at REAL NOT NULL)"
         )
         db.execute("CREATE TABLE IF NOT EXISTS attempts (email TEXT NOT NULL, at REAL NOT NULL)")
+        # Databases made before name and birthday existed get the two columns added
+        have = {row[1] for row in db.execute("PRAGMA table_info(accounts)")}
+        for column, kind in (("name", "TEXT"), ("birthday", "TEXT"), ("birthday_corrected", "INTEGER")):
+            if column not in have:
+                db.execute(f"ALTER TABLE accounts ADD COLUMN {column} {kind}")
         return db
 
 
 def session_email(store: AccountStore, token: str, now: float) -> str | None:
     """Who the session cookie belongs to, or None."""
     return store.session_email(_token_hash(token), now) if token else None
+
+
+def too_young_response(secure_cookie: bool) -> JSONResponse:
+    """Refuse, log them out and remember for a day. Built by hand, not raised, so the cookies go too."""
+    logger.info("account removed: under the minimum age")
+    refusal = JSONResponse({"error": {"code": TooYoungError.code, "message": TOO_YOUNG}}, 403)
+    refusal.delete_cookie(COOKIE, path="/", httponly=True, samesite="lax", secure=secure_cookie)
+    refusal.set_cookie(
+        AGE_COOKIE, "1", max_age=AGE_COOKIE_SECONDS, httponly=True, samesite="lax", secure=secure_cookie
+    )
+    return refusal
 
 
 def account_router(store: AccountStore | None, secure_cookie: bool, clock: Callable[[], float] = time.time) -> APIRouter:
@@ -392,18 +534,25 @@ def account_router(store: AccountStore | None, secure_cookie: bool, clock: Calla
         if accounts.count_attempt(email, clock()) > MAX_ATTEMPTS:
             raise TooManyAttemptsError("Too many tries. Wait 15 minutes, then try again.")
 
-    def start_session(accounts: AccountStore, email: str, response: Response) -> dict[str, str]:
+    def who(accounts: AccountStore, email: str | None) -> dict[str, str | None]:
+        account = accounts.find(email) if email else None
+        # The birthday is never sent back: the page has no use for it
+        return {"email": email, "name": account.name if account else None}
+
+    def start_session(accounts: AccountStore, email: str, response: Response) -> dict[str, str | None]:
         accounts.clear_attempts(email)
         token = secrets.token_urlsafe(32)
         accounts.add_session(_token_hash(token), email, clock() + SESSION_SECONDS)
         response.set_cookie(
             COOKIE, token, max_age=SESSION_SECONDS, httponly=True, samesite="lax", secure=secure_cookie, path="/"
         )
-        return {"email": email}
+        return who(accounts, email)
 
     @router.post("/signup", status_code=201)
-    def signup(body: SignupRequest, response: Response) -> dict[str, str]:
+    def signup(body: SignupRequest, response: Response, astrova_age: str = Cookie(default="")) -> dict[str, str | None]:
         accounts = require_store()
+        if astrova_age:
+            raise TooYoungError(TOO_YOUNG)
         email = body.email.lower()
         limit(accounts, email)
         if not accounts.create(email, hash_password(body.password)):
@@ -412,7 +561,7 @@ def account_router(store: AccountStore | None, secure_cookie: bool, clock: Calla
         return start_session(accounts, email, response)
 
     @router.post("/login")
-    def login(body: LoginRequest, response: Response) -> dict[str, str]:
+    def login(body: LoginRequest, response: Response) -> dict[str, str | None]:
         accounts = require_store()
         email = body.email.lower()
         limit(accounts, email)
@@ -433,7 +582,123 @@ def account_router(store: AccountStore | None, secure_cookie: bool, clock: Calla
     @router.get("/me")
     def me(response: Response, astrova_session: str = Cookie(default="")) -> dict[str, str | None]:
         response.headers["Cache-Control"] = "no-store"
-        return {"email": session_email(require_store(), astrova_session, clock())}
+        accounts = require_store()
+        return who(accounts, session_email(accounts, astrova_session, clock()))
+
+    @router.post("/profile", response_model=None)
+    def profile(
+        body: ProfileRequest, response: Response, astrova_session: str = Cookie(default="")
+    ) -> dict[str, str | None] | JSONResponse:
+        accounts = require_store()
+        email = session_email(accounts, astrova_session, clock())
+        account = accounts.find(email) if email else None
+        if email is None or account is None:
+            raise UnauthorizedError("Log in to continue.")
+        if account.name:
+            raise InvalidInputError("Your details are already saved. Change them in Your Privacy Choices.")
+        today = datetime.fromtimestamp(clock(), timezone.utc).date()
+        if body.birthday > today:
+            raise InvalidInputError("Check your birthday.")
+        if age_on(body.birthday, today) < MIN_AGE:
+            accounts.delete(email)  # keep nothing about them
+            return too_young_response(secure_cookie)
+        accounts.set_profile(email, body.name, body.birthday)
+        return who(accounts, email)
+
+    return router
+ASTROVA_EOF
+
+cat > backend/app/admin_accounts.py <<'ASTROVA_EOF'
+"""Admin: see and manage customer accounts.
+
+Passwords are stored as one-way hashes and are never sent to the page. The admin
+can't read them, set them or log in as a customer.
+"""
+import logging
+from collections.abc import Callable
+from datetime import datetime, timezone
+
+from fastapi import APIRouter, Depends, Response
+
+from app.accounts import MIN_AGE, Account, AccountStore, age_on
+from app.errors import InvalidInputError, NotFoundError, ServiceUnavailableError
+from app.orders import OrderStore, paid_orders
+from app.payments import PaymentGateway
+from app.privacy import erase_account
+from app.schemas import AdminAccountRequest, AdminAccountUpdate
+from app.subscribers import SubscriberStore
+
+logger = logging.getLogger("astrova")
+
+
+def admin_accounts_router(
+    accounts: AccountStore | None, orders: OrderStore | None, subscribers: SubscriberStore | None,
+    gateway: PaymentGateway | None, require_admin: Callable[..., None],
+) -> APIRouter:
+    router = APIRouter(prefix="/admin/accounts", dependencies=[Depends(require_admin)])
+
+    def open_store() -> AccountStore:
+        if accounts is None:
+            raise ServiceUnavailableError("Accounts aren't open yet.")
+        return accounts
+
+    def existing(email: str) -> tuple[AccountStore, Account]:
+        store = open_store()
+        account = store.find(email.strip().lower())
+        if account is None:
+            raise NotFoundError("That account no longer exists. Press Refresh.")
+        return store, account
+
+    @router.get("")
+    def list_accounts(response: Response) -> dict[str, list[dict]]:
+        store = open_store()
+        response.headers["Cache-Control"] = "no-store"  # personal details: don't cache
+        listed = {person.email for person in subscribers.all()} if subscribers else set()
+        return {
+            "accounts": [
+                {
+                    "email": account.email,
+                    "name": account.name,
+                    "birthday": account.birthday,
+                    "joined": account.created_at[:10],
+                    "on_email_list": account.email in listed,
+                }
+                for account in store.list_all()
+            ]
+        }
+
+    @router.post("/orders")
+    def account_orders(body: AdminAccountRequest, response: Response) -> dict[str, list[dict]]:
+        _, account = existing(body.email)
+        response.headers["Cache-Control"] = "no-store"
+        return {"orders": paid_orders(orders, gateway, account.email) if orders else []}
+
+    @router.post("/update")
+    def update(body: AdminAccountUpdate) -> dict[str, str]:
+        store, account = existing(body.email)
+        today = datetime.now(timezone.utc).date()
+        if body.birthday > today:
+            raise InvalidInputError("Check the birthday.")
+        if age_on(body.birthday, today) < MIN_AGE:
+            raise InvalidInputError(f"That makes them under {MIN_AGE}. Delete the account instead.")
+        # False: a fix by the admin doesn't use up the customer's own one change
+        store.update_profile(account.email, body.name, body.birthday, False)
+        logger.info("admin edited an account")  # never log who
+        return {"message": "Saved."}
+
+    @router.post("/signout")
+    def sign_out(body: AdminAccountRequest) -> dict[str, str]:
+        store, account = existing(body.email)
+        store.end_all_sessions(account.email)
+        logger.info("admin signed an account out")
+        return {"message": "Signed out on every device."}
+
+    @router.post("/delete")
+    def delete(body: AdminAccountRequest) -> dict[str, str]:
+        store, account = existing(body.email)
+        erase_account(store, orders, subscribers, account.email)
+        logger.info("admin deleted an account")
+        return {"message": "Account deleted."}
 
     return router
 ASTROVA_EOF
@@ -890,6 +1155,11 @@ class AccountExistsError(AstrovaError):
 class TooManyAttemptsError(AstrovaError):
     status_code = 429
     code = "too_many_attempts"
+
+
+class TooYoungError(AstrovaError):
+    status_code = 403
+    code = "too_young"
 ASTROVA_EOF
 
 cat > backend/app/hero.py <<'ASTROVA_EOF'
@@ -1243,6 +1513,7 @@ from fastapi.responses import JSONResponse
 from mangum import Mangum
 
 from app.accounts import AccountStore, SqliteAccountStore, account_router
+from app.admin_accounts import admin_accounts_router
 from app.catalog import catalog_router
 from app.checkout import checkout_router
 from app.config import Settings, load_settings
@@ -1253,6 +1524,7 @@ from app.mailer import EmailSender, OutboxSender, SesSender
 from app.metrics import Metrics, build_metrics
 from app.newsletter import newsletter_router
 from app.orders import OrderStore, SqliteOrderStore, order_router
+from app.privacy import privacy_router
 from app.payments import PaymentGateway, StripeGateway
 from app.products import ProductStore, SqliteProductStore
 from app.schemas import SubscribeRequest
@@ -1359,11 +1631,16 @@ def create_app(
         newsletter_router(store, sender, admin_guard(settings), settings.public_api_url, settings.mailing_address)
     )
 
+    app.include_router(admin_accounts_router(accounts, orders, store, gateway, admin_guard(settings)))
+
     app.include_router(checkout_router(products, gateway, settings.site_url, accounts, orders))
 
     # Secure cookies need https, which local development doesn't have
     app.include_router(account_router(accounts, secure_cookie=settings.environment != "dev"))
     app.include_router(order_router(orders, accounts, gateway, time.time))
+    app.include_router(
+        privacy_router(accounts, orders, store, secure_cookie=settings.environment != "dev", clock=time.time)
+    )
 
     @app.get("/health")
     def health() -> dict[str, str]:
@@ -1606,6 +1883,8 @@ class OrderStore(Protocol):
 
     def discard(self, session_id: str) -> None: ...
 
+    def delete_for_email(self, email: str) -> None: ...
+
 
 def new_order(number: str, session_id: str, email: str, lines: list[OrderLine]) -> Order:
     total = sum(line.unit_amount_cents * line.quantity for line in lines)
@@ -1646,6 +1925,10 @@ class SqliteOrderStore:
         with closing(self._connect()) as db, db:
             db.execute("DELETE FROM orders WHERE session_id = ? AND paid = 0", (session_id,))
 
+    def delete_for_email(self, email: str) -> None:
+        with closing(self._connect()) as db, db:
+            db.execute("DELETE FROM orders WHERE email = ?", (email,))
+
     def _connect(self) -> sqlite3.Connection:
         db = sqlite3.connect(self._path)
         db.execute(
@@ -1669,6 +1952,22 @@ def _confirm_payments(store: OrderStore, gateway: PaymentGateway, orders: list[O
             store.discard(order.session_id)
 
 
+def paid_orders(store: OrderStore, gateway: PaymentGateway | None, email: str) -> list[dict]:
+    """That account's paid orders, checking any unfinished ones with Stripe first."""
+    if gateway is not None:
+        _confirm_payments(store, gateway, store.for_email(email))
+    return [
+        {
+            "number": order.number,
+            "placed_at": order.created_at,
+            "total_cents": order.total_cents,
+            "items": [asdict(line) for line in order.items],
+        }
+        for order in store.for_email(email)
+        if order.paid
+    ]
+
+
 def order_router(
     store: OrderStore | None, accounts: AccountStore | None, gateway: PaymentGateway | None,
     clock: Callable[[], float],
@@ -1683,20 +1982,7 @@ def order_router(
         email = session_email(accounts, astrova_session, clock())
         if email is None:
             raise UnauthorizedError("Log in to see your orders.")
-        if gateway is not None:
-            _confirm_payments(store, gateway, store.for_email(email))
-        return {
-            "orders": [
-                {
-                    "number": order.number,
-                    "placed_at": order.created_at,
-                    "total_cents": order.total_cents,
-                    "items": [asdict(line) for line in order.items],
-                }
-                for order in store.for_email(email)
-                if order.paid
-            ]
-        }
+        return {"orders": paid_orders(store, gateway, email)}
 
     return router
 ASTROVA_EOF
@@ -1791,6 +2077,122 @@ class StripeGateway:
         if session.payment_status == "paid":
             return PaymentStatus("paid", session.amount_total or 0)
         return PaymentStatus("expired" if session.status == "expired" else "open")
+ASTROVA_EOF
+
+cat > backend/app/privacy.py <<'ASTROVA_EOF'
+"""Your Privacy Choices: see, correct or delete your information without emailing anyone."""
+import logging
+from collections.abc import Callable
+from datetime import date, datetime, timezone
+
+from fastapi import APIRouter, Cookie, Response
+from fastapi.responses import JSONResponse
+
+from app.accounts import (
+    COOKIE,
+    MAX_ATTEMPTS,
+    MIN_AGE,
+    Account,
+    AccountStore,
+    age_on,
+    session_email,
+    too_young_response,
+    verify_password,
+)
+from app.errors import InvalidInputError, ServiceUnavailableError, TooManyAttemptsError, UnauthorizedError
+from app.orders import OrderStore
+from app.schemas import DeleteAccountRequest, ProfileRequest
+from app.subscribers import SubscriberStore
+
+logger = logging.getLogger("astrova")
+
+
+def erase_account(
+    accounts: AccountStore, orders: OrderStore | None, subscribers: SubscriberStore | None, email: str
+) -> None:
+    """Remove everything we hold for an address. Used by the customer and by the admin."""
+    # Orders first: left behind, they'd show to whoever signed up with this address next
+    if orders:
+        orders.delete_for_email(email)
+    if subscribers:
+        subscribers.remove(email)
+    accounts.delete(email)
+
+
+def privacy_router(
+    accounts: AccountStore | None, orders: OrderStore | None, subscribers: SubscriberStore | None,
+    secure_cookie: bool, clock: Callable[[], float],
+) -> APIRouter:
+    router = APIRouter(prefix="/account")
+
+    def signed_in(token: str) -> tuple[AccountStore, Account]:
+        """Every route here acts only on the account that owns the session, never on a typed address."""
+        if accounts is None:
+            raise ServiceUnavailableError("Accounts aren't open yet.")
+        email = session_email(accounts, token, clock())
+        account = accounts.find(email) if email else None
+        if account is None:
+            raise UnauthorizedError("Log in to continue.")
+        return accounts, account
+
+    def details(account: Account) -> dict[str, str | bool | None]:
+        return {
+            "email": account.email,
+            "name": account.name,
+            "birthday": account.birthday,
+            "can_change_birthday": not account.birthday_corrected,
+        }
+
+    @router.get("/data")
+    def my_data(response: Response, astrova_session: str = Cookie(default="")) -> dict[str, str | bool | None]:
+        response.headers["Cache-Control"] = "no-store"
+        return details(signed_in(astrova_session)[1])
+
+    @router.post("/details", response_model=None)
+    def correct(
+        body: ProfileRequest, astrova_session: str = Cookie(default="")
+    ) -> dict[str, str | bool | None] | JSONResponse:
+        store, account = signed_in(astrova_session)
+        if account.birthday is None:
+            raise InvalidInputError("Finish setting up your account first.")
+        new_birthday = body.birthday != date.fromisoformat(account.birthday)
+        if new_birthday:
+            # One correction only, so birthday discounts can't be collected all year
+            if account.birthday_corrected:
+                raise InvalidInputError("Your birthday has already been changed once.")
+            today = datetime.fromtimestamp(clock(), timezone.utc).date()
+            if body.birthday > today:
+                raise InvalidInputError("Check your birthday.")
+            if age_on(body.birthday, today) < MIN_AGE:
+                erase_account(store, orders, subscribers, account.email)
+                return too_young_response(secure_cookie)
+        store.update_profile(account.email, body.name, body.birthday, new_birthday)
+        return details(store.find(account.email) or account)
+
+    @router.post("/unsubscribe")
+    def stop_emails(astrova_session: str = Cookie(default="")) -> dict[str, str]:
+        _, account = signed_in(astrova_session)
+        if subscribers:
+            subscribers.remove(account.email)
+        # Same answer either way: sign-up emails aren't verified, so don't say who was on the list
+        return {"message": "You won't get emails from our list."}
+
+    @router.post("/delete")
+    def delete_account(
+        body: DeleteAccountRequest, response: Response, astrova_session: str = Cookie(default="")
+    ) -> dict[str, str]:
+        store, account = signed_in(astrova_session)
+        # Asks for the password again, so an unattended screen isn't enough to delete
+        if store.count_attempt(account.email, clock()) > MAX_ATTEMPTS:
+            raise TooManyAttemptsError("Too many tries. Wait 15 minutes, then try again.")
+        if not verify_password(body.password, account.password_hash):
+            raise InvalidInputError("That password isn't right.")
+        erase_account(store, orders, subscribers, account.email)
+        logger.info("account deleted by its owner")
+        response.delete_cookie(COOKIE, path="/", httponly=True, samesite="lax", secure=secure_cookie)
+        return {"message": "Your account has been deleted."}
+
+    return router
 ASTROVA_EOF
 
 cat > backend/app/products.py <<'ASTROVA_EOF'
@@ -2051,7 +2453,9 @@ ASTROVA_EOF
 
 cat > backend/app/schemas.py <<'ASTROVA_EOF'
 """Shapes of the data coming in. Pydantic rejects anything that doesn't fit."""
-from pydantic import BaseModel, EmailStr, Field
+from datetime import date
+
+from pydantic import field_validator, BaseModel, EmailStr, Field
 
 
 class SubscribeRequest(BaseModel):
@@ -2074,6 +2478,39 @@ class SignupRequest(BaseModel):
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=1, max_length=MAX_PASSWORD)
+
+
+class ProfileRequest(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    birthday: date
+
+    @field_validator("name")
+    @classmethod
+    def tidy_name(cls, value: str) -> str:
+        value = " ".join(value.split())
+        if not value:
+            raise ValueError("Enter your name.")
+        return value
+
+    @field_validator("birthday")
+    @classmethod
+    def believable(cls, value: date) -> date:
+        if value.year < 1900:
+            raise ValueError("Check your birthday.")
+        return value
+
+
+class DeleteAccountRequest(BaseModel):
+    password: str = Field(min_length=1, max_length=MAX_PASSWORD)
+
+
+class AdminAccountRequest(BaseModel):
+    # Sent in the body, never the URL, so addresses don't end up in server logs
+    email: str = Field(min_length=3, max_length=254)
+
+
+class AdminAccountUpdate(ProfileRequest, AdminAccountRequest):
+    """The admin fixing a customer's name or birthday."""
 ASTROVA_EOF
 
 cat > backend/app/security.py <<'ASTROVA_EOF'
@@ -2240,7 +2677,7 @@ def test_signup_logs_you_in_and_stores_no_plain_secrets(tmp_path: Path) -> None:
     client = make_client(tmp_path)
     response = client.post("/account/signup", json={"email": "Fan@Example.com", "password": PHRASE})
     assert response.status_code == 201
-    assert client.get("/account/me").json() == {"email": "fan@example.com"}
+    assert client.get("/account/me").json() == {"email": "fan@example.com", "name": None}
     stored = rows(tmp_path, "SELECT password_hash FROM accounts")[0][0]
     assert stored.startswith("scrypt$") and PHRASE not in stored
     assert rows(tmp_path, "SELECT token_hash FROM sessions")[0][0] != client.cookies[COOKIE]
@@ -2289,9 +2726,9 @@ def test_logout_ends_the_session_for_good(tmp_path: Path) -> None:
     client.post("/account/signup", json=LOGIN)
     stolen = client.cookies[COOKIE]
     assert client.post("/account/logout").status_code == 200
-    assert client.get("/account/me").json() == {"email": None}
+    assert client.get("/account/me").json() == {"email": None, "name": None}
     client.cookies.set(COOKIE, stolen)  # replaying the old cookie gets nothing
-    assert client.get("/account/me").json() == {"email": None}
+    assert client.get("/account/me").json() == {"email": None, "name": None}
 
 
 def test_sessions_expire_and_lockouts_lift(tmp_path: Path) -> None:
@@ -2302,7 +2739,7 @@ def test_sessions_expire_and_lockouts_lift(tmp_path: Path) -> None:
     store = SqliteAccountStore(tmp_path / "a.db")
     client.post("/account/signup", json=LOGIN)
     now[0] += SESSION_SECONDS + 1
-    assert client.get("/account/me").json() == {"email": None}
+    assert client.get("/account/me").json() == {"email": None, "name": None}
     for _ in range(5):
         store.count_attempt("fan@example.com", now[0])
     now[0] += 15 * 60 + 1
@@ -2398,6 +2835,93 @@ def test_empty_days_are_zero_and_the_week_is_seven_days() -> None:
 
 def test_password_is_not_printed_with_settings() -> None:
     assert TOKEN not in repr(Settings("dev", (), "INFO", "", TOKEN))
+ASTROVA_EOF
+
+cat > backend/tests/test_admin_accounts.py <<'ASTROVA_EOF'
+from datetime import date
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from app.config import Settings
+from app.main import create_app
+from app.orders import SqliteOrderStore, new_order
+from app.payments import OrderLine
+from app.subscribers import SqliteSubscriberStore
+
+LOGIN = {"email": "fan@example.com", "password": "orbit-88"}
+FAN = {"email": "fan@example.com"}
+KEY = {"Authorization": "Bearer admin-pass"}
+
+
+def setup(tmp_path: Path) -> tuple[TestClient, SqliteOrderStore, SqliteSubscriberStore]:
+    orders = SqliteOrderStore(tmp_path / "a.db")
+    subscribers = SqliteSubscriberStore(tmp_path / "s.db")
+    settings = Settings("dev", (), "INFO", admin_password="admin-pass", accounts_db=str(tmp_path / "a.db"))
+    client = TestClient(create_app(settings, store=subscribers, orders=orders))
+    client.post("/account/signup", json=LOGIN)
+    client.post("/account/profile", json={"name": "Sam", "birthday": "1995-04-02"})
+    subscribers.add("fan@example.com")
+    orders.add(new_order("AD-1", "cs_1", "fan@example.com", [OrderLine("Tee", "M", 4800, 1)]))
+    orders.mark_paid("cs_1", 4800)
+    return client, orders, subscribers
+
+
+def test_every_route_needs_the_admin_password(tmp_path: Path) -> None:
+    client, *_ = setup(tmp_path)
+    assert client.get("/admin/accounts").status_code == 401
+    for action in ("orders", "signout", "delete"):
+        assert client.post(f"/admin/accounts/{action}", json=FAN).status_code == 401
+    wrong = {"Authorization": "Bearer nope"}
+    assert client.post("/admin/accounts/delete", json=FAN, headers=wrong).status_code == 401
+    assert client.get("/account/data").status_code == 200  # nothing happened
+
+
+def test_lists_accounts_without_password_hashes(tmp_path: Path) -> None:
+    client, *_ = setup(tmp_path)
+    response = client.get("/admin/accounts", headers=KEY)
+    [account] = response.json()["accounts"]
+    assert account["email"] == "fan@example.com" and account["name"] == "Sam"
+    assert account["on_email_list"] is True and len(account["joined"]) == 10
+    assert "scrypt" not in response.text
+    assert response.headers["cache-control"] == "no-store"
+
+
+def test_shows_orders(tmp_path: Path) -> None:
+    client, *_ = setup(tmp_path)
+    [order] = client.post("/admin/accounts/orders", json=FAN, headers=KEY).json()["orders"]
+    assert order["number"] == "AD-1"
+
+
+def test_edit_keeps_the_customers_own_birthday_change(tmp_path: Path) -> None:
+    client, *_ = setup(tmp_path)
+    change = {**FAN, "name": "Sam R", "birthday": "1994-04-02"}
+    assert client.post("/admin/accounts/update", json=change, headers=KEY).status_code == 200
+    data = client.get("/account/data").json()
+    assert (data["name"], data["birthday"], data["can_change_birthday"]) == ("Sam R", "1994-04-02", True)
+
+
+def test_edit_refuses_an_under_13_birthday(tmp_path: Path) -> None:
+    client, *_ = setup(tmp_path)
+    young = {**FAN, "name": "Sam", "birthday": date(date.today().year - 8, 1, 1).isoformat()}
+    assert client.post("/admin/accounts/update", json=young, headers=KEY).status_code == 422
+    assert client.get("/account/data").json()["birthday"] == "1995-04-02"
+
+
+def test_sign_out_ends_their_session(tmp_path: Path) -> None:
+    client, *_ = setup(tmp_path)
+    assert client.post("/admin/accounts/signout", json=FAN, headers=KEY).status_code == 200
+    assert client.get("/account/data").status_code == 401
+    assert client.post("/account/login", json=LOGIN).status_code == 200
+
+
+def test_delete_removes_everything(tmp_path: Path) -> None:
+    client, orders, subscribers = setup(tmp_path)
+    assert client.post("/admin/accounts/delete", json=FAN, headers=KEY).status_code == 200
+    assert client.get("/admin/accounts", headers=KEY).json() == {"accounts": []}
+    assert orders.for_email("fan@example.com") == [] and subscribers.all() == []
+    assert client.post("/account/login", json=LOGIN).status_code == 401
+    assert client.post("/admin/accounts/delete", json=FAN, headers=KEY).status_code == 404
 ASTROVA_EOF
 
 cat > backend/tests/test_catalog.py <<'ASTROVA_EOF'
@@ -2969,6 +3493,165 @@ def test_orders_need_a_login(tmp_path: Path) -> None:
     assert client.get("/account/orders").status_code == 401
 ASTROVA_EOF
 
+cat > backend/tests/test_privacy.py <<'ASTROVA_EOF'
+from datetime import date
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from app.config import Settings
+from app.main import create_app
+from app.orders import SqliteOrderStore, new_order
+from app.payments import OrderLine
+from app.subscribers import SqliteSubscriberStore
+
+LOGIN = {"email": "fan@example.com", "password": "orbit-88"}
+ME = {"name": "Sam", "birthday": "1995-04-02"}
+
+
+def setup(tmp_path: Path) -> tuple[TestClient, SqliteOrderStore, SqliteSubscriberStore]:
+    orders = SqliteOrderStore(tmp_path / "a.db")
+    subscribers = SqliteSubscriberStore(tmp_path / "s.db")
+    settings = Settings("dev", (), "INFO", accounts_db=str(tmp_path / "a.db"))
+    client = TestClient(create_app(settings, store=subscribers, orders=orders))
+    client.post("/account/signup", json=LOGIN)
+    client.post("/account/profile", json=ME)
+    subscribers.add("fan@example.com")
+    subscribers.add("other@example.com")
+    orders.add(new_order("AD-1", "cs_1", "fan@example.com", [OrderLine("Tee", "M", 4800, 1)]))
+    return client, orders, subscribers
+
+
+def emails(subscribers: SqliteSubscriberStore) -> set[str]:
+    return {person.email for person in subscribers.all()}
+
+
+def test_shows_what_is_held_without_the_password(tmp_path: Path) -> None:
+    client, *_ = setup(tmp_path)
+    assert client.get("/account/data").json() == {
+        "email": "fan@example.com", "name": "Sam", "birthday": "1995-04-02", "can_change_birthday": True}
+
+
+def test_birthday_can_be_corrected_once(tmp_path: Path) -> None:
+    client, *_ = setup(tmp_path)
+    renamed = client.post("/account/details", json={**ME, "name": "Sam R"}).json()
+    assert renamed["name"] == "Sam R" and renamed["can_change_birthday"]
+    assert client.post("/account/details", json={**ME, "birthday": "1995-04-03"}).json()["can_change_birthday"] is False
+    assert client.post("/account/details", json={**ME, "birthday": "1995-04-04"}).status_code == 422
+    assert client.post("/account/details", json={"name": "S", "birthday": "1995-04-03"}).status_code == 200
+
+
+def test_correcting_to_under_13_erases_everything(tmp_path: Path) -> None:
+    client, orders, subscribers = setup(tmp_path)
+    young = date(date.today().year - 8, 1, 1).isoformat()
+    assert client.post("/account/details", json={**ME, "birthday": young}).status_code == 403
+    assert client.get("/account/data").status_code == 401
+    assert orders.for_email("fan@example.com") == []
+    assert emails(subscribers) == {"other@example.com"}
+
+
+def test_stop_emails_only_removes_your_own(tmp_path: Path) -> None:
+    client, _, subscribers = setup(tmp_path)
+    assert client.post("/account/unsubscribe").status_code == 200
+    assert emails(subscribers) == {"other@example.com"}
+
+
+def test_delete_needs_the_password_then_removes_it_all(tmp_path: Path) -> None:
+    client, orders, subscribers = setup(tmp_path)
+    assert client.post("/account/delete", json={"password": "wrong"}).status_code == 422
+    assert client.get("/account/data").status_code == 200
+    assert client.post("/account/delete", json={"password": LOGIN["password"]}).status_code == 200
+    assert client.get("/account/me").json() == {"email": None, "name": None}
+    assert orders.for_email("fan@example.com") == []
+    assert emails(subscribers) == {"other@example.com"}
+    client.post("/account/signup", json=LOGIN)  # the same address again starts empty
+    assert orders.for_email("fan@example.com") == []
+
+
+def test_everything_needs_a_login(tmp_path: Path) -> None:
+    client, *_ = setup(tmp_path)
+    client.post("/account/logout")
+    assert client.get("/account/data").status_code == 401
+    assert client.post("/account/details", json=ME).status_code == 401
+    assert client.post("/account/unsubscribe").status_code == 401
+    assert client.post("/account/delete", json={"password": "x"}).status_code == 401
+ASTROVA_EOF
+
+cat > backend/tests/test_profile.py <<'ASTROVA_EOF'
+import sqlite3
+from contextlib import closing
+from datetime import date
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from app.accounts import SqliteAccountStore, age_on
+from app.config import Settings
+from app.main import create_app
+
+LOGIN = {"email": "fan@example.com", "password": "orbit-88"}
+ADULT = {"name": "  Sam   Rivers ", "birthday": "1995-04-02"}
+
+
+def make_client(tmp_path: Path) -> TestClient:
+    return TestClient(create_app(Settings("dev", (), "INFO", accounts_db=str(tmp_path / "a.db"))))
+
+
+def saved(tmp_path: Path) -> list[tuple]:
+    with closing(sqlite3.connect(tmp_path / "a.db")) as db:
+        return db.execute("SELECT email, name, birthday FROM accounts").fetchall()
+
+
+def child() -> str:
+    return date(date.today().year - 10, 1, 1).isoformat()
+
+
+def test_signup_then_name_and_birthday(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    assert client.post("/account/signup", json=LOGIN).json() == {"email": "fan@example.com", "name": None}
+    response = client.post("/account/profile", json=ADULT)
+    assert response.json() == {"email": "fan@example.com", "name": "Sam Rivers"}
+    assert saved(tmp_path) == [("fan@example.com", "Sam Rivers", "1995-04-02")]
+    assert "birthday" not in client.get("/account/me").text
+    assert client.post("/account/profile", json=ADULT).status_code == 422  # saved once
+
+
+def test_under_13_keeps_nothing_and_cannot_retry(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    client.post("/account/signup", json=LOGIN)
+    response = client.post("/account/profile", json={"name": "Kid", "birthday": child()})
+    assert response.status_code == 403
+    assert response.json()["error"]["code"] == "too_young"
+    assert saved(tmp_path) == []
+    assert client.get("/account/me").json() == {"email": None, "name": None}
+    again = client.post("/account/signup", json=LOGIN)
+    assert again.status_code == 403
+    assert saved(tmp_path) == []
+
+
+def test_bad_details_are_refused(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    assert client.post("/account/profile", json=ADULT).status_code == 401
+    client.post("/account/signup", json=LOGIN)
+    for bad in ({"name": "   "}, {"birthday": "1800-01-01"}, {"birthday": "2999-01-01"}, {"birthday": "soon"}):
+        assert client.post("/account/profile", json={**ADULT, **bad}).status_code == 422
+    assert saved(tmp_path) == [("fan@example.com", None, None)]
+
+
+def test_the_13th_birthday_counts() -> None:
+    assert age_on(date(2013, 12, 30), date(2026, 12, 29)) == 12
+    assert age_on(date(2013, 12, 29), date(2026, 12, 29)) == 13
+
+
+def test_an_older_database_gains_the_new_columns(tmp_path: Path) -> None:
+    with closing(sqlite3.connect(tmp_path / "a.db")) as db, db:
+        db.execute("CREATE TABLE accounts (email TEXT PRIMARY KEY, password_hash TEXT NOT NULL, "
+                   "created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+        db.execute("INSERT INTO accounts (email, password_hash) VALUES ('old@example.com', 'x')")
+    account = SqliteAccountStore(tmp_path / "a.db").find("old@example.com")
+    assert account is not None and account.name is None
+ASTROVA_EOF
+
 cat > backend/tests/test_subscribe.py <<'ASTROVA_EOF'
 import sqlite3
 from pathlib import Path
@@ -3109,6 +3792,9 @@ import Account from "./pages/Account";
 import Orders from "./pages/Orders";
 import Contact from "./pages/Contact";
 import Shop from "./pages/Shop";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
+import PrivacyChoices from "./pages/PrivacyChoices";
 import { useAnimations } from "./preferences";
 
 export default function App() {
@@ -3127,6 +3813,9 @@ export default function App() {
     : path === "/signup" || path === "/signup/" ? <Account />
     : path === "/orders" || path === "/orders/" ? <Orders />
     : path === "/contact" || path === "/contact/" ? <Contact />
+    : path === "/privacy" || path === "/privacy/" ? <Privacy />
+    : path === "/privacy-choices" || path === "/privacy-choices/" ? <PrivacyChoices />
+    : path === "/terms" || path === "/terms/" ? <Terms />
     : path === "/returns" || path === "/returns/" ? <Returns />
     : path.startsWith("/product/") ? <ProductPage />
     : /^\/(shop|collections)(\/|$)/.test(path) ? <Shop />
@@ -3161,21 +3850,41 @@ async function send(path: string, body?: object): Promise<Response> {
   });
 }
 
-/** The logged-in email, or null. */
-export async function currentAccount(): Promise<string | null> {
+export interface AccountInfo {
+  email: string;
+  name: string | null; // null until the "about you" step is done
+}
+
+/** Who is logged in, or null. */
+export async function currentAccount(): Promise<AccountInfo | null> {
   const response = await send("me");
   if (!response.ok) throw new Error(`Account check failed: ${response.status}`);
-  return (await response.json()).email ?? null;
+  const account = await response.json();
+  return account.email ? account : null;
 }
 
 /** Signs up or logs in. Throws an Error with a message that's safe to show. */
-export async function enter(mode: "signup" | "login", email: string, password: string): Promise<string> {
+export async function enter(mode: "signup" | "login", email: string, password: string): Promise<AccountInfo> {
   const response = await send(mode, { email, password });
   if (!response.ok) {
     const problem = await response.json().catch(() => null);
     throw new Error(problem?.error?.message ?? "That didn't go through. Please try again.");
   }
-  return (await response.json()).email;
+  return response.json();
+}
+
+/** The server turned them away for being under the minimum age; the account is gone. */
+export class TooYoungError extends Error {}
+
+export async function saveProfile(name: string, birthday: string): Promise<AccountInfo> {
+  const response = await send("profile", { name, birthday });
+  if (!response.ok) {
+    const problem = await response.json().catch(() => null);
+    const message = problem?.error?.message ?? "That didn't save. Please try again.";
+    if (problem?.error?.code === "too_young") throw new TooYoungError(message);
+    throw new Error(message);
+  }
+  return response.json();
 }
 
 export async function logOut(): Promise<void> {
@@ -3204,6 +3913,92 @@ export async function fetchOrders(): Promise<Order[] | null> {
   if (!response.ok) throw new Error(`Orders failed: ${response.status}`);
   return (await response.json()).orders;
 }
+
+export interface MyData {
+  email: string;
+  name: string | null;
+  birthday: string | null;
+  can_change_birthday: boolean;
+}
+
+async function problem(response: Response): Promise<Error> {
+  const body = await response.json().catch(() => null);
+  const message = body?.error?.message ?? "That didn't go through. Please try again.";
+  return body?.error?.code === "too_young" ? new TooYoungError(message) : new Error(message);
+}
+
+/** What the store holds about you, or null if nobody is logged in. */
+export async function fetchMyData(): Promise<MyData | null> {
+  const response = await send("data");
+  if (response.status === 401) return null;
+  if (!response.ok) throw await problem(response);
+  return response.json();
+}
+
+export async function updateDetails(name: string, birthday: string): Promise<MyData> {
+  const response = await send("details", { name, birthday });
+  if (!response.ok) throw await problem(response);
+  return response.json();
+}
+
+export async function stopEmails(): Promise<void> {
+  const response = await send("unsubscribe", {});
+  if (!response.ok) throw await problem(response);
+}
+
+export async function deleteAccount(password: string): Promise<void> {
+  const response = await send("delete", { password });
+  if (!response.ok) throw await problem(response);
+}
+ASTROVA_EOF
+
+cat > frontend/src/api/admin-accounts.ts <<'ASTROVA_EOF'
+import { adminHeaders } from "./admin";
+
+const API_URL: string = import.meta.env.VITE_API_URL ?? "/api";
+
+export interface CustomerAccount {
+  email: string;
+  name: string | null;
+  birthday: string | null;
+  joined: string;
+  on_email_list: boolean;
+}
+
+export interface CustomerOrder {
+  number: string;
+  placed_at: string;
+  total_cents: number;
+  items: { name: string; size: string; unit_amount_cents: number; quantity: number }[];
+}
+
+/** Email goes in the body, never the URL, because URLs get logged. */
+async function call<T>(password: string, path: string, body?: unknown): Promise<T> {
+  const response = await fetch(`${API_URL}/admin/accounts${path}`, {
+    method: body ? "POST" : "GET",
+    headers: { ...adminHeaders(password), ...(body ? { "Content-Type": "application/json" } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!response.ok) {
+    const failure = (await response.json().catch(() => null)) as { error?: { message?: string } } | null;
+    throw new Error(failure?.error?.message ?? "Something went wrong with accounts.");
+  }
+  return (await response.json()) as T;
+}
+
+export async function fetchAccounts(password: string): Promise<CustomerAccount[]> {
+  const reply = await call<{ accounts: CustomerAccount[] }>(password, "");
+  if (!Array.isArray(reply?.accounts)) throw new Error("Couldn't load accounts.");
+  return reply.accounts;
+}
+export const fetchAccountOrders = async (password: string, email: string) =>
+  (await call<{ orders: CustomerOrder[] }>(password, "/orders", { email })).orders;
+export const updateAccount = (password: string, email: string, name: string, birthday: string) =>
+  call<{ message: string }>(password, "/update", { email, name, birthday });
+export const signOutAccount = (password: string, email: string) =>
+  call<{ message: string }>(password, "/signout", { email });
+export const removeAccount = (password: string, email: string) =>
+  call<{ message: string }>(password, "/delete", { email });
 ASTROVA_EOF
 
 cat > frontend/src/api/admin-email.ts <<'ASTROVA_EOF'
@@ -13129,7 +13924,7 @@ describe("Footer", () => {
 
   it("has an icon beside each social", () => {
     render(<Footer />);
-    expect(screen.getByRole("heading", { name: "ASTROVA's Socials" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "FOLLOW US" })).toBeInTheDocument();
     for (const name of ["Instagram", "TikTok", "Pinterest"]) {
       expect(screen.getByRole("link", { name }).querySelector("svg path")).toHaveAttribute("d");
     }
@@ -13184,6 +13979,15 @@ describe("Footer", () => {
     const explore = screen.getByRole("navigation", { name: "Footer" });
     expect([...explore.querySelectorAll("a")].map((a) => a.textContent)).toEqual(["Shop", "Collections", "About"]);
   });
+
+  it("shows the socials as icons only, and links both policies", () => {
+    render(<Footer />);
+    for (const name of ["Instagram", "TikTok", "Pinterest"]) {
+      expect(screen.getByRole("link", { name })).toHaveTextContent("");
+    }
+    expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy");
+    expect(screen.getByRole("link", { name: "Terms of Use" })).toHaveAttribute("href", "/terms");
+  });
 });
 ASTROVA_EOF
 
@@ -13193,6 +13997,7 @@ import { siInstagram, siPinterest, siTiktok } from "simple-icons";
 import mark from "../assets/mark.svg";
 import { NAV_LINKS } from "../navigation";
 import { deviceAsksForLessMotion, setAnimations, useAnimations } from "../preferences";
+import PrivacyIcon from "./PrivacyIcon";
 import SignupForm from "./SignupForm";
 import { useReveal } from "./useReveal";
 
@@ -13210,11 +14015,12 @@ export default function Footer() {
 
   return (
     <footer ref={ref} className={shown ? "footer" : "footer footer--waiting"}>
-      <div className="footer__grid">
-        <div className="footer__about">
-          <img className="footer__mark" src={mark} alt="ASTROVA DEPT." width="88" height="88" />
-        </div>
+      <div className="footer__top">
+        <img className="footer__mark" src={mark} alt="ASTROVA DEPT." width="88" height="88" />
+        <SignupForm />
+      </div>
 
+      <div className="footer__grid">
         <nav aria-label="Footer">
           <h2 className="footer__title">Explore</h2>
           <ul className="footer__links">
@@ -13239,27 +14045,32 @@ export default function Footer() {
         </nav>
 
         <div>
-          <h2 className="footer__title">ASTROVA's Socials</h2>
-          <ul className="footer__links">
+          <h2 className="footer__title">FOLLOW US</h2>
+          <ul className="footer__socials">
             {SOCIALS.map(({ label, href, icon }) => (
               <li key={label}>
-                {/* New tab, and the other site gets no handle back to ours */}
-                <a href={href} target="_blank" rel="noopener noreferrer">
-                  {/* Decorative: the name beside it is what screen readers announce */}
+                {/* New tab, and the other site gets no handle back to ours. The label is
+                    for screen readers and the hover tip, since only the icon shows */}
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
                   <svg className="footer__icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d={icon.path} />
                   </svg>
-                  {label}
                 </a>
               </li>
             ))}
           </ul>
         </div>
-
-        <SignupForm />
       </div>
 
-      <p className="footer__legal">© {year} ASTROVA DEPT. All rights reserved.</p>
+      <div className="footer__legal">
+        <p>© {year} ASTROVA DEPT. All rights reserved.</p>
+        <a href="/terms">Terms of Use</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a className="footer__choices" href="/privacy-choices">
+          Your Privacy Choices
+          <PrivacyIcon />
+        </a>
+      </div>
       {!deviceAsksForLessMotion() && (
         <button type="button" className="footer__motion" aria-pressed={animations} onClick={() => setAnimations(!animations)}>
           Animations: {animations ? "On" : "Off"}
@@ -13658,6 +14469,21 @@ export default function PhotoPicker({ color, colors, photos, onAdd, onRemove, on
         )}
       </ul>
     </fieldset>
+  );
+}
+ASTROVA_EOF
+
+cat > frontend/src/components/PrivacyIcon.tsx <<'ASTROVA_EOF'
+/** California's "privacy choices" icon (check and X), shown next to the link as its rules ask. */
+export default function PrivacyIcon() {
+  return (
+    <svg className="privacy-icon" viewBox="0 0 30 14" aria-hidden="true">
+      <rect x="0.6" y="0.6" width="28.8" height="12.8" rx="6.4" fill="#fff" />
+      <path d="M16.5 1H23a6 6 0 0 1 0 12h-10z" fill="#06f" />
+      <rect x="0.6" y="0.6" width="28.8" height="12.8" rx="6.4" fill="none" stroke="#06f" strokeWidth="1.2" />
+      <path d="M5 7.2l2.3 2.4 4-5" fill="none" stroke="#06f" strokeWidth="1.6" />
+      <path d="M18.5 4.5l5 5m0-5l-5 5" fill="none" stroke="#fff" strokeWidth="1.5" />
+    </svg>
   );
 }
 ASTROVA_EOF
@@ -14171,16 +14997,21 @@ describe("Account", () => {
   it("creates an account, then logs out", async () => {
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(reply({ email: null }))
-      .mockResolvedValueOnce(reply({ email: "fan@example.com" }))
+      .mockResolvedValueOnce(reply({ email: "fan@example.com", name: null }))
+      .mockResolvedValueOnce(reply({ email: "fan@example.com", name: "Sam" }))
       .mockResolvedValueOnce(reply({}));
     vi.stubGlobal("fetch", fetchMock);
     render(<Account />);
     fireEvent.click(await screen.findByRole("button", { name: "Sign Up" }));
     fill(PHRASE);
     fireEvent.click(screen.getByRole("button", { name: "Create Account" }));
+    expect(await screen.findByRole("heading", { name: "About You" })).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenLastCalledWith("/api/account/signup", expect.objectContaining({ method: "POST" }));
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Sam" } });
+    fireEvent.change(screen.getByLabelText("Birthday"), { target: { value: "1995-04-02" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
     expect(await screen.findByText("fan@example.com")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "My Orders" })).toHaveAttribute("href", "/orders");
-    expect(fetchMock).toHaveBeenLastCalledWith("/api/account/signup", expect.objectContaining({ method: "POST" }));
     fireEvent.click(screen.getByRole("button", { name: "Log Out" }));
     expect(await screen.findByLabelText("Email")).toBeInTheDocument();
   });
@@ -14206,12 +15037,24 @@ describe("Account", () => {
     fireEvent.submit(container.querySelector("form")!);
     expect(await screen.findByText("That email or password isn't right.")).toBeInTheDocument();
   });
+
+  it("sends someone too young back to the start with the reason", async () => {
+    vi.stubGlobal("fetch", vi.fn()
+      .mockResolvedValueOnce(reply({ email: "kid@example.com", name: null }))
+      .mockResolvedValueOnce(reply({ error: { code: "too_young", message: "Sorry, we can't create an account for you." } }, false)));
+    render(<Account />);
+    fireEvent.change(await screen.findByLabelText("Name"), { target: { value: "Kid" } });
+    fireEvent.change(screen.getByLabelText("Birthday"), { target: { value: "2018-01-01" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(await screen.findByLabelText("Email")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("we can't create an account");
+  });
 });
 ASTROVA_EOF
 
 cat > frontend/src/pages/Account.tsx <<'ASTROVA_EOF'
 import { type FormEvent, useEffect, useState } from "react";
-import { currentAccount, enter, logOut } from "../api/account";
+import { type AccountInfo, currentAccount, enter, logOut, saveProfile, TooYoungError } from "../api/account";
 
 const MIN_PASSWORD = 8; // the server enforces the same number
 
@@ -14219,7 +15062,8 @@ type Mode = "login" | "signup";
 
 /** Sign up, log in, or (once you're in) see who you are and log out. */
 export default function Account() {
-  const [email, setEmail] = useState<string | null | undefined>(undefined); // undefined = still checking
+  const [account, setAccount] = useState<AccountInfo | null | undefined>(undefined); // undefined = still checking
+  const [about, setAbout] = useState({ name: "", birthday: "" });
   const [mode, setMode] = useState<Mode>("signup");
   const [form, setForm] = useState({ email: "", password: "" });
   const [show, setShow] = useState(false);
@@ -14227,7 +15071,7 @@ export default function Account() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    currentAccount().then(setEmail).catch(() => setEmail(null)); // show the form; sending it reports problems
+    currentAccount().then(setAccount).catch(() => setAccount(null)); // show the form; sending it reports problems
   }, []);
 
   const choose = (next: Mode) => {
@@ -14246,7 +15090,7 @@ export default function Account() {
     }
     setBusy(true);
     try {
-      setEmail(await enter(mode, form.email.trim(), form.password));
+      setAccount(await enter(mode, form.email.trim(), form.password));
       setForm({ email: "", password: "" });
     } catch (problem) {
       setError((problem as Error).message);
@@ -14259,20 +15103,62 @@ export default function Account() {
     setError("");
     try {
       await logOut();
-      setEmail(null);
+      setAccount(null);
     } catch {
       setError("We couldn't log you out. Please try again.");
     }
   }
 
-  if (email === undefined) return <main className="account" aria-busy="true" />;
+  async function submitAbout(event: FormEvent) {
+    event.preventDefault();
+    setError("");
+    setBusy(true);
+    try {
+      setAccount(await saveProfile(about.name.trim(), about.birthday));
+    } catch (problem) {
+      if (problem instanceof TooYoungError) setAccount(null); // the account no longer exists
+      setError((problem as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
 
-  if (email) {
+  if (account === undefined) return <main className="account" aria-busy="true" />;
+
+  if (account && !account.name) {
+    return (
+      <main className="account">
+        <h1 className="account__title">About You</h1>
+        <p>One last step. Tell us your name and birthday.</p>
+        <form className="account__form" onSubmit={submitAbout}>
+          <label htmlFor="account-name">Name</label>
+          <input id="account-name" type="text" required maxLength={80} autoComplete="name" value={about.name}
+            onChange={(e) => setAbout({ ...about, name: e.target.value })} />
+
+          <label htmlFor="account-birthday">Birthday</label>
+          {/* Starts empty and doesn't say what age passes, so there's nothing to aim for */}
+          <input id="account-birthday" type="date" required min="1900-01-01" autoComplete="bday" value={about.birthday}
+            onChange={(e) => setAbout({ ...about, birthday: e.target.value })} />
+          <p className="account__hint">
+            We use your birthday to check your age and for birthday discounts. See our <a href="/privacy">Privacy Policy</a>.
+          </p>
+
+          <button type="submit" className="account__button" disabled={busy}>
+            {busy ? "One moment..." : "Save"}
+          </button>
+          <p className="account__error" role="alert">{error}</p>
+        </form>
+        <button type="button" className="account__plain" onClick={leave}>Log Out</button>
+      </main>
+    );
+  }
+
+  if (account) {
     return (
       <main className="account">
         <h1 className="account__title">Your Account</h1>
-        <p>You're logged in as</p>
-        <p className="account__email">{email}</p>
+        <p>Hi {account.name}, you're logged in as</p>
+        <p className="account__email">{account.email}</p>
         <a className="account__button" href="/orders">My Orders</a>
         <a className="account__button account__button--light" href="/shop">Shop Now</a>
         <button type="button" className="account__plain" onClick={leave}>Log Out</button>
@@ -14306,12 +15192,245 @@ export default function Account() {
           <p id="account-hint" className="account__hint">At least {MIN_PASSWORD} characters.</p>
         )}
 
+        {mode === "signup" && (
+          <p className="account__hint">
+            By creating an account you agree to our <a href="/terms">Terms of Use</a> and{" "}
+            <a href="/privacy">Privacy Policy</a>.
+          </p>
+        )}
+
         <button type="submit" className="account__button" disabled={busy}>
           {busy ? "One moment..." : mode === "login" ? "Log In" : "Create Account"}
         </button>
         <p className="account__error" role="alert">{error}</p>
       </form>
     </main>
+  );
+}
+ASTROVA_EOF
+
+cat > frontend/src/pages/Accounts.test.tsx <<'ASTROVA_EOF'
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import Accounts from "./Accounts";
+
+const reply = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
+const person = (email: string, name: string) =>
+  ({ email, name, birthday: "1995-04-02", joined: "2026-12-29", on_email_list: false });
+
+function server() {
+  const calls = vi.fn(async (url: string, _init?: RequestInit) =>
+    url.endsWith("/admin/accounts")
+      ? reply({ accounts: [person("sam@example.com", "Sam"), person("kim@example.com", "Kim")] })
+      : reply({ message: "Account deleted.", orders: [] }));
+  vi.stubGlobal("fetch", calls);
+  return calls;
+}
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+describe("Accounts", () => {
+  it("searches by name or email", async () => {
+    server();
+    render(<Accounts password="pw" version={0} />);
+    expect(await screen.findByText("sam@example.com")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Search by name or email"), { target: { value: "kim" } });
+    expect(screen.queryByText("sam@example.com")).not.toBeInTheDocument();
+    expect(screen.getByText("kim@example.com")).toBeInTheDocument();
+  });
+
+  it("only deletes after you confirm, and keeps the email out of the URL", async () => {
+    const calls = server();
+    vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValue(true);
+    render(<Accounts password="pw" version={0} />);
+    const button = await screen.findByRole("button", { name: "Delete sam@example.com" });
+    fireEvent.click(button);
+    expect(calls).toHaveBeenCalledTimes(1);
+    fireEvent.click(button);
+    expect(await screen.findByRole("status")).toHaveTextContent("Account deleted.");
+    const [url, init] = calls.mock.calls[1];
+    expect(url).toBe("/api/admin/accounts/delete");
+    expect(JSON.parse(String(init!.body))).toEqual({ email: "sam@example.com" });
+  });
+
+  it("saves an edit", async () => {
+    const calls = server();
+    render(<Accounts password="pw" version={0} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Edit sam@example.com" }));
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Sam R" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await screen.findByRole("status");
+    expect(JSON.parse(String(calls.mock.calls[1][1]!.body))).toEqual(
+      { email: "sam@example.com", name: "Sam R", birthday: "1995-04-02" });
+  });
+});
+ASTROVA_EOF
+
+cat > frontend/src/pages/Accounts.tsx <<'ASTROVA_EOF'
+import { useEffect, useState, type FormEvent } from "react";
+import {
+  fetchAccountOrders,
+  fetchAccounts,
+  removeAccount,
+  signOutAccount,
+  updateAccount,
+  type CustomerAccount,
+  type CustomerOrder,
+} from "../api/admin-accounts";
+
+interface Props {
+  password: string;
+  version: number; // changes when the admin presses Refresh
+}
+
+// Only one account is open at a time, either being edited or showing orders
+type Open =
+  | { email: string; mode: "edit"; name: string; birthday: string }
+  | { email: string; mode: "orders"; orders: CustomerOrder[] }
+  | null;
+
+const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
+
+export default function Accounts({ password, version }: Props) {
+  const [accounts, setAccounts] = useState<CustomerAccount[] | null>(null);
+  const [search, setSearch] = useState("");
+  const [open, setOpen] = useState<Open>(null);
+  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const reload = async () => setAccounts(await fetchAccounts(password));
+
+  async function run(work: () => Promise<string>) {
+    setBusy(true);
+    setStatus("");
+    setError("");
+    try {
+      setStatus(await work());
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Something went wrong.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  useEffect(() => {
+    reload().catch((e: Error) => setError(e.message));
+  }, [password, version]);
+
+  const wanted = search.trim().toLowerCase();
+  const shown = (accounts ?? []).filter((a) => `${a.name ?? ""} ${a.email}`.toLowerCase().includes(wanted));
+  const total = accounts?.length ?? 0;
+
+  function save(event: FormEvent) {
+    event.preventDefault();
+    if (open?.mode !== "edit") return;
+    void run(async () => {
+      const done = await updateAccount(password, open.email, open.name.trim(), open.birthday);
+      setOpen(null);
+      await reload();
+      return done.message;
+    });
+  }
+
+  const showOrders = (email: string) =>
+    run(async () => {
+      setOpen({ email, mode: "orders", orders: await fetchAccountOrders(password, email) });
+      return "";
+    });
+
+  function signOutEverywhere(email: string) {
+    if (!window.confirm(`Sign ${email} out on every device?`)) return;
+    void run(async () => (await signOutAccount(password, email)).message);
+  }
+
+  function remove(email: string) {
+    if (!window.confirm(`Permanently delete ${email}, with their order history and email list entry? This can't be undone.`))
+      return;
+    void run(async () => {
+      const done = await removeAccount(password, email);
+      setOpen(null);
+      await reload();
+      return done.message;
+    });
+  }
+
+  return (
+    <section className="admin__section">
+      <h2 className="admin__heading">Accounts</h2>
+      <div className="admin__body accounts">
+        <label className="accounts__search">
+          Search by name or email
+          <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} />
+        </label>
+        <p className="admin__note">
+          {total} {total === 1 ? "account" : "accounts"}. Passwords are scrambled and can't be seen by anyone.
+        </p>
+        {status && <p role="status">{status}</p>}
+        {error && <p role="alert">{error}</p>}
+
+        <ul>
+          {shown.map((account) => (
+            <li key={account.email}>
+              <p className="accounts__name">{account.name ?? "No name yet"}</p>
+              <p>{account.email}</p>
+              <p className="admin__note">
+                Joined {account.joined} · Birthday {account.birthday ?? "not given"} ·{" "}
+                {account.on_email_list ? "On email list" : "Not on email list"}
+              </p>
+              <div className="accounts__actions">
+                <button type="button" disabled={busy} aria-label={`Edit ${account.email}`}
+                  onClick={() => setOpen({ email: account.email, mode: "edit", name: account.name ?? "", birthday: account.birthday ?? "" })}>
+                  Edit
+                </button>
+                <button type="button" disabled={busy} aria-label={`Orders for ${account.email}`} onClick={() => void showOrders(account.email)}>
+                  Orders
+                </button>
+                <button type="button" disabled={busy} aria-label={`Sign out ${account.email}`} onClick={() => signOutEverywhere(account.email)}>
+                  Sign Out
+                </button>
+                <button type="button" className="accounts__delete" disabled={busy} aria-label={`Delete ${account.email}`} onClick={() => remove(account.email)}>
+                  Delete
+                </button>
+              </div>
+
+              {open?.email === account.email && open.mode === "edit" && (
+                <form className="accounts__panel" onSubmit={save}>
+                  <label>Name<input required maxLength={80} value={open.name} onChange={(e) => setOpen({ ...open, name: e.target.value })} /></label>
+                  <label>Birthday<input type="date" required min="1900-01-01" value={open.birthday} onChange={(e) => setOpen({ ...open, birthday: e.target.value })} /></label>
+                  <div className="accounts__actions">
+                    <button type="submit" disabled={busy}>Save</button>
+                    <button type="button" onClick={() => setOpen(null)}>Cancel</button>
+                  </div>
+                </form>
+              )}
+
+              {open?.email === account.email && open.mode === "orders" && (
+                <div className="accounts__panel">
+                  {open.orders.length === 0 && <p>No paid orders.</p>}
+                  {open.orders.map((order) => (
+                    <div key={order.number}>
+                      <p className="accounts__name">{order.number} · {money(order.total_cents)} · {order.placed_at.slice(0, 10)}</p>
+                      {order.items.map((item, i) => (
+                        <p key={i}>{item.quantity} × {item.name} ({item.size})</p>
+                      ))}
+                    </div>
+                  ))}
+                  <div className="accounts__actions">
+                    <button type="button" onClick={() => setOpen(null)}>Close</button>
+                  </div>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+        {accounts && total > 0 && shown.length === 0 && <p>No account matches that.</p>}
+      </div>
+    </section>
   );
 }
 ASTROVA_EOF
@@ -14345,7 +15464,7 @@ describe("Admin", () => {
     expect(heading("Metrics")).toBeInTheDocument();
     expect(heading("Manage Catalog")).not.toBeInTheDocument();
     const links = [...document.querySelectorAll(".admin-menu a")].map((a) => a.getAttribute("href"));
-    expect(links).toEqual(["#metrics", "#catalog", "#inventory", "#hero", "#emails"]); // nothing from the storefront menu
+    expect(links).toEqual(["#metrics", "#catalog", "#inventory", "#hero", "#emails", "#accounts"]); // nothing from the storefront menu
     window.location.hash = "catalog";
     expect(await screen.findByRole("heading", { name: "Manage Catalog" })).toBeInTheDocument();
     expect(heading("Metrics")).not.toBeInTheDocument();
@@ -14384,6 +15503,7 @@ import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react
 import { fetchMetrics, type Metrics } from "../api/admin";
 import wordmark from "../assets/wordmark.webp";
 import AdminHeader from "../components/AdminHeader";
+import Accounts from "./Accounts";
 import EditInventory from "./EditInventory";
 import EmailList from "./EmailList";
 import HeroEditor from "./HeroEditor";
@@ -14497,6 +15617,9 @@ export default function Admin() {
             </div>
             <div hidden={view !== "emails"}>
               <EmailList password={password} version={version} />
+            </div>
+            <div hidden={view !== "accounts"}>
+              <Accounts password={password} version={version} />
             </div>
           </>
         )}
@@ -15826,6 +16949,380 @@ export default function Orders() {
 }
 ASTROVA_EOF
 
+cat > frontend/src/pages/Policies.test.tsx <<'ASTROVA_EOF'
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import App from "../App";
+
+afterEach(() => {
+  cleanup();
+  window.history.pushState({}, "", "/");
+});
+
+function textAt(path: string): string {
+  window.history.pushState({}, "", path);
+  render(<App />);
+  return screen.getByRole("main").textContent!;
+}
+
+describe("Policies", () => {
+  it("explains the birthday and the under 13 rule in the privacy policy", () => {
+    const page = textAt("/privacy");
+    for (const fact of ["name and birthday", "check your age", "under 13", "do not sell", "Stripe"]) {
+      expect(page).toContain(fact);
+    }
+  });
+
+  it("states both age rules in the terms", () => {
+    const page = textAt("/terms");
+    expect(page).toContain("at least 13");
+    expect(page).toContain("birthday discounts");
+    expect(page).toContain("under 18, you need a parent or guardian's permission");
+  });
+});
+ASTROVA_EOF
+
+cat > frontend/src/pages/PolicyPage.tsx <<'ASTROVA_EOF'
+/** Shared layout for the privacy policy and terms: a title, numbered sections and a contact. */
+import type { ReactNode } from "react";
+
+export const SUPPORT_EMAIL = "support@astrovadept.com";
+export const Email = () => <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>;
+
+export interface Section {
+  heading: string;
+  body: ReactNode;
+}
+
+interface Props {
+  title: string;
+  updated: string;
+  lead: string;
+  sections: Section[];
+}
+
+export default function PolicyPage({ title, updated, lead, sections }: Props) {
+  return (
+    <main className="policy">
+      <h1 className="policy__title">{title}</h1>
+      <p className="policy__lead">
+        {lead}
+        <br />
+        Last updated {updated}.
+      </p>
+      <ol className="policy__sections">
+        {sections.map(({ heading, body }) => (
+          <li key={heading}>
+            <h2>{heading}</h2>
+            {body}
+          </li>
+        ))}
+      </ol>
+    </main>
+  );
+}
+ASTROVA_EOF
+
+cat > frontend/src/pages/Privacy.tsx <<'ASTROVA_EOF'
+/** Privacy policy. Every line should match what the site really does: update both together. */
+import PolicyPage, { Email, type Section } from "./PolicyPage";
+
+const SECTIONS: Section[] = [
+  {
+    heading: "What We Collect",
+    body: (
+      <ul>
+        <li>Your email address and password when you create an account. We store the password only in scrambled form</li>
+        <li>Your name and birthday</li>
+        <li>The orders you place while logged in: items, total, date and order number</li>
+        <li>Your email address if you join our email list</li>
+        <li>Anything you send us when you contact support</li>
+      </ul>
+    ),
+  },
+  {
+    heading: "Payments",
+    body: (
+      <p>
+        Payments are handled by Stripe on Stripe's own page. We never receive or store your full card number. Stripe
+        collects your payment and contact details under its own privacy policy.
+      </p>
+    ),
+  },
+  {
+    heading: "How We Use It",
+    body: (
+      <>
+        <p>To run your account, show your orders, answer your questions and, if you joined the list, send you news.</p>
+        <p>
+          We use your birthday to check your age and to offer you birthday discounts. It is never shown publicly. Every email from our list has an
+          unsubscribe link.
+        </p>
+      </>
+    ),
+  },
+  {
+    heading: "Cookies and Browser Storage",
+    body: (
+      <ul>
+        <li>A cookie that keeps you logged in for up to 30 days</li>
+        <li>A cookie that lasts 24 hours if we could not create an account because of age</li>
+        <li>Your shopping bag and animation setting, saved in your own browser</li>
+        <li>We do not use advertising or tracking cookies</li>
+      </ul>
+    ),
+  },
+  {
+    heading: "Sharing",
+    body: (
+      <p>
+        We do not sell your personal information. We share it only with the services that help us run the store, such as
+        payment, hosting and email providers, or when the law requires it.
+      </p>
+    ),
+  },
+  {
+    heading: "Your Choices",
+    body: (
+      <>
+        <p>
+          Go to <a href="/privacy-choices">Your Privacy Choices</a> to see, change or delete your information and to stop
+          our emails.
+        </p>
+        <p>
+          We keep your information while your account is open. Deleting your account removes your account details, order
+          history and email list entry. Stripe keeps its own payment records, and we may keep records the law requires.
+        </p>
+      </>
+    ),
+  },
+  {
+    heading: "Security",
+    body: <p>We take reasonable steps to protect your information, but no website can promise perfect security.</p>,
+  },
+  {
+    heading: "Children",
+    body: (
+      <>
+        <p>
+          Accounts are not for children under 13, and we do not knowingly keep their information. If a birthday shows
+          that someone is under 13, we delete the account.
+        </p>
+        <p>
+          If you are a parent or guardian and think your child gave us information, email <Email />.
+        </p>
+      </>
+    ),
+  },
+  {
+    heading: "Changes and Contact",
+    body: (
+      <p>
+        If this policy changes, we will update the date at the top. Questions? Email <Email />.
+      </p>
+    ),
+  },
+];
+
+export default function Privacy() {
+  return (
+    <PolicyPage
+      title="Privacy Policy"
+      updated="December 29, 2026"
+      lead="What ASTROVA DEPT. collects, why, and the choices you have."
+      sections={SECTIONS}
+    />
+  );
+}
+ASTROVA_EOF
+
+cat > frontend/src/pages/PrivacyChoices.test.tsx <<'ASTROVA_EOF'
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import App from "../App";
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  window.history.pushState({}, "", "/");
+});
+
+const reply = (body: object, status = 200) => ({ ok: status === 200, status, json: async () => body });
+const ME = { email: "fan@example.com", name: "Sam", birthday: "1995-04-02", can_change_birthday: true };
+
+function open(...replies: object[]) {
+  const fetchMock = vi.fn();
+  replies.forEach((one) => fetchMock.mockResolvedValueOnce(one));
+  vi.stubGlobal("fetch", fetchMock);
+  window.history.pushState({}, "", "/privacy-choices");
+  render(<App />);
+  return fetchMock;
+}
+
+describe("Your Privacy Choices", () => {
+  it("is linked beside the copyright line with its icon", () => {
+    render(<App />);
+    const link = screen.getByRole("link", { name: "Your Privacy Choices" });
+    expect(link).toHaveAttribute("href", "/privacy-choices");
+    expect(link.querySelector("svg.privacy-icon")).not.toBeNull();
+  });
+
+  it("asks a visitor to log in", async () => {
+    open(reply({}, 401));
+    expect(await screen.findByRole("link", { name: "Log In or Sign Up" })).toBeInTheDocument();
+  });
+
+  it("shows your information and stops emails", async () => {
+    const fetchMock = open(reply(ME), reply({}));
+    expect(await screen.findByLabelText("Email")).toHaveValue("fan@example.com");
+    expect(screen.getByLabelText("Birthday")).toHaveValue("1995-04-02");
+    fireEvent.click(screen.getByRole("button", { name: "Stop Emails" }));
+    expect(await screen.findByText("You won't get emails from our list.")).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenLastCalledWith("/api/account/unsubscribe", expect.objectContaining({ method: "POST" }));
+  });
+
+  it("only deletes after the password is entered", async () => {
+    const fetchMock = open(reply(ME), reply({}));
+    fireEvent.click(await screen.findByRole("button", { name: "Delete My Account" }));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    fireEvent.change(screen.getByLabelText("Enter your password to confirm"), { target: { value: "orbit-88" } });
+    fireEvent.click(screen.getByRole("button", { name: "Yes, Delete It" }));
+    expect(await screen.findByText("Your account has been deleted.")).toBeInTheDocument();
+  });
+});
+ASTROVA_EOF
+
+cat > frontend/src/pages/PrivacyChoices.tsx <<'ASTROVA_EOF'
+import { type FormEvent, useEffect, useState } from "react";
+import { deleteAccount, fetchMyData, type MyData, stopEmails, TooYoungError, updateDetails } from "../api/account";
+
+export default function PrivacyChoices() {
+  // undefined = loading, null = not logged in
+  const [data, setData] = useState<MyData | null | undefined>(undefined);
+  const [form, setForm] = useState({ name: "", birthday: "" });
+  const [confirming, setConfirming] = useState(false);
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [error, setError] = useState("");
+
+  const show = (found: MyData | null) => {
+    setData(found);
+    if (found) setForm({ name: found.name ?? "", birthday: found.birthday ?? "" });
+  };
+
+  useEffect(() => {
+    fetchMyData().then(show).catch((problem: Error) => setError(problem.message));
+  }, []);
+
+  /** Runs one action at a time and puts the outcome on the page. */
+  async function run(action: () => Promise<string>) {
+    setError("");
+    setNotice("");
+    setBusy(true);
+    try {
+      setNotice(await action());
+    } catch (problem) {
+      if (problem instanceof TooYoungError) setData(null); // the account no longer exists
+      setError((problem as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const save = (event: FormEvent) => {
+    event.preventDefault();
+    run(async () => {
+      show(await updateDetails(form.name.trim(), form.birthday));
+      return "Saved.";
+    });
+  };
+
+  const stop = () =>
+    run(async () => {
+      await stopEmails();
+      return "You won't get emails from our list.";
+    });
+
+  const remove = (event: FormEvent) => {
+    event.preventDefault();
+    run(async () => {
+      await deleteAccount(password);
+      setData(null);
+      return "Your account has been deleted.";
+    });
+  };
+
+  return (
+    <main className="account choices">
+      <h1 className="account__title">Your Privacy Choices</h1>
+      <p>We don't sell or share your personal information. Here you can see, change or delete it.</p>
+      <p className="choices__notice" role="status">{notice}</p>
+      <p className="account__error" role="alert">{error}</p>
+
+      {data === null && (
+        <>
+          <p>Log in to manage your information.</p>
+          <a className="account__button" href="/signup">Log In or Sign Up</a>
+          <p className="account__hint">To stop our emails, use the unsubscribe link in any of them.</p>
+        </>
+      )}
+
+      {data && (
+        <>
+          <section>
+            <h2>Your Information</h2>
+            <form className="account__form" onSubmit={save}>
+              <label htmlFor="choice-email">Email</label>
+              <input id="choice-email" type="email" value={data.email} readOnly />
+              <label htmlFor="choice-name">Name</label>
+              <input id="choice-name" type="text" required maxLength={80} value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })} />
+              <label htmlFor="choice-birthday">Birthday</label>
+              <input id="choice-birthday" type="date" required min="1900-01-01" value={form.birthday}
+                disabled={!data.can_change_birthday} onChange={(e) => setForm({ ...form, birthday: e.target.value })} />
+              <p className="account__hint">
+                {data.can_change_birthday ? "You can change your birthday once." : "Your birthday has been changed once."}
+              </p>
+              <button type="submit" className="account__button" disabled={busy}>Save Changes</button>
+            </form>
+            <a className="account__plain" href="/orders">See My Orders</a>
+          </section>
+
+          <section>
+            <h2>Emails</h2>
+            <p>Stop news, discount and update emails to {data.email}.</p>
+            <button type="button" className="account__button account__button--light" disabled={busy} onClick={stop}>
+              Stop Emails
+            </button>
+          </section>
+
+          <section>
+            <h2>Delete Account</h2>
+            <p>Removes your account, order history and email list entry. This can't be undone.</p>
+            {confirming ? (
+              <form className="account__form" onSubmit={remove}>
+                <label htmlFor="choice-password">Enter your password to confirm</label>
+                <input id="choice-password" type="password" required maxLength={128} autoComplete="current-password"
+                  value={password} onChange={(e) => setPassword(e.target.value)} />
+                <button type="submit" className="account__button" disabled={busy}>Yes, Delete It</button>
+                <button type="button" className="account__plain" onClick={() => setConfirming(false)}>
+                  Keep My Account
+                </button>
+              </form>
+            ) : (
+              <button type="button" className="account__button account__button--light" onClick={() => setConfirming(true)}>
+                Delete My Account
+              </button>
+            )}
+          </section>
+        </>
+      )}
+    </main>
+  );
+}
+ASTROVA_EOF
+
 cat > frontend/src/pages/ProductPage.test.tsx <<'ASTROVA_EOF'
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -16445,6 +17942,97 @@ export default function Shop() {
 }
 ASTROVA_EOF
 
+cat > frontend/src/pages/Terms.tsx <<'ASTROVA_EOF'
+/** Terms of use, including the age rules. */
+import PolicyPage, { Email, type Section } from "./PolicyPage";
+
+const SECTIONS: Section[] = [
+  {
+    heading: "Agreeing to These Terms",
+    body: <p>By using this site or creating an account, you agree to these terms. If you do not agree, please do not use it.</p>,
+  },
+  {
+    heading: "Age Requirements",
+    body: (
+      <ul>
+        <li>You must be at least 13 years old to create an account or give us personal information</li>
+        <li>If you are under 18, you need a parent or guardian's permission to use this site or buy from it</li>
+        <li>A parent or guardian who gives that permission is responsible for the purchase and the account</li>
+        <li>We may close or delete any account that does not meet these rules</li>
+      </ul>
+    ),
+  },
+  {
+    heading: "Birthdays and Birthday Discounts",
+    body: (
+      <p>
+        We use the birthday you give us to check your age and to offer you birthday discounts. Give your real birthday.
+        You can correct it once in <a href="/privacy-choices">Your Privacy Choices</a>. Birthday discounts may change or end, have
+        no cash value, and are limited to one account per person.
+      </p>
+    ),
+  },
+  {
+    heading: "Your Account",
+    body: (
+      <p>
+        Give accurate information, keep your password private, and tell us if you think someone else is using your
+        account. You are responsible for what happens under it.
+      </p>
+    ),
+  },
+  {
+    heading: "Orders and Prices",
+    body: (
+      <p>
+        Items are sold while available. We may cancel and refund an order if an item is out of stock, a price or
+        description was wrong, or the order looks fraudulent. Payments are processed by Stripe.
+      </p>
+    ),
+  },
+  {
+    heading: "Returns",
+    body: (
+      <p>
+        Returns and refunds follow our <a href="/returns">Return &amp; Refund Policy</a>.
+      </p>
+    ),
+  },
+  {
+    heading: "Our Art and Brand",
+    body: (
+      <p>
+        The artwork, designs, logos and content on this site belong to ASTROVA DEPT. Please do not copy, sell or reuse
+        them without our written permission.
+      </p>
+    ),
+  },
+  {
+    heading: "Fair Use of the Site",
+    body: <p>Do not try to break, overload or scrape the site, or get into anyone else's account.</p>,
+  },
+  {
+    heading: "Changes and Contact",
+    body: (
+      <p>
+        If these terms change, we will update the date at the top. Questions? Email <Email />.
+      </p>
+    ),
+  },
+];
+
+export default function Terms() {
+  return (
+    <PolicyPage
+      title="Terms of Use"
+      updated="December 29, 2026"
+      lead="The rules for using ASTROVA DEPT."
+      sections={SECTIONS}
+    />
+  );
+}
+ASTROVA_EOF
+
 cat > frontend/src/pages/adminViews.ts <<'ASTROVA_EOF'
 // The admin categories. Each is its own screen, picked from the three line menu.
 export const ADMIN_VIEWS = [
@@ -16453,6 +18041,7 @@ export const ADMIN_VIEWS = [
   { id: "inventory", label: "Edit Catalog and Inventory" },
   { id: "hero", label: "Hero" },
   { id: "emails", label: "Email List" },
+  { id: "accounts", label: "Accounts" },
 ] as const;
 
 export type AdminView = (typeof ADMIN_VIEWS)[number]["id"];
@@ -16670,7 +18259,7 @@ h1 { width: 100%; }
 .footer { border-top: 1px solid var(--line); padding: 64px 32px 28px; }
 .footer__grid {
   display: grid;
-  grid-template-columns: 0.7fr 1fr 0.9fr 1.9fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 36px 48px;
   max-width: 1200px;
   margin: 0 auto;
@@ -16682,14 +18271,21 @@ h1 { width: 100%; }
   letter-spacing: 0.04em;
   margin-bottom: 16px;
 }
-.footer__about { grid-column: 1 / -1; } /* its own row, so the sections get the full width */
+/* The mark with the email sign up beside it, above the link columns */
+.footer__top { display: flex; align-items: flex-start; gap: 40px; max-width: 1200px; margin: 0 auto 48px; }
+.footer__top .footer__mark { flex: none; }
+.footer__top .signup { flex: 1; min-width: 0; max-width: 560px; margin-left: auto; } /* pushed to the far right */
+.footer__socials { display: flex; flex-wrap: wrap; gap: 6px; margin-left: -11px; }
+.footer__socials a { display: grid; place-items: center; width: 44px; height: 44px; }
+.footer__socials a:hover { opacity: 0.6; }
+@media (min-width: 801px) { .footer__socials { flex-direction: column; align-items: flex-start; gap: 0; } }
 .footer__mark { display: block; width: 88px; height: 88px; filter: brightness(0); }
 .footer__links a { overflow-wrap: anywhere; }
 .footer__muted { color: var(--muted); font-size: 15px; }
 .footer ul { list-style: none; }
 .footer__links a { display: inline-flex; align-items: center; gap: 12px; padding: 7px 0; font-size: 15px; }
 .footer__links a:hover { text-decoration: underline; text-underline-offset: 5px; }
-.footer__icon { width: 18px; height: 18px; fill: currentColor; }
+.footer__icon { width: 22px; height: 22px; fill: currentColor; }
 .footer__legal {
   max-width: 1200px;
   margin: 48px auto 0;
@@ -16697,7 +18293,15 @@ h1 { width: 100%; }
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 24px;
 }
+.footer__legal a { padding: 4px 0; }
+.footer__legal a:hover { color: var(--ink); }
+.footer__choices { display: inline-flex; align-items: center; gap: 8px; }
+.privacy-icon { width: 30px; height: 14px; }
 
 .signup__form { display: flex; margin-top: 16px; border: 1px solid var(--muted); }
 .signup__form:focus-within { border-color: var(--ink); }
@@ -16715,12 +18319,13 @@ h1 { width: 100%; }
 
 @media (max-width: 1100px) {
   .footer__grid { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
-  .signup { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
   .footer { padding: 40px 20px 24px; }
   .footer__title { font-size: 16px; margin-bottom: 10px; }
   .footer__mark { width: 64px; height: 64px; }
+  .footer__top { flex-direction: column; align-items: stretch; gap: 16px; margin-bottom: 36px; }
+  .footer__top .signup { max-width: none; margin-left: 0; } /* no room side by side */
 }
 
 /* ---------- Admin ---------- */
@@ -16779,6 +18384,17 @@ h1 { width: 100%; }
 .catalog-list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
 .catalog-list li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .catalog-list img { object-fit: contain; background: #f4f4f5; }
+
+/* ---------- Accounts (admin) ---------- */
+.accounts { display: grid; gap: 10px; font-size: 14px; }
+.accounts label { display: grid; gap: 6px; min-width: 0; }
+.accounts input { width: 100%; min-width: 0; font-size: 16px; }
+.accounts ul { list-style: none; }
+.accounts li { display: grid; gap: 4px; padding: 16px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; min-width: 0; }
+.accounts__name { font-weight: 500; font-size: 15px; }
+.accounts__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.admin .accounts__delete { color: #a3261b; }
+.accounts__panel { display: grid; gap: 10px; margin-top: 8px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; }
 
 /* ---------- Admin header ---------- */
 .admin-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--black); color: var(--silver); }
@@ -17063,6 +18679,14 @@ label.photos__add { position: relative; display: grid; place-content: center; ju
 .account__plain { margin-top: 20px; background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
 .account__error { min-height: 24px; margin-top: 12px; color: #a11; font-size: 14px; text-align: center; }
 
+.account__hint a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.choices section { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+.choices h2 { margin-bottom: 8px; font-size: 18px; font-weight: 500; }
+.choices a.account__plain { display: inline-block; }
+.choices__notice { margin-top: 16px; font-weight: 500; }
+.account__form input:disabled, .account__form input[readonly] { background: #f4f4f5; color: var(--muted); }
+
 /* ---------- Contact ---------- */
 .contact { flex: 1; width: min(560px, 100%); margin: 0 auto; padding: 96px 24px 112px; text-align: center; line-height: 1.8; }
 .contact__title { margin-bottom: 20px; font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 4vw, 40px); letter-spacing: 0.14em; text-transform: uppercase; }
@@ -17181,6 +18805,6 @@ cat <<'ASTROVA_EOF'
   git rm --cached --ignore-unmatch update-astrovadept.sh   # scripts don't belong in the repo
   git add -A
   git status        # check: no .db, .env or .sh files being added
-  git commit -m "Keep the top menu bar in view while scrolling"
+  git commit -m "Add birthday step, policies, privacy choices, admin accounts and a new footer"
   git push origin dev
 ASTROVA_EOF

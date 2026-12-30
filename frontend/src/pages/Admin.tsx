@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react
 import { fetchMetrics, type Metrics } from "../api/admin";
 import wordmark from "../assets/wordmark.webp";
 import AdminHeader from "../components/AdminHeader";
+import Accounts from "./Accounts";
 import EditInventory from "./EditInventory";
 import EmailList from "./EmailList";
 import HeroEditor from "./HeroEditor";
@@ -115,6 +116,9 @@ export default function Admin() {
             </div>
             <div hidden={view !== "emails"}>
               <EmailList password={password} version={version} />
+            </div>
+            <div hidden={view !== "accounts"}>
+              <Accounts password={password} version={version} />
             </div>
           </>
         )}

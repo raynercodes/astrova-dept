@@ -10,21 +10,41 @@ async function send(path: string, body?: object): Promise<Response> {
   });
 }
 
-/** The logged-in email, or null. */
-export async function currentAccount(): Promise<string | null> {
+export interface AccountInfo {
+  email: string;
+  name: string | null; // null until the "about you" step is done
+}
+
+/** Who is logged in, or null. */
+export async function currentAccount(): Promise<AccountInfo | null> {
   const response = await send("me");
   if (!response.ok) throw new Error(`Account check failed: ${response.status}`);
-  return (await response.json()).email ?? null;
+  const account = await response.json();
+  return account.email ? account : null;
 }
 
 /** Signs up or logs in. Throws an Error with a message that's safe to show. */
-export async function enter(mode: "signup" | "login", email: string, password: string): Promise<string> {
+export async function enter(mode: "signup" | "login", email: string, password: string): Promise<AccountInfo> {
   const response = await send(mode, { email, password });
   if (!response.ok) {
     const problem = await response.json().catch(() => null);
     throw new Error(problem?.error?.message ?? "That didn't go through. Please try again.");
   }
-  return (await response.json()).email;
+  return response.json();
+}
+
+/** The server turned them away for being under the minimum age; the account is gone. */
+export class TooYoungError extends Error {}
+
+export async function saveProfile(name: string, birthday: string): Promise<AccountInfo> {
+  const response = await send("profile", { name, birthday });
+  if (!response.ok) {
+    const problem = await response.json().catch(() => null);
+    const message = problem?.error?.message ?? "That didn't save. Please try again.";
+    if (problem?.error?.code === "too_young") throw new TooYoungError(message);
+    throw new Error(message);
+  }
+  return response.json();
 }
 
 export async function logOut(): Promise<void> {
@@ -52,4 +72,41 @@ export async function fetchOrders(): Promise<Order[] | null> {
   if (response.status === 401) return null;
   if (!response.ok) throw new Error(`Orders failed: ${response.status}`);
   return (await response.json()).orders;
+}
+
+export interface MyData {
+  email: string;
+  name: string | null;
+  birthday: string | null;
+  can_change_birthday: boolean;
+}
+
+async function problem(response: Response): Promise<Error> {
+  const body = await response.json().catch(() => null);
+  const message = body?.error?.message ?? "That didn't go through. Please try again.";
+  return body?.error?.code === "too_young" ? new TooYoungError(message) : new Error(message);
+}
+
+/** What the store holds about you, or null if nobody is logged in. */
+export async function fetchMyData(): Promise<MyData | null> {
+  const response = await send("data");
+  if (response.status === 401) return null;
+  if (!response.ok) throw await problem(response);
+  return response.json();
+}
+
+export async function updateDetails(name: string, birthday: string): Promise<MyData> {
+  const response = await send("details", { name, birthday });
+  if (!response.ok) throw await problem(response);
+  return response.json();
+}
+
+export async function stopEmails(): Promise<void> {
+  const response = await send("unsubscribe", {});
+  if (!response.ok) throw await problem(response);
+}
+
+export async function deleteAccount(password: string): Promise<void> {
+  const response = await send("delete", { password });
+  if (!response.ok) throw await problem(response);
 }

@@ -48,6 +48,8 @@ class OrderStore(Protocol):
 
     def discard(self, session_id: str) -> None: ...
 
+    def delete_for_email(self, email: str) -> None: ...
+
 
 def new_order(number: str, session_id: str, email: str, lines: list[OrderLine]) -> Order:
     total = sum(line.unit_amount_cents * line.quantity for line in lines)
@@ -88,6 +90,10 @@ class SqliteOrderStore:
         with closing(self._connect()) as db, db:
             db.execute("DELETE FROM orders WHERE session_id = ? AND paid = 0", (session_id,))
 
+    def delete_for_email(self, email: str) -> None:
+        with closing(self._connect()) as db, db:
+            db.execute("DELETE FROM orders WHERE email = ?", (email,))
+
     def _connect(self) -> sqlite3.Connection:
         db = sqlite3.connect(self._path)
         db.execute(
@@ -111,6 +117,22 @@ def _confirm_payments(store: OrderStore, gateway: PaymentGateway, orders: list[O
             store.discard(order.session_id)
 
 
+def paid_orders(store: OrderStore, gateway: PaymentGateway | None, email: str) -> list[dict]:
+    """That account's paid orders, checking any unfinished ones with Stripe first."""
+    if gateway is not None:
+        _confirm_payments(store, gateway, store.for_email(email))
+    return [
+        {
+            "number": order.number,
+            "placed_at": order.created_at,
+            "total_cents": order.total_cents,
+            "items": [asdict(line) for line in order.items],
+        }
+        for order in store.for_email(email)
+        if order.paid
+    ]
+
+
 def order_router(
     store: OrderStore | None, accounts: AccountStore | None, gateway: PaymentGateway | None,
     clock: Callable[[], float],
@@ -125,19 +147,6 @@ def order_router(
         email = session_email(accounts, astrova_session, clock())
         if email is None:
             raise UnauthorizedError("Log in to see your orders.")
-        if gateway is not None:
-            _confirm_payments(store, gateway, store.for_email(email))
-        return {
-            "orders": [
-                {
-                    "number": order.number,
-                    "placed_at": order.created_at,
-                    "total_cents": order.total_cents,
-                    "items": [asdict(line) for line in order.items],
-                }
-                for order in store.for_email(email)
-                if order.paid
-            ]
-        }
+        return {"orders": paid_orders(store, gateway, email)}
 
     return router

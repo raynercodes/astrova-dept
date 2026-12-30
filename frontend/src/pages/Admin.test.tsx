@@ -26,7 +26,7 @@ describe("Admin", () => {
     expect(heading("Metrics")).toBeInTheDocument();
     expect(heading("Manage Catalog")).not.toBeInTheDocument();
     const links = [...document.querySelectorAll(".admin-menu a")].map((a) => a.getAttribute("href"));
-    expect(links).toEqual(["#metrics", "#catalog", "#inventory", "#hero", "#emails"]); // nothing from the storefront menu
+    expect(links).toEqual(["#metrics", "#catalog", "#inventory", "#hero", "#emails", "#accounts"]); // nothing from the storefront menu
     window.location.hash = "catalog";
     expect(await screen.findByRole("heading", { name: "Manage Catalog" })).toBeInTheDocument();
     expect(heading("Metrics")).not.toBeInTheDocument();

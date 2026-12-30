@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 from mangum import Mangum
 
 from app.accounts import AccountStore, SqliteAccountStore, account_router
+from app.admin_accounts import admin_accounts_router
 from app.catalog import catalog_router
 from app.checkout import checkout_router
 from app.config import Settings, load_settings
@@ -21,6 +22,7 @@ from app.mailer import EmailSender, OutboxSender, SesSender
 from app.metrics import Metrics, build_metrics
 from app.newsletter import newsletter_router
 from app.orders import OrderStore, SqliteOrderStore, order_router
+from app.privacy import privacy_router
 from app.payments import PaymentGateway, StripeGateway
 from app.products import ProductStore, SqliteProductStore
 from app.schemas import SubscribeRequest
@@ -127,11 +129,16 @@ def create_app(
         newsletter_router(store, sender, admin_guard(settings), settings.public_api_url, settings.mailing_address)
     )
 
+    app.include_router(admin_accounts_router(accounts, orders, store, gateway, admin_guard(settings)))
+
     app.include_router(checkout_router(products, gateway, settings.site_url, accounts, orders))
 
     # Secure cookies need https, which local development doesn't have
     app.include_router(account_router(accounts, secure_cookie=settings.environment != "dev"))
     app.include_router(order_router(orders, accounts, gateway, time.time))
+    app.include_router(
+        privacy_router(accounts, orders, store, secure_cookie=settings.environment != "dev", clock=time.time)
+    )
 
     @app.get("/health")
     def health() -> dict[str, str]:

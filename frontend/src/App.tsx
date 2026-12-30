@@ -12,6 +12,9 @@ import Account from "./pages/Account";
 import Orders from "./pages/Orders";
 import Contact from "./pages/Contact";
 import Shop from "./pages/Shop";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
+import PrivacyChoices from "./pages/PrivacyChoices";
 import { useAnimations } from "./preferences";
 
 export default function App() {
@@ -30,6 +33,9 @@ export default function App() {
     : path === "/signup" || path === "/signup/" ? <Account />
     : path === "/orders" || path === "/orders/" ? <Orders />
     : path === "/contact" || path === "/contact/" ? <Contact />
+    : path === "/privacy" || path === "/privacy/" ? <Privacy />
+    : path === "/privacy-choices" || path === "/privacy-choices/" ? <PrivacyChoices />
+    : path === "/terms" || path === "/terms/" ? <Terms />
     : path === "/returns" || path === "/returns/" ? <Returns />
     : path.startsWith("/product/") ? <ProductPage />
     : /^\/(shop|collections)(\/|$)/.test(path) ? <Shop />

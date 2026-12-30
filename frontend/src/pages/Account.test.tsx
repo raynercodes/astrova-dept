@@ -35,16 +35,21 @@ describe("Account", () => {
   it("creates an account, then logs out", async () => {
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(reply({ email: null }))
-      .mockResolvedValueOnce(reply({ email: "fan@example.com" }))
+      .mockResolvedValueOnce(reply({ email: "fan@example.com", name: null }))
+      .mockResolvedValueOnce(reply({ email: "fan@example.com", name: "Sam" }))
       .mockResolvedValueOnce(reply({}));
     vi.stubGlobal("fetch", fetchMock);
     render(<Account />);
     fireEvent.click(await screen.findByRole("button", { name: "Sign Up" }));
     fill(PHRASE);
     fireEvent.click(screen.getByRole("button", { name: "Create Account" }));
+    expect(await screen.findByRole("heading", { name: "About You" })).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenLastCalledWith("/api/account/signup", expect.objectContaining({ method: "POST" }));
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Sam" } });
+    fireEvent.change(screen.getByLabelText("Birthday"), { target: { value: "1995-04-02" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
     expect(await screen.findByText("fan@example.com")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "My Orders" })).toHaveAttribute("href", "/orders");
-    expect(fetchMock).toHaveBeenLastCalledWith("/api/account/signup", expect.objectContaining({ method: "POST" }));
     fireEvent.click(screen.getByRole("button", { name: "Log Out" }));
     expect(await screen.findByLabelText("Email")).toBeInTheDocument();
   });
@@ -69,5 +74,17 @@ describe("Account", () => {
     fill(PHRASE);
     fireEvent.submit(container.querySelector("form")!);
     expect(await screen.findByText("That email or password isn't right.")).toBeInTheDocument();
+  });
+
+  it("sends someone too young back to the start with the reason", async () => {
+    vi.stubGlobal("fetch", vi.fn()
+      .mockResolvedValueOnce(reply({ email: "kid@example.com", name: null }))
+      .mockResolvedValueOnce(reply({ error: { code: "too_young", message: "Sorry, we can't create an account for you." } }, false)));
+    render(<Account />);
+    fireEvent.change(await screen.findByLabelText("Name"), { target: { value: "Kid" } });
+    fireEvent.change(screen.getByLabelText("Birthday"), { target: { value: "2018-01-01" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(await screen.findByLabelText("Email")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("we can't create an account");
   });
 });

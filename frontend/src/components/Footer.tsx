@@ -3,6 +3,7 @@ import { siInstagram, siPinterest, siTiktok } from "simple-icons";
 import mark from "../assets/mark.svg";
 import { NAV_LINKS } from "../navigation";
 import { deviceAsksForLessMotion, setAnimations, useAnimations } from "../preferences";
+import PrivacyIcon from "./PrivacyIcon";
 import SignupForm from "./SignupForm";
 import { useReveal } from "./useReveal";
 
@@ -20,11 +21,12 @@ export default function Footer() {
 
   return (
     <footer ref={ref} className={shown ? "footer" : "footer footer--waiting"}>
-      <div className="footer__grid">
-        <div className="footer__about">
-          <img className="footer__mark" src={mark} alt="ASTROVA DEPT." width="88" height="88" />
-        </div>
+      <div className="footer__top">
+        <img className="footer__mark" src={mark} alt="ASTROVA DEPT." width="88" height="88" />
+        <SignupForm />
+      </div>
 
+      <div className="footer__grid">
         <nav aria-label="Footer">
           <h2 className="footer__title">Explore</h2>
           <ul className="footer__links">
@@ -49,27 +51,32 @@ export default function Footer() {
         </nav>
 
         <div>
-          <h2 className="footer__title">ASTROVA's Socials</h2>
-          <ul className="footer__links">
+          <h2 className="footer__title">FOLLOW US</h2>
+          <ul className="footer__socials">
             {SOCIALS.map(({ label, href, icon }) => (
               <li key={label}>
-                {/* New tab, and the other site gets no handle back to ours */}
-                <a href={href} target="_blank" rel="noopener noreferrer">
-                  {/* Decorative: the name beside it is what screen readers announce */}
+                {/* New tab, and the other site gets no handle back to ours. The label is
+                    for screen readers and the hover tip, since only the icon shows */}
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
                   <svg className="footer__icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d={icon.path} />
                   </svg>
-                  {label}
                 </a>
               </li>
             ))}
           </ul>
         </div>
-
-        <SignupForm />
       </div>
 
-      <p className="footer__legal">© {year} ASTROVA DEPT. All rights reserved.</p>
+      <div className="footer__legal">
+        <p>© {year} ASTROVA DEPT. All rights reserved.</p>
+        <a href="/terms">Terms of Use</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a className="footer__choices" href="/privacy-choices">
+          Your Privacy Choices
+          <PrivacyIcon />
+        </a>
+      </div>
       {!deviceAsksForLessMotion() && (
         <button type="button" className="footer__motion" aria-pressed={animations} onClick={() => setAnimations(!animations)}>
           Animations: {animations ? "On" : "Off"}

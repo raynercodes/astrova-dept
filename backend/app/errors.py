@@ -40,3 +40,8 @@ class AccountExistsError(AstrovaError):
 class TooManyAttemptsError(AstrovaError):
     status_code = 429
     code = "too_many_attempts"
+
+
+class TooYoungError(AstrovaError):
+    status_code = 403
+    code = "too_young"

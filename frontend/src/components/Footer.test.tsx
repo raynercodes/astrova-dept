@@ -39,7 +39,7 @@ describe("Footer", () => {
 
   it("has an icon beside each social", () => {
     render(<Footer />);
-    expect(screen.getByRole("heading", { name: "ASTROVA's Socials" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "FOLLOW US" })).toBeInTheDocument();
     for (const name of ["Instagram", "TikTok", "Pinterest"]) {
       expect(screen.getByRole("link", { name }).querySelector("svg path")).toHaveAttribute("d");
     }
@@ -93,5 +93,14 @@ describe("Footer", () => {
     render(<Footer />);
     const explore = screen.getByRole("navigation", { name: "Footer" });
     expect([...explore.querySelectorAll("a")].map((a) => a.textContent)).toEqual(["Shop", "Collections", "About"]);
+  });
+
+  it("shows the socials as icons only, and links both policies", () => {
+    render(<Footer />);
+    for (const name of ["Instagram", "TikTok", "Pinterest"]) {
+      expect(screen.getByRole("link", { name })).toHaveTextContent("");
+    }
+    expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy");
+    expect(screen.getByRole("link", { name: "Terms of Use" })).toHaveAttribute("href", "/terms");
   });
 });
